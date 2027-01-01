@@ -1,1627 +1,1918 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENG-9 • Workbook Semester 2</title>
+  <title>NEURO LAB — English Quest IX</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f5efe3;
-      --dot: rgba(26, 25, 23, 0.12);
-      --surface: #fffdf8;
-      --surface-alt: #ece4d3;
-      --ink: #1a1917;
-      --ink-soft: #43403a;
-      --muted: #6e685d;
-      --line: #1a1917;
-      --line-soft: #cfc6b4;
-      --shadow: 4px 4px 0 #1a1917;
-      --shadow-sm: 2px 2px 0 #1a1917;
-
-      /* Distinct editorial ink accents */
-      --accent: #e05336;       /* vermilion */
-      --accent-soft: #fde7e1;
-      --highlight: #f5c342;    /* marker yellow */
-      --ok: #1b6b52;           /* forest ink */
-      --ok-bg: #dff2eb;
-      --err: #b82924;          /* red pen */
-      --err-bg: #fce3e1;
-      --ch3: #5b3fa6;          /* plum ink */
-      --ch4: #1b6b52;          /* forest ink */
-      --ch5: #1d4e89;          /* blueprint blue */
-
-      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --bg: #101114;
+      --bg-elevated: #16181d;
+      --bg-tile: #1a1c22;
+      --bg-tile-hover: #22252d;
+      --ink: #f0f1f4;
+      --ink-soft: #b2b6c2;
+      --muted: #767b89;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --lime: #c6f56a;
+      --lime-dim: rgba(198, 245, 106, 0.12);
+      --lime-glow: rgba(198, 245, 106, 0.28);
+      --red: #e56b6b;
+      --red-dim: rgba(229, 107, 107, 0.12);
+      --red-border: rgba(229, 107, 107, 0.38);
+      --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    html[data-theme="dark"] {
-      --bg: #171715;
-      --dot: rgba(242, 236, 225, 0.1);
-      --surface: #22211e;
-      --surface-alt: #2d2b26;
-      --ink: #f2ece1;
-      --ink-soft: #d5cec0;
-      --muted: #a39b8c;
-      --line: #575247;
-      --line-soft: #3d3a33;
-      --shadow: 4px 4px 0 #0a0a09;
-      --shadow-sm: 2px 2px 0 #0a0a09;
-
-      --accent: #ef6e53;
-      --accent-soft: #3a231e;
-      --highlight: #e3b436;
-      --ok: #5bc7a2;
-      --ok-bg: #1a2f28;
-      --err: #f0756e;
-      --err-bg: #361e1d;
-      --ch3: #a78bfa;
-      --ch4: #5bc7a2;
-      --ch5: #6aa7ea;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-body);
+    html, body {
+      min-height: 100%;
       background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
-      background-size: 20px 20px;
       color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15.5px;
       line-height: 1.6;
-      padding-bottom: 72px;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 18px;
+    /* Subtle Lab Grid + Soft Ambient Lighting */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
     }
 
-    /* Editorial Top Ribbon */
+    body::after {
+      content: "";
+      position: fixed;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 460px;
+      z-index: -1;
+      background: radial-gradient(ellipse at center, rgba(198, 245, 106, 0.065) 0%, rgba(16, 17, 20, 0) 70%);
+      pointer-events: none;
+    }
+
+    /* Header */
     .topbar {
-      border-bottom: 2px solid var(--line);
-      background: var(--surface);
-      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 17, 20, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
+
     .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .issue-label {
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--ink);
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--lime);
+      box-shadow: 0 0 12px var(--lime-glow);
+    }
+
+    .brand span.sub {
+      color: var(--muted);
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
+      margin-left: 4px;
+    }
+
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .issue-dot {
-      width: 9px;
-      height: 9px;
-      background: var(--accent);
-      border: 1.5px solid var(--line);
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .stamp-save {
+
+    .btn-nav {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-soft);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border: 1.5px solid var(--ok);
-      color: var(--ok);
-      background: var(--ok-bg);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+
+    .btn-nav:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--bg-tile);
+    }
+
+    .btn-nav:active {
+      transform: scale(0.97);
+    }
+
+    .btn-nav.lime {
+      background: var(--lime-dim);
+      border-color: rgba(198, 245, 106, 0.3);
+      color: var(--lime);
+    }
+
+    .btn-nav.lime:hover {
+      background: var(--lime);
+      color: #101114;
+      border-color: var(--lime);
+    }
+
+    /* Container & Views */
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .view {
+      display: none;
+      animation: viewIn 0.32s var(--ease);
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--lime);
+      color: #101114;
+      border: 1px solid var(--lime);
+      border-radius: 8px;
+      padding: 13px 26px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
       letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 24px var(--lime-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 13px 22px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-tile);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================
+       VIEW 1: DASHBOARD (6x6)
+       ========================= */
+    .hero-head {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: end;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--lime);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.2vw, 4.9rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .hero-title span.accent {
+      color: var(--lime);
+    }
+
+    .hero-sub {
+      color: var(--ink-soft);
+      font-size: 1rem;
+      max-width: 52ch;
+    }
+
+    .hero-cta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .save-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .stamp-save::before {
-      content: "";
+
+    .save-tag i {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--ok);
-    }
-    .theme-switch {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background: var(--surface-alt);
-      color: var(--ink);
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      padding: 4px 10px;
-      cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-    .theme-switch:hover { background: var(--highlight); color: #1a1917; }
-    .theme-switch:active {
-      transform: translate(2px, 2px);
-      box-shadow: none;
-    }
-
-    /* Workbook Masthead */
-    .masthead {
-      padding: 30px 0 22px;
-      border-bottom: 2px solid var(--line);
-      margin-bottom: 22px;
-    }
-    .masthead-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .kicker {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .masthead h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3.1rem);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .marker {
-      background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 94%, transparent 94%);
-      padding: 0 3px;
-    }
-    html[data-theme="dark"] .marker {
-      background: linear-gradient(transparent 62%, rgba(227, 180, 54, 0.45) 62%, rgba(227, 180, 54, 0.45) 95%, transparent 95%);
-    }
-    .masthead-desc {
-      max-width: 560px;
-      font-size: 0.94rem;
-      color: var(--ink-soft);
-    }
-    .edition-stamp {
-      flex-shrink: 0;
-      border: 2px dashed var(--accent);
-      color: var(--accent);
-      padding: 8px 14px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      line-height: 1.35;
-      text-align: center;
-      transform: rotate(-3deg);
-      background: var(--accent-soft);
-    }
-
-    /* Desk Control Strip */
-    .desk {
-      background: var(--surface);
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      margin-bottom: 22px;
-    }
-    .score-strip {
-      display: grid;
-      grid-template-columns: 1.3fr repeat(3, 1fr);
-      border: 2px solid var(--line);
-      margin-bottom: 12px;
-      background: var(--surface-alt);
-    }
-    .score-cell {
-      padding: 10px 12px;
-      border-right: 2px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .score-cell:last-child { border-right: none; }
-    .score-cell.primary-cell {
-      background: var(--highlight);
-      color: #1a1917;
-    }
-    .score-cell.primary-cell .s-label { color: #3a3216; }
-    .s-label {
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-    .s-val {
-      font-family: var(--font-mono);
-      font-size: 1.3rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-top: 2px;
-    }
-    .s-val.ok { color: var(--ok); }
-    .s-val.err { color: var(--err); }
-
-    .meter-wrap {
-      height: 12px;
-      border: 2px solid var(--line);
-      background: var(--surface);
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-    }
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--accent);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        transparent,
-        transparent 6px,
-        rgba(255, 255, 255, 0.25) 6px,
-        rgba(255, 255, 255, 0.25) 12px
-      );
-      transition: width 0.3s ease;
-      border-right: 2px solid var(--line);
-    }
-
-    .controls-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tab-btn {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      border: 2px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 6px 11px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
-    }
-    .tab-btn:hover { background: var(--surface-alt); }
-    .tab-btn:active { transform: translate(2px, 2px); box-shadow: none; }
-    .tab-btn.active {
-      background: var(--ink);
-      color: var(--surface);
-    }
-    .action-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .tool-btn {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      border: 2px solid var(--line);
-      background: var(--surface-alt);
-      color: var(--ink);
-      padding: 6px 12px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-    .tool-btn.open-guide {
-      background: var(--ch5);
-      color: #fff;
-    }
-    html[data-theme="dark"] .tool-btn.open-guide { color: #0e1726; }
-    .tool-btn.danger {
-      background: var(--err-bg);
-      color: var(--err);
-      border-color: var(--err);
-    }
-    .tool-btn:active { transform: translate(2px, 2px); box-shadow: none; }
-
-    /* Ring-Bound Material Guide */
-    .guide-drawer {
-      background: var(--surface);
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-      display: none;
-    }
-    .guide-drawer.open { display: block; }
-    .guide-head {
-      background: var(--surface-alt);
-      border-bottom: 2px solid var(--line);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .guide-head-title {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
-      font-weight: 700;
-    }
-    .folder-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      border-bottom: 2px solid var(--line);
-      background: var(--bg);
-    }
-    .mat-tab {
-      flex: 1 1 180px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 10px 12px;
-      border: none;
-      border-right: 2px solid var(--line);
-      background: var(--surface-alt);
-      color: var(--ink-soft);
-      cursor: pointer;
-    }
-    .mat-tab:last-child { border-right: none; }
-    .mat-tab.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: inset 0 -4px 0 var(--accent);
-    }
-    .material-body {
-      padding: 18px 16px;
-      font-size: 0.9rem;
-      color: var(--ink-soft);
-    }
-    .mat-panel { display: none; }
-    .mat-panel.active { display: grid; gap: 14px; }
-    .mat-intro {
-      border: 2px solid var(--line);
-      background: var(--highlight);
-      color: #1a1917;
-      padding: 10px 14px;
-      font-size: 0.87rem;
-      font-weight: 500;
-    }
-    .mat-card {
-      border: 2px solid var(--line);
-      background: var(--surface);
-      padding: 14px 16px;
-      position: relative;
-    }
-    .mat-card::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 6px;
-      background: var(--accent);
-    }
-    .mat-card.c3::before { background: var(--ch3); }
-    .mat-card.c4::before { background: var(--ch4); }
-    .mat-card.c5::before { background: var(--ch5); }
-    .mat-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.04rem;
-      color: var(--ink);
-      margin-bottom: 6px;
-      padding-left: 6px;
-    }
-    .mat-card h4 {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin: 10px 0 4px;
-      padding-left: 6px;
-    }
-    .mat-card p, .mat-card ul, .mat-card ol { padding-left: 6px; }
-    .mat-card ul, .mat-card ol { padding-left: 24px; margin-bottom: 8px; }
-    .mat-card p { margin-bottom: 6px; }
-    .mat-card li { margin-bottom: 4px; }
-    .formula-pill {
+      background: var(--lime);
       display: inline-block;
-      margin: 4px 0 8px 6px;
-      padding: 4px 10px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--surface-alt);
-      border: 1.5px solid var(--line);
-      color: var(--ink);
     }
-    .example-box {
-      margin: 8px 0 0 6px;
-      padding: 10px 12px;
-      border: 1.5px dashed var(--line);
-      background: var(--bg);
-      font-size: 0.85rem;
-      color: var(--ink);
-      line-height: 1.55;
-    }
-    .example-title {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    .mini-table-wrap { overflow-x: auto; margin: 8px 0 0 6px; }
-    .mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      background: var(--bg);
-    }
-    .mini-table th, .mini-table td {
-      border: 1.5px solid var(--line);
-      padding: 7px 9px;
-      text-align: left;
-      vertical-align: top;
-    }
-    .mini-table th {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      background: var(--surface-alt);
-      color: var(--ink);
-    }
-    .vocab-grid {
+
+    /* Telemetry Stats Strip */
+    .telemetry {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 6px;
-      margin: 6px 0 0 6px;
-    }
-    .vocab-chip {
-      border: 1.5px solid var(--line);
-      background: var(--bg);
-      padding: 6px 10px;
-      font-size: 0.82rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
     }
 
-    /* Exam Index Cards */
-    .question-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .q-card {
-      background: var(--surface);
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow);
-      padding: 0;
-      overflow: hidden;
-      transition: background-color 0.2s ease;
-    }
-    .q-card.correct .q-head { background: var(--ok-bg); }
-    .q-card.wrong .q-head { background: var(--err-bg); }
-
-    .q-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 9px 16px;
-      border-bottom: 2px solid var(--line);
-      background: var(--surface-alt);
-    }
-    .q-tags {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .q-num {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .ch-chip {
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 2px 7px;
-      border: 1.5px solid var(--line);
-      color: #fff;
-    }
-    .ch-chip.ch3 { background: var(--ch3); }
-    .ch-chip.ch4 { background: var(--ch4); }
-    .ch-chip.ch5 { background: var(--ch5); }
-    html[data-theme="dark"] .ch-chip { color: #111110; }
-    .unit-tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink-soft);
-    }
-    .btn-retry {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      border: 1.5px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 2px 8px;
-      cursor: pointer;
-    }
-    .btn-retry:hover { background: var(--highlight); color: #1a1917; }
-
-    .q-body { padding: 18px 18px 16px; }
-    .q-text {
-      font-size: 1.03rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.48;
-      margin-bottom: 14px;
-    }
-
-    .options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--surface);
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      padding: 11px 12px;
-      font-family: var(--font-body);
-      font-size: 0.91rem;
-      font-weight: 500;
-      color: var(--ink);
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
-    }
-    .opt-btn:hover:not(:disabled) {
-      background: var(--highlight);
-      color: #1a1917;
-    }
-    .opt-btn:active:not(:disabled) {
-      transform: translate(2px, 2px);
-      box-shadow: none;
-    }
-    .opt-letter {
-      flex-shrink: 0;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      width: 24px;
-      height: 24px;
-      border: 1.5px solid var(--line);
-      background: var(--surface-alt);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-    }
-    .opt-btn:disabled { cursor: default; box-shadow: none; }
-
-    .opt-btn.is-correct {
-      background: var(--ok-bg);
-      border-color: var(--ok);
-      color: var(--ok);
-      font-weight: 700;
-    }
-    .opt-btn.is-correct .opt-letter {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #fff;
-    }
-    html[data-theme="dark"] .opt-btn.is-correct .opt-letter { color: #0f1c18; }
-
-    .opt-btn.is-wrong {
-      background: var(--err-bg);
-      border-color: var(--err);
-      color: var(--err);
-      text-decoration: line-through;
-    }
-    .opt-btn.is-wrong .opt-letter {
-      background: var(--err);
-      border-color: var(--err);
-      color: #fff;
-      text-decoration: none;
-    }
-    html[data-theme="dark"] .opt-btn.is-wrong .opt-letter { color: #260d0c; }
-
-    .opt-btn.dimmed { opacity: 0.55; }
-
-    /* Stamp-styled Explanation */
-    .explanation {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border: 2px solid var(--line);
-      font-size: 0.89rem;
-      line-height: 1.55;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .explanation.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ink); }
-    .explanation.err { border-color: var(--err); background: var(--err-bg); color: var(--ink); }
-    .exp-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .result-stamp {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border: 2px solid currentColor;
-      display: inline-block;
-      transform: rotate(-1.5deg);
-    }
-    .explanation.ok .result-stamp { color: var(--ok); }
-    .explanation.err .result-stamp { color: var(--err); }
-    .exp-ans {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
-
-    /* Report Card Summary */
-    .summary-card {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow);
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 20px;
     }
-    .summary-head {
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .stat-value.lime { color: var(--lime); }
+    .stat-value.red { color: var(--red); }
+
+    .stat-foot {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 36px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .progress-track {
+      height: 6px;
+      width: 100%;
+      background: var(--bg-tile);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--lime);
+      border-radius: 999px;
+      transition: width 0.45s var(--ease);
+    }
+
+    /* Grid Section */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lg-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-tile);
+      display: inline-block;
+    }
+
+    .lg-dot.ok { background: var(--lime); border-color: var(--lime); }
+    .lg-dot.err { background: var(--red-dim); border-color: var(--red); }
+    .lg-dot.cur { background: var(--bg-tile); border-color: var(--lime); box-shadow: 0 0 8px var(--lime-glow); }
+
+    /* Interactive 6x6 Grid */
+    .matrix-6x6 {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tile {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-tile);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), box-shadow 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .tile:hover {
+      transform: translateY(-2px);
+      background: var(--bg-tile-hover);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .tile:active {
+      transform: scale(0.95);
+    }
+
+    .tile-sub {
+      font-size: 0.56rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+
+    .tile.is-correct {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #101114;
+      font-weight: 700;
+    }
+
+    .tile.is-correct .tile-sub {
+      opacity: 0.72;
+    }
+
+    .tile.is-correct:hover {
+      background: #d2f885;
+      color: #101114;
+    }
+
+    .tile.is-incorrect {
+      background: var(--red-dim);
+      border-color: var(--red-border);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .tile.is-current {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 1px var(--lime), 0 0 18px var(--lime-glow);
+    }
+
+    /* Chapter Breakdown Side Panel */
+    .modules-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .module-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: border-color 0.18s var(--ease);
+    }
+
+    .module-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .module-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      flex-wrap: wrap;
       gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--line);
-      margin-bottom: 14px;
+      margin-bottom: 4px;
     }
-    .summary-head h2 {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 900;
-    }
-    .summary-head span {
+
+    .module-code {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--lime);
       text-transform: uppercase;
     }
-    .chapter-breakdown {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    .module-score {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .module-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .module-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .module-bar {
+      height: 3px;
+      background: var(--bg-tile);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .module-bar i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--lime);
+      transition: width 0.35s var(--ease);
+    }
+
+    .module-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-ghost-sm {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .btn-ghost-sm:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .reset-link {
+      margin-top: 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+      padding: 4px 0;
+      transition: color 0.15s ease;
+    }
+
+    .reset-link:hover {
+      color: var(--red);
+    }
+
+    /* =========================
+       VIEW 2: QUESTION SCREEN
+       ========================= */
+    .quiz-shell {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .q-counter {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .q-counter span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .q-progress-mini {
+      height: 3px;
+      width: 100%;
+      background: var(--bg-tile);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+
+    .q-progress-mini i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--lime);
+      transition: width 0.35s var(--ease);
+    }
+
+    .q-unit-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lime);
       margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .cb-box {
-      border: 2px solid var(--line);
-      background: var(--bg);
-      padding: 12px;
+
+    .btn-listen {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
     }
-    .cb-title {
+
+    .btn-listen:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .btn-listen.speaking {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #101114;
+      font-weight: 700;
+    }
+
+    .q-prompt {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.1vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 30px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .opt-card {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-align: left;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.48;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), opacity 0.2s var(--ease);
+    }
+
+    .opt-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .opt-key {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-tile);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s var(--ease);
+    }
+
+    .opt-card:hover:not(:disabled) {
+      background: var(--bg-tile);
+      border-color: rgba(198, 245, 106, 0.45);
+      transform: translateX(4px);
+    }
+
+    .opt-card:hover:not(:disabled) .opt-key {
+      color: var(--lime);
+      border-color: rgba(198, 245, 106, 0.45);
+    }
+
+    .opt-card:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .opt-card:disabled {
+      cursor: default;
+    }
+
+    .opt-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .opt-card.is-correct {
+      background: var(--lime-dim);
+      border-color: var(--lime);
+      color: var(--ink);
+    }
+
+    .opt-card.is-correct .opt-key {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #101114;
+    }
+
+    .opt-card.is-correct .opt-badge {
+      color: var(--lime);
+    }
+
+    .opt-card.is-wrong {
+      background: var(--red-dim);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .opt-card.is-wrong .opt-key {
+      background: var(--red);
+      border-color: var(--red);
+      color: #101114;
+    }
+
+    .opt-card.is-wrong .opt-text {
+      text-decoration: line-through;
+    }
+
+    .opt-card.is-wrong .opt-badge {
+      color: var(--red);
+    }
+
+    .opt-card.is-dimmed {
+      opacity: 0.42;
+    }
+
+    /* Explanation Panel (always visible after answering) */
+    .feedback-panel {
+      margin-top: 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 24px 26px;
+      animation: panelIn 0.28s var(--ease);
+    }
+
+    .feedback-panel.ok {
+      border-color: rgba(198, 245, 106, 0.35);
+      box-shadow: inset 3px 0 0 var(--lime);
+    }
+
+    .feedback-panel.err {
+      border-color: var(--red-border);
+      box-shadow: inset 3px 0 0 var(--red);
+    }
+
+    .fb-status {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-bottom: 4px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .cb-score {
+
+    .feedback-panel.ok .fb-status { color: var(--lime); }
+    .feedback-panel.err .fb-status { color: var(--red); }
+
+    .fb-title {
       font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 900;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .fb-body {
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+
+    .fb-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .kbd-hint kbd {
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--ink-soft);
+      background: var(--bg-tile);
+    }
+
+    /* =========================
+       VIEW 3: COMPLETION SCREEN
+       ========================= */
+    .complete-wrap {
+      max-width: 780px;
+      margin: 12px auto 0;
+      text-align: center;
+    }
+
+    .ring-stage {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--bg-tile);
+      stroke-width: 10;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--lime);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 565.48;
+      stroke-dashoffset: 565.48;
+      transition: stroke-dashoffset 0.9s var(--ease);
+    }
+
+    .ring-center {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ring-pct {
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--lime);
+      letter-spacing: -0.04em;
+    }
+
+    .ring-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .complete-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .complete-sub {
+      color: var(--ink-soft);
+      max-width: 50ch;
+      margin: 0 auto 32px;
+    }
+
+    .complete-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .complete-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================
+       VIEW 4: REVIEW ANSWERS
+       ========================= */
+    .review-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .review-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .review-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+
+    .review-item.ok { box-shadow: inset 3px 0 0 var(--lime); }
+    .review-item.err { box-shadow: inset 3px 0 0 var(--red); }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .review-q {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 10px;
       color: var(--ink);
     }
-    .cb-sub {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .motivation {
-      border: 2px solid var(--line);
-      background: var(--surface-alt);
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .motivation.great {
-      background: var(--ok-bg);
-      border-color: var(--ok);
-      color: var(--ok);
-    }
 
-    .empty-state {
-      background: var(--surface);
-      border: 2px dashed var(--line);
-      padding: 36px 20px;
-      text-align: center;
+    .review-ans {
+      font-size: 0.88rem;
+      margin-bottom: 8px;
       color: var(--ink-soft);
     }
 
-    footer {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+    .review-ans .ok { color: var(--lime); font-weight: 600; }
+    .review-ans .err { color: var(--red); font-weight: 600; }
+
+    .review-exp {
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-top: 28px;
-      padding: 0 12px;
+      line-height: 1.6;
     }
 
-    @media (max-width: 720px) {
-      .score-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .score-cell { border-bottom: 2px solid var(--line); }
-      .score-cell:nth-child(2n) { border-right: none; }
-      .score-cell:nth-last-child(-n+2) { border-bottom: none; }
-      .options { grid-template-columns: 1fr; }
-      .chapter-breakdown { grid-template-columns: 1fr; }
-      .edition-stamp { transform: none; }
-      .mat-tab { border-right: none; border-bottom: 2px solid var(--line); flex: 1 1 100%; }
-      .mat-tab:last-child { border-bottom: none; }
+    /* =========================
+       DRAWER: LAB ARCHIVE / MATERI
+       ========================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 9, 12, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(720px, 100%);
+      height: 100%;
+      background: var(--bg);
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      animation: slideLeft 0.28s var(--ease);
+    }
+
+    @keyframes slideLeft {
+      from { transform: translateX(30px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .drawer-head {
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .drawer-tabs {
+      padding: 14px 26px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mat-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+
+    .mat-tab.active {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #101114;
+      font-weight: 700;
+    }
+
+    .drawer-body {
+      padding: 26px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .mat-panel {
+      display: none;
+    }
+
+    .mat-panel.active {
+      display: block;
+    }
+
+    .mat-intro {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .unit-sec {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .unit-sec:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .unit-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 6px;
+    }
+
+    .unit-sec h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .unit-sec p, .unit-sec li {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .unit-sec ul, .unit-sec ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .formula-chip {
+      display: inline-block;
+      margin: 6px 0 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--lime-dim);
+      border: 1px solid rgba(198, 245, 106, 0.25);
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .code-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.86rem;
+    }
+
+    .code-table th, .code-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .code-table th {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .example-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* Reset Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(8, 9, 12, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(420px, 100%);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 26px;
+      animation: panelIn 0.2s var(--ease);
+    }
+
+    .modal-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-head {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 24px;
+      }
+      .hero-cta-col {
+        align-items: flex-start;
+      }
+      .hero-cta-row {
+        justify-content: flex-start;
+      }
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
+      .telemetry, .complete-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        padding: 26px 16px 64px;
+      }
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+      .brand span.sub {
+        display: none;
+      }
+      .matrix-6x6 {
+        gap: 6px;
+      }
+      .tile {
+        font-size: 0.82rem;
+        border-radius: 8px;
+      }
+      .tile-sub {
+        display: none;
+      }
+      .q-prompt {
+        font-size: 1.32rem;
+      }
+      .opt-card {
+        padding: 14px 16px;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="issue-label">
-        <span class="issue-dot"></span>
-        <span>English for Nusantara • Kelas IX / Sem 2</span>
-      </div>
-      <div class="topbar-right">
-        <span class="stamp-save" id="saveText">Auto-save aktif</span>
-        <button class="theme-switch" id="themeToggleBtn" aria-label="Ganti tema">
-          <span id="themeLabel">Mode Gelap</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <header class="masthead">
-    <div class="container masthead-grid">
-      <div>
-        <div class="kicker">Workbook &amp; Latihan Interaktif</div>
-        <h1>Bahasa Inggris<br /><span class="marker">Kelas 9</span> Semester 2</h1>
-        <p class="masthead-desc">
-          Kumpulan 36 soal latihan terstruktur dari Chapter 3 sampai Chapter 5. Lengkap dengan pembahasan materi per bab dalam bahasa Indonesia, koreksi instan, dan penyimpanan otomatis di browser.
-        </p>
-      </div>
-      <div class="edition-stamp">
-        EDISI 02/2027<br />
-        36 SOAL • 3 BAB<br />
-        OFFLINE READY
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHomeBtn" aria-label="Kembali ke Dashboard">
+        <span class="brand-dot"></span>
+        <span>NEURO LAB</span>
+        <span class="sub">/ ENG-IX · SEM 2</span>
+      </button>
+      <div class="nav-actions">
+        <button class="btn-nav" id="navDashboardBtn">Grid 6×6</button>
+        <button class="btn-nav lime" id="openMateriBtn">Materi</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="desk" aria-label="Statistik dan filter">
-      <div class="score-strip">
-        <div class="score-cell primary-cell">
-          <span class="s-label">Akurasi</span>
-          <span class="s-val" id="statScore">0%</span>
+  <main class="shell">
+    <!-- =========================
+         VIEW 1: DASHBOARD (6×6)
+         ========================= -->
+    <section class="view active" id="viewDashboard" aria-label="Dashboard Pembelajaran">
+      <div class="hero-head">
+        <div>
+          <div class="eyebrow">English for Nusantara · Phase D Lab</div>
+          <h1 class="hero-title">TRAIN<br />YOUR <span class="accent">MIND.</span></h1>
+          <p class="hero-sub">
+            Laboratorium latihan interaktif Bahasa Inggris Kelas IX Semester 2. Selesaikan 36 tantangan dari Chapter 3 hingga Chapter 5 dengan analisis langsung dan arsip materi lengkap.
+          </p>
         </div>
-        <div class="score-cell">
-          <span class="s-label">Dijawab</span>
-          <span class="s-val" id="statAnswered">0/36</span>
-        </div>
-        <div class="score-cell">
-          <span class="s-label">Benar</span>
-          <span class="s-val ok" id="statCorrect">0</span>
-        </div>
-        <div class="score-cell">
-          <span class="s-label">Salah</span>
-          <span class="s-val err" id="statWrong">0</span>
+        <div class="hero-cta-col">
+          <div class="hero-cta-row">
+            <button class="btn-secondary" id="heroMateriBtn">Arsip Materi</button>
+            <button class="btn-primary" id="heroStartBtn">Start Session →</button>
+          </div>
+          <span class="save-tag"><i></i><span id="saveMeta">AUTO-SAVE READY</span></span>
         </div>
       </div>
 
-      <div class="meter-wrap" aria-label="Progres pengerjaan">
-        <div class="meter-fill" id="progressBar"></div>
+      <div class="telemetry">
+        <div class="stat-box">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value" id="dashCompleted">0 / 36</div>
+          <div class="stat-foot" id="dashRemaining">36 remaining</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-value lime" id="dashAccuracy">0%</div>
+          <div class="stat-foot" id="dashStreak">Streak: 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Correct</div>
+          <div class="stat-value lime" id="dashCorrect">0</div>
+          <div class="stat-foot">Validated responses</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Score</div>
+          <div class="stat-value" id="dashScore">0</div>
+          <div class="stat-foot">XP earned (+10 / Q)</div>
+        </div>
       </div>
 
-      <div class="controls-row">
-        <div class="filter-tabs" role="tablist">
-          <button class="tab-btn active" data-filter="all">SEMUA (36)</button>
-          <button class="tab-btn" data-filter="ch3">CH.3</button>
-          <button class="tab-btn" data-filter="ch4">CH.4</button>
-          <button class="tab-btn" data-filter="ch5">CH.5</button>
-          <button class="tab-btn" data-filter="unanswered" id="tabUnanswered">SISA (36)</button>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Session Progress</span>
+          <span id="dashProgressPct">0%</span>
         </div>
-        <div class="action-btns">
-          <button class="tool-btn open-guide" id="toggleCheatBtn">+ Materi Lengkap</button>
-          <button class="tool-btn danger" id="resetAllBtn">Reset</button>
+        <div class="progress-track">
+          <div class="progress-fill" id="dashProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="grid-layout">
+        <div>
+          <div class="section-bar">
+            <div class="section-title">Question Matrix · 6×6</div>
+            <div class="legend">
+              <span><i class="lg-dot"></i>Unanswered</span>
+              <span><i class="lg-dot ok"></i>Correct</span>
+              <span><i class="lg-dot err"></i>Incorrect</span>
+              <span><i class="lg-dot cur"></i>Current</span>
+            </div>
+          </div>
+          <div class="matrix-6x6" id="matrixGrid" role="grid" aria-label="Grid 36 soal"></div>
+        </div>
+
+        <div class="modules-panel">
+          <div class="section-bar">
+            <div class="section-title">Modules · Ch. 3–5</div>
+          </div>
+          <div id="moduleCards"></div>
+          <button class="reset-link" id="openResetBtn">↺ Reset Session Data</button>
         </div>
       </div>
     </section>
 
-    <section class="guide-drawer" id="cheatSheet" aria-label="Pembahasan materi lengkap per chapter">
-      <div class="guide-head">
-        <span class="guide-head-title">Catatan Materi per Chapter</span>
-        <button class="tool-btn" id="closeCheatBtn">Tutup ×</button>
-      </div>
+    <!-- =========================
+         VIEW 2: QUESTION SCREEN
+         ========================= -->
+    <section class="view" id="viewQuiz" aria-label="Layar Soal Interaktif">
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <button class="btn-nav" id="backToGridBtn">← Grid 6×6</button>
+          <div class="q-counter" id="qCounter">01 <span>/ 36</span></div>
+          <button class="btn-nav" id="quizMateriBtn">Materi</button>
+        </div>
 
-      <div class="folder-tabs" role="tablist">
-        <button class="mat-tab active" data-mat="m3">Ch. 3 • Fantasy Worlds</button>
-        <button class="mat-tab" data-mat="m4">Ch. 4 • Upcycling Materials</button>
-        <button class="mat-tab" data-mat="m5">Ch. 5 • Digital Life</button>
-      </div>
+        <div class="q-progress-mini">
+          <i id="quizProgressFill"></i>
+        </div>
 
-      <div class="material-body">
+        <div class="q-unit-tag">
+          <span id="qUnitTag">CH. 3 · UNIT 1</span>
+          <button class="btn-listen" id="listenBtn" type="button">🔊 Listen</button>
+        </div>
+
+        <h2 class="q-prompt" id="qPrompt">Loading question...</h2>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div id="feedbackMount"></div>
+
+        <div class="quiz-footer">
+          <button class="btn-nav" id="prevQBtn">← Prev</button>
+          <div class="kbd-hint">Keys: <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>→</kbd> next · <kbd>←</kbd> prev · <kbd>M</kbd> materi</div>
+          <button class="btn-nav" id="skipNextBtn">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         VIEW 3: COMPLETION SCREEN
+         ========================= -->
+    <section class="view" id="viewComplete" aria-label="Hasil Akhir">
+      <div class="complete-wrap">
+        <div class="eyebrow" style="justify-content:center;">Session Complete</div>
+
+        <div class="ring-stage">
+          <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-bg" cx="100" cy="100" r="90" />
+            <circle class="ring-fg" id="completeRing" cx="100" cy="100" r="90" />
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct" id="completeAccuracy">0%</div>
+            <div class="ring-label">Accuracy</div>
+          </div>
+        </div>
+
+        <h2 class="complete-title" id="completeHeadline">Neural Run Complete.</h2>
+        <p class="complete-sub" id="completeSub">
+          Seluruh 36 tantangan Bahasa Inggris Kelas IX Semester 2 telah diselesaikan. Tinjau kembali pembahasan atau mulai sesi baru untuk meningkatkan akurasimu.
+        </p>
+
+        <div class="complete-stats">
+          <div class="stat-box">
+            <div class="stat-label">Total Score</div>
+            <div class="stat-value lime" id="compScore">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Correct</div>
+            <div class="stat-value lime" id="compCorrect">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Incorrect</div>
+            <div class="stat-value red" id="compIncorrect">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Accuracy</div>
+            <div class="stat-value" id="compAccStat">0%</div>
+          </div>
+        </div>
+
+        <div class="complete-actions">
+          <button class="btn-primary" id="reviewAnswersBtn">Review Answers</button>
+          <button class="btn-secondary" id="tryAgainBtn">Try Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         VIEW 4: REVIEW ANSWERS
+         ========================= -->
+    <section class="view" id="viewReview" aria-label="Tinjau Jawaban">
+      <div class="review-wrap">
+        <div class="quiz-topbar">
+          <button class="btn-nav" id="reviewBackBtn">← Grid 6×6</button>
+          <div class="q-counter">REVIEW LOG <span>/ 36</span></div>
+          <button class="btn-nav lime" id="reviewRetryAllBtn">Try Again</button>
+        </div>
+
+        <div class="review-filters">
+          <button class="mat-tab active" data-rev="all">All (36)</button>
+          <button class="mat-tab" data-rev="wrong">Incorrect Only</button>
+          <button class="mat-tab" data-rev="correct">Correct Only</button>
+        </div>
+
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       DRAWER: COMPLETE MATERI
+       ========================= -->
+  <div class="drawer-backdrop" id="materiDrawer" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
+      <div class="drawer-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px;">Lab Archive · Kurikulum Merdeka</div>
+          <div class="drawer-title" id="drawerHeading">Materi English for Nusantara IX · Sem. 2</div>
+        </div>
+        <button class="btn-nav" id="closeMateriBtn">Close ✕</button>
+      </div>
+      <div class="drawer-tabs" role="tablist">
+        <button class="mat-tab active" role="tab" aria-selected="true" data-mat="m3">Ch. 3 · Fantasy Worlds</button>
+        <button class="mat-tab" role="tab" aria-selected="false" data-mat="m4">Ch. 4 · Upcycling</button>
+        <button class="mat-tab" role="tab" aria-selected="false" data-mat="m5">Ch. 5 · Digital Life</button>
+      </div>
+      <div class="drawer-body">
         <!-- Chapter 3 -->
-        <div class="mat-panel active" id="m3">
-          <div class="mat-intro">
-            <b>Fokus Chapter 3:</b> Memahami dan menulis <i>Narrative Text</i> (cerita fantasi/fiksi), menggunakan <b>was/were</b> untuk kondisi masa lalu, mengubah pertanyaan langsung menjadi <b>indirect speech</b>, serta mengenali 4 struktur utama teks naratif.
+        <div class="mat-panel active" id="m3" role="tabpanel">
+          <p class="mat-intro">
+            <strong>Chapter 3: Journey to Fantasy Worlds</strong> membahas <em>narrative text</em> bertema dunia fantasi melalui tiga unit: <em>Andre and Princess Suripit</em>, <em>Back to the 90s</em>, dan <em>The Multiverse Story of Timun Mas</em>. Fokus tata bahasanya adalah <strong>was / were</strong>, <strong>indirect speech untuk pertanyaan</strong>, serta struktur teks naratif.
+          </p>
+
+          <div class="unit-sec">
+            <div class="unit-kicker">Unit 1 · Andre and Princess Suripit</div>
+            <h3>Penggunaan <em>was</em> dan <em>were</em></h3>
+            <p>Untuk menceritakan <strong>situasi, kondisi, perasaan, atau keberadaan</strong> di masa lampau yang tidak melibatkan kata kerja aksi, gunakan <strong>was</strong> atau <strong>were</strong>.</p>
+            <div class="formula-chip">Tunggal (I, He, She, It) → was &nbsp;|&nbsp; Jamak (You, We, They) → were</div>
+            <table class="code-table">
+              <thead>
+                <tr><th>Subjek</th><th>To Be</th><th>Contoh dari Buku</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tunggal (<em>He</em>)</td><td><strong>was</strong></td><td><em>He was no longer at home.</em></td></tr>
+                <tr><td>Tunggal (<em>message</em>)</td><td><strong>was</strong></td><td><em>There was a strange message from the game.</em></td></tr>
+                <tr><td>Jamak (<em>gauntlets</em>)</td><td><strong>were</strong></td><td><em>There were also gauntlets on his hands.</em></td></tr>
+                <tr><td>Jamak (<em>backpacks</em>)</td><td><strong>were</strong></td><td><em>There were two backpacks; one was big and the other was small.</em></td></tr>
+              </tbody>
+            </table>
           </div>
 
-          <div class="mat-card c3">
-            <h3>Unit 1: Andre and Princess Suripit — Penggunaan <code>was</code> dan <code>were</code></h3>
-            <p><b>Alur Cerita:</b> Andre masuk ke dunia fantasi <i>Mangrovian</i> dengan baju zirah kesatria dan sarung tangan besi (<i>gauntlets</i>). Bersama Princess Suripit, ia menggunakan peta tua menuju <i>Dragon Hill</i> untuk mengambil anggrek hitam langka yang dijaga seekor naga di dalam gua.</p>
-            <p><b>Penjelasan Tata Bahasa:</b> Saat bercerita tentang masa lampau, tidak semua kalimat berisi tindakan (<i>action</i>). Untuk menyatakan <b>kondisi, situasi, perasaan, lokasi, atau fakta</b> di masa lalu, gunakan <b>was</b> atau <b>were</b>.</p>
-            <div class="formula-pill">Tunggal (I, He, She, It) → was &nbsp;|&nbsp; Jamak (You, We, They) → were</div>
-            <div class="mini-table-wrap">
-              <table class="mini-table">
-                <thead>
-                  <tr><th>Subjek</th><th>To Be</th><th>Contoh Kalimat</th><th>Keterangan</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Tunggal (<i>He</i>)</td><td><b>was</b></td><td><i>He <b>was</b> no longer at home.</i></td><td>Dia tidak lagi di rumah (1 orang).</td></tr>
-                  <tr><td>Tunggal (<i>Andre</i>)</td><td><b>was</b></td><td><i>Andre <b>was</b> shocked when he got back home.</i></td><td>Menjelaskan perasaan di masa lalu.</td></tr>
-                  <tr><td>Jamak (<i>gauntlets</i>)</td><td><b>were</b></td><td><i>There <b>were</b> also gauntlets on his hands.</i></td><td><i>gauntlets</i> bentuk jamak (berakhiran -s).</td></tr>
-                  <tr><td>Jamak (<i>some orchids</i>)</td><td><b>were</b></td><td><i>There <b>were</b> some orchids from the game.</i></td><td>Ada beberapa anggrek dari gim.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="mat-card c3">
-            <h3>Unit 2: Back to the 90s — Indirect Speech for Questions</h3>
-            <p><b>Alur Cerita:</b> Dalam cerita <i>Time Travel Car</i>, Monita menaiki mobil misterius yang membawanya kembali ke tahun 1992. Ia terbangun di gudang dan berinteraksi dengan petugas keamanan serta warga sekitar.</p>
-            <p><b>Aturan Ubah Direct → Indirect Question:</b></p>
+          <div class="unit-sec">
+            <div class="unit-kicker">Unit 2 · Back to the 90s</div>
+            <h3>Indirect Speech for Questions (Reported Questions)</h3>
+            <p><em>Direct speech</em> mengutip ucapan langsung dengan tanda petik (<code>"..."</code>), sedangkan <em>indirect speech</em> melaporkan kembali perkataan orang lain tanpa tanda petik.</p>
             <ol>
-              <li>Ubah susunan kalimat tanya menjadi <b>kalimat berita (Subjek + Kata Kerja)</b>.</li>
-              <li><b>Hilangkan tanda kutip dan tanda tanya (?)</b>, serta hapus kata bantu <i>do/does/did</i>.</li>
-              <li>Sesuaikan kata ganti (<i>I/you → he/she</i>) dan mundurkan <i>tense</i> ke bentuk lampau (<i>is → was</i>, <i>can → could</i>, <i>know → knew</i>).</li>
-              <li>Untuk <b>Yes/No Question</b> pakai <b>if / whether</b>; untuk <b>Wh-Question</b> tetap pakai <i>what/where/why/who/when/how</i>.</li>
+              <li>Ubah urutan tanya menjadi <strong>kalimat berita (Subjek + Verb)</strong> dan hapus tanda tanya.</li>
+              <li>Hapus kata bantu <code>do / does / did</code> pada kalimat tanya.</li>
+              <li>Untuk <strong>Yes/No Question</strong>, gunakan penghubung <strong>if</strong> atau <strong>whether</strong>.</li>
+              <li>Untuk <strong>Wh-Question</strong>, pertahankan kata tanya (<code>what, where, why, who, when, how</code>).</li>
+              <li>Mundurkan <em>tense</em> jika kalimat pengantar lampau (<em>asked / said</em>):</li>
             </ol>
+            <table class="code-table">
+              <thead>
+                <tr><th>Direct Speech</th><th>Indirect Speech</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>V1 / am, is, are</code></td><td><code>V2 / was, were</code></td></tr>
+                <tr><td><code>V2 / was, were</code></td><td><code>had + V3 / had been</code></td></tr>
+                <tr><td><code>has / have + V3</code></td><td><code>had + V3</code></td></tr>
+                <tr><td><code>will / can / may / must</code></td><td><code>would / could / might / had to</code></td></tr>
+                <tr><td><code>now / today / tomorrow</code></td><td><code>then / that day / the next day</code></td></tr>
+              </tbody>
+            </table>
             <div class="example-box">
-              <div class="example-title">Contoh Perubahan Direct → Indirect</div>
-              • <i>Yes/No:</i> "Do you know SMP Merdeka?" → Monita asked <b>if the man knew SMP Merdeka</b>.<br />
-              • <i>Yes/No:</i> "Do you want some water?" → He asked Monita <b>whether she wanted some water or not</b>.<br />
-              • <i>Wh-Q:</i> "What date is it today?" → Monita asked <b>what day it was</b>.<br />
-              • <i>Wh-Q:</i> "Where can I buy this newspaper?" → Monita asked <b>where she could buy the newspaper</b>.<br />
-              • <i>Wh-Q:</i> "Where do you live?" → The security officer asked Monita <b>where she lived</b>.<br />
-              • <i>Wh-Q:</i> "Why do you want to meet the professor?" → He asked <b>why she wanted to meet the professor</b>.<br />
-              • <i>Wh-Q:</i> "How can you get to 1992?" → He asked Monita <b>how she could get to 1992</b>.
+              • Monita asked, “Do you know SMP Merdeka?” → <strong>Monita asked if the man knew SMP Merdeka.</strong><br />
+              • Security officer: “Do you want some water?” → <strong>He asked Monita whether she wanted some water or not.</strong><br />
+              • Security officer: “Where do you live?” → <strong>He asked Monita where she lived.</strong><br />
+              • Monita asked, “Where am I?” → <strong>Monita asked where she was.</strong><br />
+              • Monita asked, “Where can I buy this newspaper?” → <strong>Monita asked where she could buy the newspaper.</strong><br />
+              • Officer: “How can you get to 1992?” → <strong>He asked Monita how she could get to 1992.</strong>
             </div>
           </div>
 
-          <div class="mat-card c3">
-            <h3>Unit 3: The Multiverse Story of Timun Mas — Struktur Narrative Text</h3>
-            <p>Teks naratif bertujuan menghibur pembaca dengan menceritakan peristiwa imajinatif atau kejadian tak terduga (<i>unusual and unexpected events</i>). Keempat strukturnya:</p>
+          <div class="unit-sec">
+            <div class="unit-kicker">Unit 3 · The Multiverse Story of Timun Mas</div>
+            <h3>Struktur Narrative Text</h3>
             <ul>
-              <li><b>Orientation (Pembuka):</b> Mengenalkan tokoh (<i>who</i>), waktu (<i>when</i>), dan tempat (<i>where</i>).</li>
-              <li><b>Complication (Masalah):</b> Munculnya konflik, ancaman, atau kejadian tak terduga.</li>
-              <li><b>Resolution (Penyelesaian):</b> Cara tokoh menyelesaikan masalah (bahagia atau sedih).</li>
-              <li><b>Coda (Penutup — opsional):</b> Pesan moral, perubahan sifat tokoh, atau refleksi akhir.</li>
+              <li><strong>Orientation:</strong> Pembuka cerita yang mengenalkan tokoh (Timun Mas, orang tua, Raksasa), waktu, dan latar tempat.</li>
+              <li><strong>Complication:</strong> Munculnya konflik/masalah (Raksasa mengejar Timun Mas karena janji orang tuanya).</li>
+              <li><strong>Resolution:</strong> Penyelesaian konflik. Di versi <em>Multiverse</em>, Timun Mas memakai 3 benda ajaib: <strong>pencil</strong> (jadi <em>digital board</em>), <strong>pen</strong> (jadi panggung pidato bahasa Inggris), dan <strong>eraser</strong> (jadi labirin tempat mereka akhirnya bekerja sama dengan ponsel pintar dan berdamai).</li>
+              <li><strong>Coda:</strong> Bagian akhir / pesan penutup cerita (Timun Mas kembali hidup bahagia bersama orang tuanya dan berteman dengan Raksasa).</li>
             </ul>
-            <div class="example-box">
-              <div class="example-title">Contoh Pemetaan di The Multiverse Story of Timun Mas</div>
-              • <b>Orientation:</b> Desa, hutan, taman labirin, dan panggung. Tokoh: Timun Mas, Raksasa, orang tua Timun Mas, pembawa acara, dan penonton.<br />
-              • <b>Complication:</b> Raksasa mengejar Timun Mas karena janji orang tuanya.<br />
-              • <b>Resolution:</b> Timun Mas melempar pensil (papan digital), pulpen (panggung pidato Inggris), dan penghapus (labirin). Mereka akhirnya bekerja sama memakai ponsel pintar untuk keluar dan menjadi teman.<br />
-              • <b>Coda:</b> Kecerdasan dan kerja sama dapat menyelesaikan konflik dengan damai.
-            </div>
           </div>
         </div>
 
         <!-- Chapter 4 -->
-        <div class="mat-panel" id="m4">
-          <div class="mat-intro">
-            <b>Fokus Chapter 4:</b> Peduli lingkungan melalui <b>upcycling</b> barang bekas, mendeskripsikan benda dengan <b>adjective order</b>, transaksi barang <b>preloved</b>, dan menulis teks deskriptif menggunakan <b>passive voice</b>.
-          </div>
+        <div class="mat-panel" id="m4" role="tabpanel">
+          <p class="mat-intro">
+            <strong>Chapter 4: Upcycling Used Materials</strong> mengajak siswa peduli lingkungan melalui <em>upcycling</em>: proses mengubah barang bekas menjadi produk baru yang lebih berguna dan bernilai tinggi sambil mempertahankan bentuk aslinya (berbeda dari <em>recycling</em> yang menguraikan material).
+          </p>
 
-          <div class="mat-card c4">
-            <h3>Unit 1: Look at My New Creation — Upcycling &amp; Adjective Order</h3>
-            <p><b>Upcycling vs. Recycling:</b> <i>Upcycling</i> mengubah barang bekas menjadi produk baru yang <b>lebih berguna dan bernilai tinggi</b> tanpa menghancurkan bentuk aslinya (mis. botol plastik bekas jadi pot tanaman, kaus lama jadi tas belanja). <i>Recycling</i> menguraikan bahan dasar untuk dilebur ulang.</p>
-            <div class="formula-pill">Opinion → Size → Shape → Material → Purpose + Noun</div>
-            <div class="mini-table-wrap">
-              <table class="mini-table">
-                <thead>
-                  <tr><th>Urutan</th><th>Kategori</th><th>Arti</th><th>Contoh Kata</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>1</td><td><b>Opinion</b></td><td>Penilaian</td><td><i>beautiful, nice, ugly, colorful, creative</i></td></tr>
-                  <tr><td>2</td><td><b>Size</b></td><td>Ukuran</td><td><i>big, small, tiny</i></td></tr>
-                  <tr><td>3</td><td><b>Shape</b></td><td>Bentuk</td><td><i>round, square, circular, rectangular</i></td></tr>
-                  <tr><td>4</td><td><b>Material</b></td><td>Bahan</td><td><i>plastic, wooden, metal</i></td></tr>
-                  <tr><td>5</td><td><b>Purpose</b></td><td>Kegunaan</td><td><i>storage</i> (penyimpanan), <i>decorative</i> (hiasan)</td></tr>
-                </tbody>
-              </table>
-            </div>
+          <div class="unit-sec">
+            <div class="unit-kicker">Unit 1 · Look at My New Creation</div>
+            <h3>Adjective Order &amp; Material Expressions</h3>
+            <div class="formula-chip">Opinion → Size → Shape → Material → Purpose + Noun</div>
+            <table class="code-table">
+              <thead>
+                <tr><th>Kategori</th><th>Contoh Kata</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Opinion</strong></td><td><em>beautiful, ugly, nice, colorful, creative</em></td></tr>
+                <tr><td><strong>Size</strong></td><td><em>big, small, tiny</em></td></tr>
+                <tr><td><strong>Shape</strong></td><td><em>round, square, circular, rectangular</em></td></tr>
+                <tr><td><strong>Material</strong></td><td><em>plastic, wooden, metal, cardboard</em></td></tr>
+                <tr><td><strong>Purpose</strong></td><td><em>storage, decorative</em></td></tr>
+              </tbody>
+            </table>
             <div class="example-box">
-              <div class="example-title">Contoh Frasa &amp; Pola Presentasi</div>
-              • <i>A <b>beautiful small circular plastic</b> cap</i> (Tutup plastik bundar kecil yang cantik).<br />
-              • <i>A <b>colorful big rectangular wooden storage</b> box</i> (Kotak penyimpanan kayu persegi panjang besar yang berwarna-warni).<br />
-              • <i>A <b>creative tiny round metal decorative</b> item</i> (Hiasan logam bulat mungil yang kreatif).<br />
-              • <b>Pola presentasi:</b> <i>"This is a [adjective order] + [noun]. It is made from [original material] and used for [function]."</i>
+              • <em>A beautiful small circular plastic cap</em><br />
+              • <em>A colorful big rectangular wooden storage box</em><br />
+              • <em>A creative tiny round metal decorative item</em><br />
+              • <em>A small blue cardboard pencil holder</em> (pola dasar: ukuran → warna → bahan → benda)
             </div>
+            <p style="margin-top:12px;"><strong>Perbedaan <em>made of</em>, <em>made from</em>, dan <em>made by</em>:</strong></p>
+            <ul>
+              <li><strong>made of:</strong> bahan masih terlihat/dikenali (<em>The box is made of cardboard</em>).</li>
+              <li><strong>made from:</strong> bahan diubah fungsi/bentuknya (<em>The holder is made from a used box</em>).</li>
+              <li><strong>made by:</strong> menyebut pembuat/pelaku (<em>The holder is made by students</em>).</li>
+            </ul>
           </div>
 
-          <div class="mat-card c4">
-            <h3>Unit 2: They're on Sale! — Preloved Goods &amp; Ekspresi Harga</h3>
-            <p><b>Preloved goods</b> adalah barang bekas pakai berkualitas baik yang masih sangat layak digunakan. Kamu berlatih membaca komik/deskripsi singkat tentang harga dan bernegosiasi secara sopan.</p>
+          <div class="unit-sec">
+            <div class="unit-kicker">Unit 2 · They're on Sale!</div>
+            <h3>Preloved Goods &amp; Menanyakan Harga</h3>
+            <p><strong>Preloved goods</strong> adalah barang bekas pakai berkualitas baik yang masih sangat layak digunakan kembali.</p>
             <div class="example-box">
-              <div class="example-title">Contoh Ungkapan Transaksi &amp; Hitungan Diskon</div>
-              • <b>Menanyakan harga:</b> <i>"How much is it / the backpack?"</i> → <i>"It is 50.000 rupiahs."</i><br />
-              • <b>Negosiasi sopan:</b> <i>"Can you give me a discount?"</i> / <i>"How about [harga lebih rendah]?"</i><br />
-              • <b>Menghitung diskon:</b> Harga Rp80.000 diskon 25% → potongan <code>25/100 × 80.000 = 20.000</code> → bayar <b>Rp60.000</b>.
+              • Tunggal: <em>“How much is this holder?” → “It is eight thousand rupiah.”</em><br />
+              • Jamak: <em>“How much are these two holders?” → “They are sixteen thousand rupiah altogether.”</em><br />
+              • Catatan: Gunakan <strong>How much</strong> untuk harga, bukan <strong>How many</strong> (jumlah).<br />
+              • Transaksi sopan: <em>“I would like two holders, please.”</em> / <em>“Here is your change.”</em>
             </div>
           </div>
 
-          <div class="mat-card c4">
-            <h3>Unit 3: Let's Donate — Passive Voice (Kalimat Pasif)</h3>
-            <p><b>Konteks Bacaan:</b> Teks deskriptif tentang toko amal seperti <i>Garuda Village Charity Shop</i>. Kalimat pasif menekankan <b>objek/benda yang dikenai tindakan</b> daripada pelakunya, dan wajib memakai <b>to be + Verb 3 (past participle)</b>.</p>
-            <div class="formula-pill">Simple Present: S + is/am/are + V3 &nbsp;|&nbsp; Simple Past: S + was/were + V3</div>
-            <div class="mini-table-wrap">
-              <table class="mini-table">
-                <thead>
-                  <tr><th>Tense</th><th>Kalimat Aktif</th><th>Kalimat Pasif</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Simple Present</td><td><i>Galang brings binoculars to the forest.</i></td><td><i><b>Binoculars are brought</b> by Galang to the forest.</i></td></tr>
-                  <tr><td>Simple Present</td><td><i>Monita sees a helmeted hornbill.</i></td><td><i><b>A helmeted hornbill is seen</b> by Monita.</i></td></tr>
-                  <tr><td>Simple Present</td><td><i>Student volunteers run the charity shop.</i></td><td><i><b>It is run</b> by student volunteers.</i></td></tr>
-                  <tr><td>Simple Past</td><td><i>Galang brought old books yesterday.</i></td><td><i><b>Old books were brought</b> by Galang yesterday.</i></td></tr>
-                </tbody>
-              </table>
+          <div class="unit-sec">
+            <div class="unit-kicker">Unit 3 · Let's Donate</div>
+            <h3>Passive Voice (Kalimat Pasif)</h3>
+            <p>Pada konteks toko amal (<em>Garuda Village Charity Shop</em>), kalimat pasif dipakai untuk menekankan objek atau proses.</p>
+            <div class="formula-chip">Present: S + is / are + V3 &nbsp;|&nbsp; Past: S + was / were + V3</div>
+            <div class="example-box">
+              • <em>The paper <strong>is folded</strong>.</em> / <em>The holders <strong>are displayed</strong>.</em><br />
+              • <em>The stall <strong>is run</strong> by student volunteers.</em> (V3 dari <em>run</em> tetap <strong>run</strong>, bukan <em>ran</em>)<br />
+              • <em>Binoculars <strong>are brought</strong> by Galang to the forest.</em><br />
+              • <em>The bag <strong>was made</strong> from used fabric.</em> (Past Passive)<br />
+              • <em>The old boxes <strong>were turned</strong> into decorations.</em> (Past Passive)
             </div>
           </div>
         </div>
 
         <!-- Chapter 5 -->
-        <div class="mat-panel" id="m5">
-          <div class="mat-intro">
-            <b>Fokus Chapter 5:</b> Membangun literasi dan keamanan digital melalui <b>Procedure Text</b>, kalimat <b>Imperative</b> (termasuk dengan <i>always/never</i>), serta langkah memeriksa fakta untuk melawan berita palsu (<i>hoax</i>).
-          </div>
+        <div class="mat-panel" id="m5" role="tabpanel">
+          <p class="mat-intro">
+            <strong>Chapter 5: Digital Life</strong> melatih literasi digital, keamanan akun siber, mengenali dan menangkal hoaks di media sosial, serta menulis <em>procedure text</em>.
+          </p>
 
-          <div class="mat-card c5">
-            <h3>Unit 1: Let's Check the Facts! — Imperative Sentences</h3>
-            <p><b>Konteks Kegiatan:</b> Menyimak dialog cara mencari informasi di internet, monolog membuat buku saku (<i>pocketbook</i>), serta berlatih percakapan instruksi digital.</p>
-            <p><b>Aturan Utama:</b> Kalimat perintah/instruksi (<i>imperative</i>) selalu dimulai <b>langsung dengan kata kerja dasar (Verb 1) tanpa subjek</b> karena subjeknya tersirat adalah <i>you</i>.</p>
+          <div class="unit-sec">
+            <div class="unit-kicker">Unit 1 · Let's Check the Facts!</div>
+            <h3>Imperative Sentences (Kalimat Perintah)</h3>
+            <p>Kalimat imperatif digunakan untuk memberi instruksi/perintah dalam teks prosedur (contohnya mencari fakta lewat mesin pencari atau membuat buku saku / <em>pocket book</em>). Selalu dimulai langsung dengan <strong>Verb 1</strong> tanpa subjek.</p>
             <div class="example-box">
-              <div class="example-title">Contoh Kalimat Imperatif</div>
-              • <i><b>Open</b> the browser!</i> (Buka peramban!)<br />
-              • <i><b>Type</b> the specific keywords in the search engine!</i> (Ketik kata kunci spesifik di mesin pencari!)<br />
-              • <i><b>Fold</b> the paper in half to make your pocketbook.</i> (Lipat kertas menjadi dua untuk membuat buku saku.)<br />
-              • <i><b>Read</b> the full article first, not just the clickbait headline.</i> (Baca seluruh isi artikel terlebih dahulu.)
+              • <strong>Open</strong> a web browser on your laptop.<br />
+              • <strong>Type</strong> the key words in the search box.<br />
+              • <strong>Click</strong> the search tab beside the search box.<br />
+              • <strong>Rephrase</strong> your search to get different results.<br />
+              • <strong>Fold</strong> the paper into eighths.
             </div>
           </div>
 
-          <div class="mat-card c5">
-            <h3>Unit 2: Stay Safe in the Digital World — Aturan dengan <code>Always</code> &amp; <code>Never</code></h3>
-            <p>Untuk memberi aturan keamanan saat menggunakan internet, tempatkan <b>always</b> (selalu — wajib dilakukan) atau <b>never</b> (jangan pernah — dilarang) <b>di awal kalimat tepat sebelum kata kerja utama</b>.</p>
-            <div class="formula-pill">Always + Verb 1 ... &nbsp;|&nbsp; Never + Verb 1 ...</div>
-            <div class="example-box">
-              <div class="example-title">Contoh Aturan Aman di Internet</div>
-              • <i><b>Always keep</b> your personal information private.</i> (Selalu jaga informasi pribadimu tetap rahasia.)<br />
-              • <i><b>Always hide</b> your phone numbers!</i> (Selalu sembunyikan nomor teleponmu!)<br />
-              • <i><b>Never give out</b> any personal information such as your full name, address, phone number, or school name.</i><br />
-              • <i><b>Never click</b> it!</i> (Jangan pernah mengeklik tautan mencurigakan!)
-            </div>
-            <h4>Langkah Aman Menghadapi Pesan Berbahaya / Cyberbullying:</h4>
+          <div class="unit-sec">
+            <div class="unit-kicker">Unit 2 · Stay Safe in the Digital World</div>
+            <h3>Imperative dengan <em>Always</em> &amp; <em>Never</em> + 10 Tips Keamanan Siber</h3>
+            <div class="formula-chip">Always + V1 ... &nbsp;|&nbsp; Never + V1 ...</div>
+            <p><em>Always</em> dan <em>never</em> ditempatkan di awal tepat sebelum kata kerja utama (contoh: <em>Always keep your personal information private</em>, <em>Never click it!</em>).</p>
             <ol>
-              <li>Jangan langsung membalas pesan tersebut (<i>Don't reply immediately</i>).</li>
-              <li>Ambil tangkapan layar dan simpan sebagai bukti (<i>Take screenshots and save the messages</i>).</li>
-              <li>Laporkan, blokir, atau bisukan pesan/pengirim (<i>Report, block, or mute</i>).</li>
-              <li>Beri tahu orang dewasa tepercaya seperti orang tua atau guru (<i>Tell any trusted adult</i>).</li>
+              <li>Simpan informasi pribadi untuk diri sendiri.</li>
+              <li>Gunakan nama panggilan (<em>nickname</em>) dan <em>avatar</em> di profil.</li>
+              <li>Kunjungi situs aman yang sudah diperiksa orang dewasa tepercaya.</li>
+              <li>Jangan pernah berbicara atau mengirim foto diri kepada orang asing.</li>
+              <li>Jangan pernah menemui orang yang baru dikenal di internet.</li>
+              <li>Jangan berikan kata sandi selain kepada orang tua; ganti secara berkala.</li>
+              <li>Jangan isi formulir daring tanpa bertanya kepada orang dewasa.</li>
+              <li>Blokir/hapus email tak dikenal dan jangan buka lampiran berbahaya.</li>
+              <li>Hanya unduh berkas setelah meminta izin orang dewasa.</li>
+              <li>Gunakan tombol <em>Report / Block</em> dan selalu lapor ke orang dewasa tepercaya jika mengalami <em>cyberbullying</em>.</li>
             </ol>
           </div>
 
-          <div class="mat-card c5">
-            <h3>Unit 3: Turn Back Hoax! — Procedure Text &amp; Fact-Checking</h3>
-            <p><b>3 Struktur Inti Procedure Text:</b></p>
-            <ol>
-              <li><b>Goal / Purpose:</b> Tujuan kegiatan (contoh: <i>How to be an expert fact-checker</i>).</li>
-              <li><b>Materials needed:</b> Bahan/alat yang dibutuhkan (opsional untuk prosedur digital).</li>
-              <li><b>Steps / Instructions:</b> Urutan langkah kerja yang jelas.</li>
-            </ol>
-            <h4>4 Langkah Mengenali Hoaks:</h4>
+          <div class="unit-sec">
+            <div class="unit-kicker">Unit 3 · Turn Back Hoax!</div>
+            <h3>Struktur Procedure Text &amp; Cek Fakta</h3>
             <ul>
-              <li><b>Bersikap kritis &amp; gali lebih dalam:</b> Jangan mudah percaya judul sensasional/<i>clickbait</i>.</li>
-              <li><b>Cek sumber &amp; URL:</b> Akhiran <b><code>.com</code></b> biasanya situs komersial (tujuan utama menjual barang/jasa), sedangkan <b><code>.edu</code></b> umumnya digunakan oleh institusi pendidikan.</li>
-              <li><b>Cek kebaruan berita:</b> Pastikan berita masih relevan/terkini (<i>current</i>).</li>
-              <li><b>Tanyakan kepada ahli:</b> Konsultasikan kepada orang tua, guru, pustakawan, peneliti, ilmuwan, atau jurnalis.</li>
+              <li><strong>Goal / Purpose:</strong> Tujuan kegiatan.</li>
+              <li><strong>Materials needed:</strong> Alat/bahan yang diperlukan.</li>
+              <li><strong>Steps:</strong> Urutan langkah-langkah kerja.</li>
             </ul>
-            <h4>Kosakata Kunci:</h4>
-            <div class="vocab-grid">
-              <div class="vocab-chip"><b>dig deeper:</b> menggali informasi</div>
-              <div class="vocab-chip"><b>fake:</b> palsu</div>
-              <div class="vocab-chip"><b>critical:</b> kritis</div>
-              <div class="vocab-chip"><b>commercial:</b> komersial (cari untung)</div>
-            </div>
+            <p><strong>Cara mengenali berita palsu (hoaks):</strong></p>
+            <ul>
+              <li><strong>Check the source (URL):</strong> domain <code>.com</code> umumnya situs komersial (menjual barang/jasa), sedangkan <code>.edu</code> milik institusi pendidikan.</li>
+              <li><strong>Check if it is current:</strong> pastikan tanggal terbit masih relevan/terbaru.</li>
+              <li><strong>Be critical &amp; ask the experts:</strong> tanyakan kepada orang tua, guru, pustakawan, peneliti, ilmuwan, atau jurnalis.</li>
+            </ul>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section class="question-list" id="questionList"></section>
-
-    <section class="summary-card" id="summaryCard">
-      <div class="summary-head">
-        <h2>Rekap Nilai per Bab</h2>
-        <span>Ringkasan Lokal</span>
+  <!-- Reset Modal -->
+  <div class="modal-backdrop" id="resetModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <h3 id="resetTitle">Reset Session Data?</h3>
+      <p>Seluruh jawaban, skor XP, streak, dan progres pada 36 soal akan dihapus. Anda akan memulai ulang dari awal.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelResetBtn" style="padding:9px 18px;">Cancel</button>
+        <button class="btn-primary" id="confirmResetBtn" style="padding:9px 18px;">Reset All</button>
       </div>
-      <div class="chapter-breakdown" id="chapterBreakdown"></div>
-      <div class="motivation" id="motivationBox">Mulai kerjakan soal di atas untuk melihat evaluasi belajarmu. Semua jawaban tersimpan otomatis.</div>
-    </section>
-
-    <footer>
-      Progres &amp; tema tersimpan di browser ini (localStorage) • Mengacu pada buku English for Nusantara Kelas IX (Kemendikbudristek, 2022)
-    </footer>
-  </main>
+    </div>
+  </div>
 
   <script>
-    const STORAGE_KEY = "eng9_sem2_nusantara_v3";
+    const STORAGE_KEY = "eng9_sem2_nusantara_v4";
+    const LETTERS = ["A", "B", "C", "D"];
+    const TTS_OK = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
 
+    /* Preserved verbatim: all 36 questions, options, answers, and explanations */
     const QUESTIONS = [
-      {
-        id: 1,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 1: Andre and Princess Suripit",
-        question: "Complete the sentence describing a past condition: \"He ___ no longer at home; he was in Mangrovian.\"",
-        options: ["was", "were", "is", "are"],
-        answer: 0,
-        explanation: "Subjek \"He\" adalah tunggal (singular) dan konteks kalimatnya masa lampau (past tense, terlihat dari \"he was in Mangrovian\"). Jadi to be yang tepat adalah \"was\"."
-      },
-      {
-        id: 2,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 1: Andre and Princess Suripit",
-        question: "Choose the correct word to complete the sentence: \"There ___ also gauntlets on Andre's hands.\"",
-        options: ["was", "is", "were", "be"],
-        answer: 2,
-        explanation: "Kata benda setelahnya adalah \"gauntlets\" (jamak / plural, berakhiran -s). Dalam menceritakan kondisi masa lampau, gunakan \"were\" untuk subjek jamak."
-      },
-      {
-        id: 3,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 1: Andre and Princess Suripit",
-        question: "\"Andre and Princess Suripit ___ worried about the dragon guarding the rare orchid on Dragon Hill.\"",
-        options: ["was", "were", "had", "did"],
-        answer: 1,
-        explanation: "Subjek \"Andre and Princess Suripit\" berjumlah dua orang (jamak), dan diikuti kata sifat \"worried\" (bukan kata kerja aksi). Maka to be bentuk lampau yang benar adalah \"were\"."
-      },
-      {
-        id: 4,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 1: Andre and Princess Suripit",
-        question: "Which sentence uses \"was\" and \"were\" CORRECTLY to describe situations in the past?",
-        options: [
-          "There was two backpacks; one were big and the other were small.",
-          "There were two backpacks; one were big and the other was small.",
-          "There was two backpacks; one was big and the other were small.",
-          "There were two backpacks; one was big and the other was small."
-        ],
-        answer: 3,
-        explanation: "\"Two backpacks\" bersifat jamak sehingga memakai \"were\". Sementara \"one\" dan \"the other\" merujuk pada masing-masing satu tas (tunggal), sehingga memakai \"was\"."
-      },
-      {
-        id: 5,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 2: Back to the 90s",
-        question: "Change into indirect speech — Galang asked, \"Where is the toilet?\"",
-        options: [
-          "Galang asked where was the toilet.",
-          "Galang asked where the toilet was.",
-          "Galang asked where is the toilet.",
-          "Galang asked if the toilet was there."
-        ],
-        answer: 1,
-        explanation: "Pada indirect question (kalimat tanya tidak langsung), susunannya berubah menjadi kalimat berita (Subjek + Verb), tense mundur ke bentuk lampau (is → was), dan tanpa tanda tanya."
-      },
-      {
-        id: 6,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 2: Back to the 90s",
-        question: "Change into indirect speech — The security officer asked Monita, \"Where do you live?\"",
-        options: [
-          "The security officer asked Monita where she lived.",
-          "The security officer asked Monita where did she live.",
-          "The security officer asked Monita where she lives.",
-          "The security officer asked Monita if she lived."
-        ],
-        answer: 0,
-        explanation: "Untuk wh-question dalam simple present (\"Where do you live?\"), kata bantu \"do\" dihilangkan, kata ganti \"you\" berubah menjadi \"she\" (merujuk pada Monita), dan kata kerja \"live\" mundur menjadi \"lived\"."
-      },
-      {
-        id: 7,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 2: Back to the 90s",
-        question: "Change into indirect speech — Pipit asked, \"Can I see your notes?\"",
-        options: [
-          "Pipit asked can she see my notes.",
-          "Pipit asked that she can see my notes.",
-          "Pipit asked where she could see my notes.",
-          "Pipit asked if she could see my notes."
-        ],
-        answer: 3,
-        explanation: "Pertanyaan Yes/No menggunakan penghubung \"if\" atau \"whether\", subjek \"I\" berubah menjadi \"she\" (Pipit), dan modal \"can\" mundur ke bentuk lampau menjadi \"could\"."
-      },
-      {
-        id: 8,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 2: Back to the 90s",
-        question: "Change into indirect speech — The officer asked Monita, \"Do you want some water?\"",
-        options: [
-          "The officer asked Monita what she wanted.",
-          "The officer asked Monita did she want some water.",
-          "The officer asked Monita whether she wanted some water or not.",
-          "The officer asked Monita if she wants some water."
-        ],
-        answer: 2,
-        explanation: "Pertanyaan Yes/No yang diawali \"Do\" diubah menggunakan \"whether/if\", hilangkan \"do\", sesuaikan kata ganti (\"you\" → \"she\"), dan ubah verb ke past tense (\"want\" → \"wanted\")."
-      },
-      {
-        id: 9,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 3: The Multiverse Story of Timun Mas",
-        question: "In a narrative text, the opening part that introduces the characters, time, and place of the story is called ...",
-        options: ["Orientation", "Complication", "Resolution", "Coda"],
-        answer: 0,
-        explanation: "\"Orientation\" adalah bagian pembuka narrative text yang mengenalkan tokoh (who), waktu (when), dan tempat (where) terjadinya cerita."
-      },
-      {
-        id: 10,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 3: The Multiverse Story of Timun Mas",
-        question: "In a narrative story, the part where the characters face a problem or conflict and try to deal with it is called ...",
-        options: ["Orientation", "Complication", "Resolution", "Reorientation"],
-        answer: 1,
-        explanation: "\"Complication\" merupakan bagian inti cerita tempat munculnya konflik, masalah, atau kejadian tak terduga yang dihadapi tokoh utama."
-      },
-      {
-        id: 11,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 3: The Multiverse Story of Timun Mas",
-        question: "What is the main function of the \"Resolution\" stage in The Multiverse Story of Timun Mas?",
-        options: [
-          "To list the materials needed for making crafts",
-          "To introduce the magical items for the first time",
-          "To show how the characters solve the problem",
-          "To ask readers to buy a product"
-        ],
-        answer: 2,
-        explanation: "\"Resolution\" menunjukkan penyelesaian masalah atau konflik dari bagian complication, bisa berakhir bahagia (happy ending) maupun sedih (sad ending)."
-      },
-      {
-        id: 12,
-        chapter: "ch3",
-        chapterLabel: "CH.3 • Fantasy",
-        unit: "Unit 3: The Multiverse Story of Timun Mas",
-        question: "Which part of a narrative text is optional and usually provides a moral lesson or final closing reflection?",
-        options: ["Title", "Complication", "Setting", "Coda"],
-        answer: 3,
-        explanation: "\"Coda\" adalah bagian penutup opsional dalam narrative text yang berisi pesan moral, perubahan karakter, atau refleksi akhir cerita."
-      },
-      {
-        id: 13,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 1: Look at My New Creation",
-        question: "What is the correct adjective order in English when describing an upcycled object?",
-        options: [
-          "Material – Shape – Size – Opinion – Purpose",
-          "Opinion – Size – Shape – Material – Purpose",
-          "Purpose – Material – Opinion – Size – Shape",
-          "Size – Opinion – Material – Purpose – Shape"
-        ],
-        answer: 1,
-        explanation: "Urutan kata sifat yang dipelajari pada Chapter 4 Unit 1 adalah: Opinion (penilaian) → Size (ukuran) → Shape (bentuk) → Material (bahan) → Purpose (fungsi/tujuan) + Noun."
-      },
-      {
-        id: 14,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 1: Look at My New Creation",
-        question: "Choose the noun phrase that follows the CORRECT adjective order:",
-        options: [
-          "A beautiful small circular plastic cap",
-          "A plastic circular small beautiful cap",
-          "A circular beautiful plastic small cap",
-          "A small plastic beautiful circular cap"
-        ],
-        answer: 0,
-        explanation: "Urutannya tepat: beautiful (Opinion) → small (Size) → circular (Shape) → plastic (Material) → cap (Noun)."
-      },
-      {
-        id: 15,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 1: Look at My New Creation",
-        question: "Arrange the words into a proper phrase: [wooden / big / storage / colorful / rectangular] box.",
-        options: [
-          "A wooden big rectangular colorful storage box",
-          "A big wooden colorful storage rectangular box",
-          "A storage rectangular big wooden colorful box",
-          "A colorful big rectangular wooden storage box"
-        ],
-        answer: 3,
-        explanation: "Urutan yang sesuai kaidah: colorful (Opinion) → big (Size) → rectangular (Shape) → wooden (Material) → storage (Purpose) → box (Noun)."
-      },
-      {
-        id: 16,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 1: Look at My New Creation",
-        question: "How is \"upcycling\" different from \"recycling\"?",
-        options: [
-          "Upcycling throws used items into the landfill.",
-          "Upcycling burns plastic bottles to make electricity.",
-          "Upcycling keeps the original material/shape and gives it a new function or higher value.",
-          "Upcycling only uses brand-new factory materials."
-        ],
-        answer: 2,
-        explanation: "Berbeda dengan recycling yang menguraikan bahan dasar untuk dilebur ulang, upcycling mempertahankan bentuk asli barang bekas lalu mengubahnya menjadi produk baru yang lebih berguna dan bernilai."
-      },
-      {
-        id: 17,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 2: They're on Sale!",
-        question: "Buyer: \"___ is the preloved backpack?\" — Seller: \"It is 50.000 rupiahs.\"",
-        options: ["How much", "How many", "How old", "How long"],
-        answer: 0,
-        explanation: "Untuk menanyakan harga sebuah barang (tunggal / uncountable concept of money), kita menggunakan ungkapan \"How much is it / the backpack?\"."
-      },
-      {
-        id: 18,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 2: They're on Sale!",
-        question: "What does the phrase \"preloved goods\" mean?",
-        options: [
-          "Damaged items that cannot be repaired at all",
-          "Expensive imported items in luxury malls",
-          "Second-hand items that are still in good condition and usable",
-          "Free digital ebooks downloaded from the internet"
-        ],
-        answer: 2,
-        explanation: "\"Preloved goods\" adalah istilah untuk barang bekas pakai yang kualitasnya masih bagus dan sangat layak digunakan kembali."
-      },
-      {
-        id: 19,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 2: They're on Sale!",
-        question: "Which sentence is the most polite expression to negotiate a lower price at a preloved bazaar?",
-        options: [
-          "Give me this jacket for free right now!",
-          "This price is terrible, lower it!",
-          "I do not want to pay anything for this.",
-          "Can you give me a discount, please?"
-        ],
-        answer: 3,
-        explanation: "Saat bernegosiasi harga barang preloved, gunakan kalimat sopan seperti \"Can you give me a discount?\" atau \"How about [harga lebih rendah]?\"."
-      },
-      {
-        id: 20,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 2: They're on Sale!",
-        question: "Seller: \"The original price of this preloved jacket is 80.000 rupiahs. Today there is a 25% discount.\" How much do you pay?",
-        options: ["55.000 rupiahs", "60.000 rupiahs", "65.000 rupiahs", "70.000 rupiahs"],
-        answer: 1,
-        explanation: "Diskon 25% dari 80.000 adalah 20.000 (25/100 × 80.000). Jadi harga yang harus dibayar adalah 80.000 − 20.000 = 60.000 rupiahs."
-      },
-      {
-        id: 21,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 3: Let's Donate",
-        question: "Change into passive voice (Simple Present) — \"Student volunteers run the Garuda Village Charity Shop.\"",
-        options: [
-          "The Garuda Village Charity Shop was ran by student volunteers.",
-          "The Garuda Village Charity Shop runs student volunteers.",
-          "The Garuda Village Charity Shop is run by student volunteers.",
-          "The Garuda Village Charity Shop are run by student volunteers."
-        ],
-        answer: 2,
-        explanation: "Rumus Passive Simple Present: Subject (objek kalimat aktif) + is/am/are + Verb 3. \"Charity Shop\" tunggal → \"is\", Verb 3 dari \"run\" adalah \"run\"."
-      },
-      {
-        id: 22,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 3: Let's Donate",
-        question: "Complete the passive sentence (Simple Present): \"This endemic bird ___ by the government.\"",
-        options: ["is protected", "are protected", "protect", "protecting"],
-        answer: 0,
-        explanation: "\"This endemic bird\" adalah subjek tunggal, sehingga passive form Simple Present-nya menggunakan \"is\" + Verb 3 (\"protected\")."
-      },
-      {
-        id: 23,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 3: Let's Donate",
-        question: "Change into passive voice (Simple Past) — \"Galang brought old books to the charity shop yesterday.\"",
-        options: [
-          "Old books are brought by Galang to the charity shop yesterday.",
-          "Old books was brought by Galang to the charity shop yesterday.",
-          "Old books brought by Galang to the charity shop yesterday.",
-          "Old books were brought by Galang to the charity shop yesterday."
-        ],
-        answer: 3,
-        explanation: "Ada keterangan lampau \"yesterday\" (Simple Past Passive: was/were + Verb 3). Karena \"old books\" jamak, gunakan \"were\" + \"brought\"."
-      },
-      {
-        id: 24,
-        chapter: "ch4",
-        chapterLabel: "CH.4 • Upcycling",
-        unit: "Unit 3: Let's Donate",
-        question: "Which of the following sentences is written in the PASSIVE voice?",
-        options: [
-          "Monita painted the glass jar blue.",
-          "Used plastic bottles are turned into creative plant pots.",
-          "They donate clothes to the charity shop every month.",
-          "Andre makes a pencil holder from a tin can."
-        ],
-        answer: 1,
-        explanation: "Ciri kalimat pasif adalah adanya to be + Verb 3 (\"are turned\") yang menekankan objek yang dikenai tindakan (used plastic bottles)."
-      },
-      {
-        id: 25,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 1: Let's Check the Facts!",
-        question: "\"After you open the browser, fold the paper in half to make your pocketbook.\" The word \"fold\" in the instruction is an example of ...",
-        options: ["Adjective", "Noun", "Imperative verb", "Adverb"],
-        answer: 2,
-        explanation: "Kata \"fold\" digunakan untuk memberi instruksi/perintah langsung dalam procedure text (seperti langkah membuat buku saku / pocketbook), sehingga disebut imperative verb."
-      },
-      {
-        id: 26,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 1: Let's Check the Facts!",
-        question: "Which sentence is a correct imperative sentence for searching information on the internet?",
-        options: [
-          "Type the specific keywords in the search engine!",
-          "She types the specific keywords in the search engine.",
-          "Typing the specific keywords yesterday.",
-          "The keywords are very specific today."
-        ],
-        answer: 0,
-        explanation: "Kalimat imperative (perintah/instruksi) dimulai langsung dengan kata kerja dasar (Verb 1: \"Type\") tanpa subjek."
-      },
-      {
-        id: 27,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 1: Let's Check the Facts!",
-        question: "What is the main grammar rule of a positive imperative sentence in English?",
-        options: [
-          "It always ends with a question mark.",
-          "It uses past tense verbs (Verb 2).",
-          "It must start with a subject like \"He\" or \"She\".",
-          "It starts directly with the base verb (Verb 1) without a subject."
-        ],
-        answer: 3,
-        explanation: "Imperative sentence positif menggunakan Verb 1 (bentuk dasar) langsung di awal kalimat karena subjeknya secara tersirat selalu \"you\"."
-      },
-      {
-        id: 28,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 1: Let's Check the Facts!",
-        question: "Which instruction best fits the procedure step for checking facts online?",
-        options: [
-          "Close the article and believe the headline immediately.",
-          "Read the full article first, not just the clickbait headline.",
-          "Forward the link to all family groups right away.",
-          "Ignore the date when the article was published."
-        ],
-        answer: 1,
-        explanation: "Untuk memeriksa fakta di internet, kita perlu membaca isi artikel secara menyeluruh dan tidak hanya terpancing judul clickbait."
-      },
-      {
-        id: 29,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 2: Stay Safe in the Digital World",
-        question: "Complete the online safety rule: \"___ keep your personal information private when using the internet.\"",
-        options: ["Always", "Never", "Seldom", "Hardly"],
-        answer: 0,
-        explanation: "Menjaga kerahasiaan data pribadi adalah tindakan wajib dan positif saat daring, sehingga kata frekuensi yang tepat adalah \"Always\"."
-      },
-      {
-        id: 30,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 2: Stay Safe in the Digital World",
-        question: "Complete the online safety rule: \"___ give out your full name, home address, or phone number to strangers online.\"",
-        options: ["Always", "Please", "Often", "Never"],
-        answer: 3,
-        explanation: "Memberikan data pribadi sensitif kepada orang asing di internet sangat berbahaya, sehingga harus dilarang dengan kata \"Never\"."
-      },
-      {
-        id: 31,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 2: Stay Safe in the Digital World",
-        question: "Where do \"always\" and \"never\" usually appear in an imperative sentence for digital safety?",
-        options: [
-          "At the very end after the punctuation mark",
-          "First, right before the main verb",
-          "Between an adjective and a noun",
-          "After the object of the sentence"
-        ],
-        answer: 1,
-        explanation: "Dalam pola imperative Chapter 5 Unit 2, \"always\" dan \"never\" ditempatkan di awal tepat sebelum kata kerja utama (contoh: \"Always hide…\", \"Never click…\")."
-      },
-      {
-        id: 32,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 2: Stay Safe in the Digital World",
-        question: "If you receive a threatening or cyberbullying message online, what is the safest step to take?",
-        options: [
-          "Reply immediately with angry words",
-          "Share your password with the sender to make peace",
-          "Take screenshots as evidence, do not reply, and report/block the sender",
-          "Delete your evidence and keep it secret from trusted adults"
-        ],
-        answer: 2,
-        explanation: "Langkah aman menghadapi pesan jahat/cyberbullying adalah tidak langsung membalas, mengambil tangkapan layar (screenshot) sebagai bukti, melapor/memblokir pengirim, dan memberi tahu orang dewasa tepercaya."
-      },
-      {
-        id: 33,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 3: Turn Back Hoax!",
-        question: "What are the three core elements (structure) of a procedure text?",
-        options: [
-          "Orientation, Complication, Resolution",
-          "Goal/Purpose, Materials needed, Steps/Instructions",
-          "Thesis, Arguments, Reiteration",
-          "Title, Rhyme, Stanza"
-        ],
-        answer: 1,
-        explanation: "Teks prosedur tersusun atas Goal/Purpose (tujuan), Materials needed (bahan/alat yang dibutuhkan), dan Steps/Instructions (langkah-langkah)."
-      },
-      {
-        id: 34,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 3: Turn Back Hoax!",
-        question: "When checking the source of online news, what does a website URL ending in \".edu\" usually indicate?",
-        options: [
-          "An educational institution",
-          "A commercial shopping website",
-          "A personal entertainment blog",
-          "An anonymous social media account"
-        ],
-        answer: 0,
-        explanation: "Akhiran domain \".edu\" (education) umumnya digunakan oleh institusi pendidikan."
-      },
-      {
-        id: 35,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 3: Turn Back Hoax!",
-        question: "What does a website URL ending in \".com\" usually tell us about its main purpose?",
-        options: [
-          "It is strictly a government archive.",
-          "It is always a scientific university journal.",
-          "It is an official military base portal.",
-          "It belongs to a commercial site aimed at selling goods or services."
-        ],
-        answer: 3,
-        explanation: "Akhiran \".com\" (commercial) biasanya menunjukkan situs komersial yang tujuan utamanya menawarkan/menjual barang atau jasa, sehingga kita tetap perlu kritis memverifikasi informasinya."
-      },
-      {
-        id: 36,
-        chapter: "ch5",
-        chapterLabel: "CH.5 • Digital",
-        unit: "Unit 3: Turn Back Hoax!",
-        question: "Which of the following is NOT a recommended step to become a good fact-checker against hoaxes?",
-        options: [
-          "Check the source and URL of the website",
-          "Check if the news is current (up-to-date)",
-          "Share it immediately so friends can guess if it is true",
-          "Ask experts such as teachers, librarians, or scientists"
-        ],
-        answer: 2,
-        explanation: "Menyebarkan berita yang belum jelas kebenarannya justru ikut menyebarkan hoaks. Langkah yang benar adalah cek sumber, cek kebaruan berita, bersikap kritis, dan bertanya kepada ahli."
-      }
+      { id: 1, chapter: "ch3", unit: "Ch. 3 · Unit 1 · Andre and Princess Suripit", question: "Complete the sentence describing a past condition: \"He ___ no longer at home; he was in Mangrovian.\"", options: ["was", "were", "is", "are"], answer: 0, explanation: "Subjek \"He\" adalah tunggal (singular) dan konteks kalimatnya masa lampau (past tense, terlihat dari \"he was in Mangrovian\"). Jadi to be yang tepat adalah \"was\"." },
+      { id: 2, chapter: "ch3", unit: "Ch. 3 · Unit 1 · Andre and Princess Suripit", question: "Choose the correct word to complete the sentence: \"There ___ also gauntlets on Andre's hands.\"", options: ["was", "is", "were", "be"], answer: 2, explanation: "Kata benda setelahnya adalah \"gauntlets\" (jamak / plural, berakhiran -s). Dalam menceritakan kondisi masa lampau, gunakan \"were\" untuk subjek jamak." },
+      { id: 3, chapter: "ch3", unit: "Ch. 3 · Unit 1 · Andre and Princess Suripit", question: "\"Andre and Princess Suripit ___ worried about the dragon guarding the rare orchid on Dragon Hill.\"", options: ["was", "were", "had", "did"], answer: 1, explanation: "Subjek \"Andre and Princess Suripit\" berjumlah dua orang (jamak), dan diikuti kata sifat \"worried\" (bukan kata kerja aksi). Maka to be bentuk lampau yang benar adalah \"were\"." },
+      { id: 4, chapter: "ch3", unit: "Ch. 3 · Unit 1 · Andre and Princess Suripit", question: "Which sentence uses \"was\" and \"were\" CORRECTLY to describe situations in the past?", options: ["There was two backpacks; one were big and the other were small.", "There were two backpacks; one were big and the other was small.", "There was two backpacks; one was big and the other were small.", "There were two backpacks; one was big and the other was small."], answer: 3, explanation: "\"Two backpacks\" bersifat jamak sehingga memakai \"were\". Sementara \"one\" dan \"the other\" merujuk pada masing-masing satu tas (tunggal), sehingga memakai \"was\"." },
+      { id: 5, chapter: "ch3", unit: "Ch. 3 · Unit 2 · Back to the 90s", question: "Change into indirect speech — Galang asked, \"Where is the toilet?\"", options: ["Galang asked where was the toilet.", "Galang asked where the toilet was.", "Galang asked where is the toilet.", "Galang asked if the toilet was there."], answer: 1, explanation: "Pada indirect question (kalimat tanya tidak langsung), susunannya berubah menjadi kalimat berita (Subjek + Verb), tense mundur ke bentuk lampau (is → was), dan tanpa tanda tanya." },
+      { id: 6, chapter: "ch3", unit: "Ch. 3 · Unit 2 · Back to the 90s", question: "Change into indirect speech — The security officer asked Monita, \"Where do you live?\"", options: ["The security officer asked Monita where she lived.", "The security officer asked Monita where did she live.", "The security officer asked Monita where she lives.", "The security officer asked Monita if she lived."], answer: 0, explanation: "Untuk wh-question dalam simple present (\"Where do you live?\"), kata bantu \"do\" dihilangkan, kata ganti \"you\" berubah menjadi \"she\" (merujuk pada Monita), dan kata kerja \"live\" mundur menjadi \"lived\"." },
+      { id: 7, chapter: "ch3", unit: "Ch. 3 · Unit 2 · Back to the 90s", question: "Change into indirect speech — Pipit asked, \"Can I see your notes?\"", options: ["Pipit asked can she see my notes.", "Pipit asked that she can see my notes.", "Pipit asked where she could see my notes.", "Pipit asked if she could see my notes."], answer: 3, explanation: "Pertanyaan Yes/No menggunakan penghubung \"if\" atau \"whether\", subjek \"I\" berubah menjadi \"she\" (Pipit), dan modal \"can\" mundur ke bentuk lampau menjadi \"could\"." },
+      { id: 8, chapter: "ch3", unit: "Ch. 3 · Unit 2 · Back to the 90s", question: "Change into indirect speech — The officer asked Monita, \"Do you want some water?\"", options: ["The officer asked Monita what she wanted.", "The officer asked Monita did she want some water.", "The officer asked Monita whether she wanted some water or not.", "The officer asked Monita if she wants some water."], answer: 2, explanation: "Pertanyaan Yes/No yang diawali \"Do\" diubah menggunakan \"whether/if\", hilangkan \"do\", sesuaikan kata ganti (\"you\" → \"she\"), dan ubah verb ke past tense (\"want\" → \"wanted\")." },
+      { id: 9, chapter: "ch3", unit: "Ch. 3 · Unit 3 · Timun Mas Multiverse", question: "In a narrative text, the opening part that introduces the characters, time, and place of the story is called ...", options: ["Orientation", "Complication", "Resolution", "Coda"], answer: 0, explanation: "\"Orientation\" adalah bagian pembuka narrative text yang mengenalkan tokoh (who), waktu (when), dan tempat (where) terjadinya cerita." },
+      { id: 10, chapter: "ch3", unit: "Ch. 3 · Unit 3 · Timun Mas Multiverse", question: "In a narrative story, the part where the characters face a problem or conflict and try to deal with it is called ...", options: ["Orientation", "Complication", "Resolution", "Reorientation"], answer: 1, explanation: "\"Complication\" merupakan bagian inti cerita tempat munculnya konflik, masalah, atau kejadian tak terduga yang dihadapi tokoh utama." },
+      { id: 11, chapter: "ch3", unit: "Ch. 3 · Unit 3 · Timun Mas Multiverse", question: "What is the main function of the \"Resolution\" stage in The Multiverse Story of Timun Mas?", options: ["To list the materials needed for making crafts", "To introduce the magical items for the first time", "To show how the characters solve the problem", "To ask readers to buy a product"], answer: 2, explanation: "\"Resolution\" menunjukkan penyelesaian masalah atau konflik dari bagian complication, bisa berakhir bahagia (happy ending) maupun sedih (sad ending)." },
+      { id: 12, chapter: "ch3", unit: "Ch. 3 · Unit 3 · Timun Mas Multiverse", question: "Which part of a narrative text is optional and usually provides a moral lesson or final closing reflection?", options: ["Title", "Complication", "Setting", "Coda"], answer: 3, explanation: "\"Coda\" adalah bagian penutup opsional dalam narrative text yang berisi pesan moral, perubahan karakter, atau refleksi akhir cerita." },
+      { id: 13, chapter: "ch4", unit: "Ch. 4 · Unit 1 · Look at My New Creation", question: "What is the correct adjective order in English when describing an upcycled object?", options: ["Material – Shape – Size – Opinion – Purpose", "Opinion – Size – Shape – Material – Purpose", "Purpose – Material – Opinion – Size – Shape", "Size – Opinion – Material – Purpose – Shape"], answer: 1, explanation: "Urutan kata sifat yang dipelajari pada Chapter 4 Unit 1 adalah: Opinion (penilaian) → Size (ukuran) → Shape (bentuk) → Material (bahan) → Purpose (fungsi/tujuan) + Noun." },
+      { id: 14, chapter: "ch4", unit: "Ch. 4 · Unit 1 · Look at My New Creation", question: "Choose the noun phrase that follows the CORRECT adjective order:", options: ["A beautiful small circular plastic cap", "A plastic circular small beautiful cap", "A circular beautiful plastic small cap", "A small plastic beautiful circular cap"], answer: 0, explanation: "Urutannya tepat: beautiful (Opinion) → small (Size) → circular (Shape) → plastic (Material) → cap (Noun)." },
+      { id: 15, chapter: "ch4", unit: "Ch. 4 · Unit 1 · Look at My New Creation", question: "Arrange the words into a proper phrase: [wooden / big / storage / colorful / rectangular] box.", options: ["A wooden big rectangular colorful storage box", "A big wooden colorful storage rectangular box", "A storage rectangular big wooden colorful box", "A colorful big rectangular wooden storage box"], answer: 3, explanation: "Urutan yang sesuai kaidah: colorful (Opinion) → big (Size) → rectangular (Shape) → wooden (Material) → storage (Purpose) → box (Noun)." },
+      { id: 16, chapter: "ch4", unit: "Ch. 4 · Unit 1 · Look at My New Creation", question: "How is \"upcycling\" different from \"recycling\"?", options: ["Upcycling throws used items into the landfill.", "Upcycling burns plastic bottles to make electricity.", "Upcycling keeps the original material/shape and gives it a new function or higher value.", "Upcycling only uses brand-new factory materials."], answer: 2, explanation: "Berbeda dengan recycling yang menguraikan bahan dasar untuk dilebur ulang, upcycling mempertahankan bentuk asli barang bekas lalu mengubahnya menjadi produk baru yang lebih berguna dan bernilai." },
+      { id: 17, chapter: "ch4", unit: "Ch. 4 · Unit 2 · They're on Sale!", question: "Buyer: \"___ is the preloved backpack?\" — Seller: \"It is 50.000 rupiahs.\"", options: ["How much", "How many", "How old", "How long"], answer: 0, explanation: "Untuk menanyakan harga sebuah barang (tunggal / uncountable concept of money), kita menggunakan ungkapan \"How much is it / the backpack?\"." },
+      { id: 18, chapter: "ch4", unit: "Ch. 4 · Unit 2 · They're on Sale!", question: "What does the phrase \"preloved goods\" mean?", options: ["Damaged items that cannot be repaired at all", "Expensive imported items in luxury malls", "Second-hand items that are still in good condition and usable", "Free digital ebooks downloaded from the internet"], answer: 2, explanation: "\"Preloved goods\" adalah istilah untuk barang bekas pakai yang kualitasnya masih bagus dan sangat layak digunakan kembali." },
+      { id: 19, chapter: "ch4", unit: "Ch. 4 · Unit 2 · They're on Sale!", question: "Which sentence is the most polite expression to negotiate a lower price at a preloved bazaar?", options: ["Give me this jacket for free right now!", "This price is terrible, lower it!", "I do not want to pay anything for this.", "Can you give me a discount, please?"], answer: 3, explanation: "Saat bernegosiasi harga barang preloved, gunakan kalimat sopan seperti \"Can you give me a discount?\" atau \"How about [harga lebih rendah]?\"." },
+      { id: 20, chapter: "ch4", unit: "Ch. 4 · Unit 2 · They're on Sale!", question: "Seller: \"The original price of this preloved jacket is 80.000 rupiahs. Today there is a 25% discount.\" How much do you pay?", options: ["55.000 rupiahs", "60.000 rupiahs", "65.000 rupiahs", "70.000 rupiahs"], answer: 1, explanation: "Diskon 25% dari 80.000 adalah 20.000 (25/100 × 80.000). Jadi harga yang harus dibayar adalah 80.000 − 20.000 = 60.000 rupiahs." },
+      { id: 21, chapter: "ch4", unit: "Ch. 4 · Unit 3 · Let's Donate", question: "Change into passive voice (Simple Present) — \"Student volunteers run the Garuda Village Charity Shop.\"", options: ["The Garuda Village Charity Shop was ran by student volunteers.", "The Garuda Village Charity Shop runs student volunteers.", "The Garuda Village Charity Shop is run by student volunteers.", "The Garuda Village Charity Shop are run by student volunteers."], answer: 2, explanation: "Rumus Passive Simple Present: Subject (objek kalimat aktif) + is/am/are + Verb 3. \"Charity Shop\" tunggal → \"is\", Verb 3 dari \"run\" adalah \"run\"." },
+      { id: 22, chapter: "ch4", unit: "Ch. 4 · Unit 3 · Let's Donate", question: "Complete the passive sentence (Simple Present): \"This endemic bird ___ by the government.\"", options: ["is protected", "are protected", "protect", "protecting"], answer: 0, explanation: "\"This endemic bird\" adalah subjek tunggal, sehingga passive form Simple Present-nya menggunakan \"is\" + Verb 3 (\"protected\")." },
+      { id: 23, chapter: "ch4", unit: "Ch. 4 · Unit 3 · Let's Donate", question: "Change into passive voice (Simple Past) — \"Galang brought old books to the charity shop yesterday.\"", options: ["Old books are brought by Galang to the charity shop yesterday.", "Old books was brought by Galang to the charity shop yesterday.", "Old books brought by Galang to the charity shop yesterday.", "Old books were brought by Galang to the charity shop yesterday."], answer: 3, explanation: "Ada keterangan lampau \"yesterday\" (Simple Past Passive: was/were + Verb 3). Karena \"old books\" jamak, gunakan \"were\" + \"brought\"." },
+      { id: 24, chapter: "ch4", unit: "Ch. 4 · Unit 3 · Let's Donate", question: "Which of the following sentences is written in the PASSIVE voice?", options: ["Monita painted the glass jar blue.", "Used plastic bottles are turned into creative plant pots.", "They donate clothes to the charity shop every month.", "Andre makes a pencil holder from a tin can."], answer: 1, explanation: "Ciri kalimat pasif adalah adanya to be + Verb 3 (\"are turned\") yang menekankan objek yang dikenai tindakan (used plastic bottles)." },
+      { id: 25, chapter: "ch5", unit: "Ch. 5 · Unit 1 · Let's Check the Facts!", question: "\"After you open the browser, fold the paper in half to make your pocketbook.\" The word \"fold\" in the instruction is an example of ...", options: ["Adjective", "Noun", "Imperative verb", "Adverb"], answer: 2, explanation: "Kata \"fold\" digunakan untuk memberi instruksi/perintah langsung dalam procedure text (seperti langkah membuat buku saku / pocketbook), sehingga disebut imperative verb." },
+      { id: 26, chapter: "ch5", unit: "Ch. 5 · Unit 1 · Let's Check the Facts!", question: "Which sentence is a correct imperative sentence for searching information on the internet?", options: ["Type the specific keywords in the search engine!", "She types the specific keywords in the search engine.", "Typing the specific keywords yesterday.", "The keywords are very specific today."], answer: 0, explanation: "Kalimat imperative (perintah/instruksi) dimulai langsung dengan kata kerja dasar (Verb 1: \"Type\") tanpa subjek." },
+      { id: 27, chapter: "ch5", unit: "Ch. 5 · Unit 1 · Let's Check the Facts!", question: "What is the main grammar rule of a positive imperative sentence in English?", options: ["It always ends with a question mark.", "It uses past tense verbs (Verb 2).", "It must start with a subject like \"He\" or \"She\".", "It starts directly with the base verb (Verb 1) without a subject."], answer: 3, explanation: "Imperative sentence positif menggunakan Verb 1 (bentuk dasar) langsung di awal kalimat karena subjeknya secara tersirat selalu \"you\"." },
+      { id: 28, chapter: "ch5", unit: "Ch. 5 · Unit 1 · Let's Check the Facts!", question: "Which instruction best fits the procedure step for checking facts online?", options: ["Close the article and believe the headline immediately.", "Read the full article first, not just the clickbait headline.", "Forward the link to all family groups right away.", "Ignore the date when the article was published."], answer: 1, explanation: "Untuk memeriksa fakta di internet, kita perlu membaca isi artikel secara menyeluruh dan tidak hanya terpancing judul clickbait." },
+      { id: 29, chapter: "ch5", unit: "Ch. 5 · Unit 2 · Stay Safe in the Digital World", question: "Complete the online safety rule: \"___ keep your personal information private when using the internet.\"", options: ["Always", "Never", "Seldom", "Hardly"], answer: 0, explanation: "Menjaga kerahasiaan data pribadi adalah tindakan wajib dan positif saat daring, sehingga kata frekuensi yang tepat adalah \"Always\"." },
+      { id: 30, chapter: "ch5", unit: "Ch. 5 · Unit 2 · Stay Safe in the Digital World", question: "Complete the online safety rule: \"___ give out your full name, home address, or phone number to strangers online.\"", options: ["Always", "Please", "Often", "Never"], answer: 3, explanation: "Memberikan data pribadi sensitif kepada orang asing di internet sangat berbahaya, sehingga harus dilarang dengan kata \"Never\"." },
+      { id: 31, chapter: "ch5", unit: "Ch. 5 · Unit 2 · Stay Safe in the Digital World", question: "Where do \"always\" and \"never\" usually appear in an imperative sentence for digital safety?", options: ["At the very end after the punctuation mark", "First, right before the main verb", "Between an adjective and a noun", "After the object of the sentence"], answer: 1, explanation: "Dalam pola imperative Chapter 5 Unit 2, \"always\" dan \"never\" ditempatkan di awal tepat sebelum kata kerja utama (contoh: \"Always hide…\", \"Never click…\")." },
+      { id: 32, chapter: "ch5", unit: "Ch. 5 · Unit 2 · Stay Safe in the Digital World", question: "If you receive a threatening or cyberbullying message online, what is the safest step to take?", options: ["Reply immediately with angry words", "Share your password with the sender to make peace", "Take screenshots as evidence, do not reply, and report/block the sender", "Delete your evidence and keep it secret from trusted adults"], answer: 2, explanation: "Langkah aman menghadapi pesan jahat/cyberbullying adalah tidak langsung membalas, mengambil tangkapan layar (screenshot) sebagai bukti, melapor/memblokir pengirim, dan memberi tahu orang dewasa tepercaya." },
+      { id: 33, chapter: "ch5", unit: "Ch. 5 · Unit 3 · Turn Back Hoax!", question: "What are the three core elements (structure) of a procedure text?", options: ["Orientation, Complication, Resolution", "Goal/Purpose, Materials needed, Steps/Instructions", "Thesis, Arguments, Reiteration", "Title, Rhyme, Stanza"], answer: 1, explanation: "Teks prosedur tersusun atas Goal/Purpose (tujuan), Materials needed (bahan/alat yang dibutuhkan), dan Steps/Instructions (langkah-langkah)." },
+      { id: 34, chapter: "ch5", unit: "Ch. 5 · Unit 3 · Turn Back Hoax!", question: "When checking the source of online news, what does a website URL ending in \".edu\" usually indicate?", options: ["An educational institution", "A commercial shopping website", "A personal entertainment blog", "An anonymous social media account"], answer: 0, explanation: "Akhiran domain \".edu\" (education) umumnya digunakan oleh institusi pendidikan." },
+      { id: 35, chapter: "ch5", unit: "Ch. 5 · Unit 3 · Turn Back Hoax!", question: "What does a website URL ending in \".com\" usually tell us about its main purpose?", options: ["It is strictly a government archive.", "It is always a scientific university journal.", "It is an official military base portal.", "It belongs to a commercial site aimed at selling goods or services."], answer: 3, explanation: "Akhiran \".com\" (commercial) biasanya menunjukkan situs komersial yang tujuan utamanya menawarkan/menjual barang atau jasa, sehingga kita tetap perlu kritis memverifikasi informasinya." },
+      { id: 36, chapter: "ch5", unit: "Ch. 5 · Unit 3 · Turn Back Hoax!", question: "Which of the following is NOT a recommended step to become a good fact-checker against hoaxes?", options: ["Check the source and URL of the website", "Check if the news is current (up-to-date)", "Share it immediately so friends can guess if it is true", "Ask experts such as teachers, librarians, or scientists"], answer: 2, explanation: "Menyebarkan berita yang belum jelas kebenarannya justru ikut menyebarkan hoaks. Langkah yang benar adalah cek sumber, cek kebaruan berita, bersikap kritis, dan bertanya kepada ahli." }
     ];
 
-    const LETTERS = ["A", "B", "C", "D"];
+    const MODULES = [
+      { id: "ch3", code: "CH.03", name: "Journey to Fantasy Worlds", desc: "was/were, indirect speech questions, narrative text", startId: 1, matId: "m3" },
+      { id: "ch4", code: "CH.04", name: "Upcycling Used Materials", desc: "adjective order, preloved prices, passive voice", startId: 13, matId: "m4" },
+      { id: "ch5", code: "CH.05", name: "Digital Life", desc: "imperatives, always/never, procedure & hoax check", startId: 25, matId: "m5" }
+    ];
 
     let state = {
       answers: {},
-      filter: "all",
-      theme: "light",
+      currentId: 1,
+      xp: 0,
+      streak: 0,
+      rewardedIds: {},
       lastSaved: null
     };
 
-    function applyTheme() {
-      const theme = state.theme === "dark" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", theme);
-      const label = document.getElementById("themeLabel");
-      label.textContent = theme === "dark" ? "Mode Terang" : "Mode Gelap";
+    let activeView = "dashboard";
+    let reviewFilter = "all";
+    let isSpeaking = false;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("eng9_sem2_nusantara_v2") || localStorage.getItem("eng9_sem2_nusantara_v1");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
-            state.filter = parsed.filter || "all";
-            state.theme = parsed.theme === "dark" ? "dark" : "light";
-            state.lastSaved = parsed.lastSaved || null;
-          }
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem("eng9_sem2_nusantara_v3")
+          || localStorage.getItem("eng9_sem2_nusantara_v2")
+          || localStorage.getItem("eng9_sem2_nusantara_v1");
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.currentId = Number(parsed.currentId || parsed.activeId) || 1;
+          state.xp = typeof parsed.xp === "number" ? parsed.xp : 0;
+          state.streak = typeof parsed.streak === "number" ? parsed.streak : 0;
+          state.rewardedIds = parsed.rewardedIds && typeof parsed.rewardedIds === "object" ? parsed.rewardedIds : {};
+          state.lastSaved = parsed.lastSaved || null;
+        }
+        if (state.xp === 0 && Object.keys(state.answers).length > 0) {
+          QUESTIONS.forEach(q => {
+            if (state.answers[q.id] === q.answer) {
+              state.xp += 10;
+              state.rewardedIds[q.id] = true;
+            }
+          });
         }
       } catch (e) {
-        console.warn("Gagal memuat auto-save:", e);
+        console.warn("Failed to load progress:", e);
       }
     }
 
@@ -1629,34 +1920,23 @@
       try {
         state.lastSaved = new Date().toISOString();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        updateSaveIndicator();
+        updateSaveMeta();
       } catch (e) {
-        console.warn("Gagal menyimpan auto-save:", e);
+        console.warn("Failed to save progress:", e);
       }
     }
 
-    function updateSaveIndicator() {
-      const el = document.getElementById("saveText");
+    function updateSaveMeta() {
+      const el = document.getElementById("saveMeta");
       if (!state.lastSaved) {
-        el.textContent = "Auto-save aktif";
+        el.textContent = "AUTO-SAVE READY";
         return;
       }
       const d = new Date(state.lastSaved);
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
-      const ss = String(d.getSeconds()).padStart(2, "0");
-      el.textContent = `Disimpan ${hh}:${mm}:${ss}`;
+      el.textContent = `SAVED ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
     }
 
-    function getFilteredQuestions() {
-      if (state.filter === "all") return QUESTIONS;
-      if (state.filter === "unanswered") {
-        return QUESTIONS.filter(q => state.answers[q.id] === undefined);
-      }
-      return QUESTIONS.filter(q => q.chapter === state.filter);
-    }
-
-    function updateStats() {
+    function computeStats() {
       const total = QUESTIONS.length;
       let answered = 0;
       let correct = 0;
@@ -1666,210 +1946,475 @@
           if (state.answers[q.id] === q.answer) correct++;
         }
       });
-      const wrong = answered - correct;
-      const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const incorrect = answered - correct;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
       const progressPct = Math.round((answered / total) * 100);
+      return { total, answered, correct, incorrect, remaining: total - answered, accuracy, progressPct };
+    }
 
-      document.getElementById("statAnswered").textContent = `${answered}/${total}`;
-      document.getElementById("statCorrect").textContent = correct;
-      document.getElementById("statWrong").textContent = wrong;
-      document.getElementById("statScore").textContent = `${pct}%`;
-      document.getElementById("progressBar").style.width = `${progressPct}%`;
-      document.getElementById("tabUnanswered").textContent = `SISA (${total - answered})`;
+    function showView(name) {
+      stopSpeech();
+      activeView = name;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const map = {
+        dashboard: "viewDashboard",
+        quiz: "viewQuiz",
+        complete: "viewComplete",
+        review: "viewReview"
+      };
+      document.getElementById(map[name]).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
 
-      const chapters = [
-        { id: "ch3", title: "Ch. 3 • Fantasy Worlds" },
-        { id: "ch4", title: "Ch. 4 • Upcycling" },
-        { id: "ch5", title: "Ch. 5 • Digital Life" }
-      ];
-      const breakdownEl = document.getElementById("chapterBreakdown");
-      breakdownEl.innerHTML = chapters.map(ch => {
-        const list = QUESTIONS.filter(q => q.chapter === ch.id);
-        let chAns = 0;
-        let chCor = 0;
-        list.forEach(q => {
-          if (state.answers[q.id] !== undefined) {
-            chAns++;
-            if (state.answers[q.id] === q.answer) chCor++;
-          }
-        });
+      if (name === "dashboard") renderDashboard();
+      if (name === "quiz") renderQuestion();
+      if (name === "complete") renderCompletion();
+      if (name === "review") renderReview();
+    }
+
+    function renderDashboard() {
+      const s = computeStats();
+      document.getElementById("dashCompleted").textContent = `${s.answered} / ${s.total}`;
+      document.getElementById("dashRemaining").textContent = s.remaining === 0 ? "All completed" : `${s.remaining} remaining`;
+      document.getElementById("dashAccuracy").textContent = `${s.accuracy}%`;
+      document.getElementById("dashStreak").textContent = `Streak: ${state.streak}`;
+      document.getElementById("dashCorrect").textContent = s.correct;
+      document.getElementById("dashScore").textContent = state.xp;
+      document.getElementById("dashProgressPct").textContent = `${s.progressPct}%`;
+      document.getElementById("dashProgressBar").style.width = `${s.progressPct}%`;
+
+      const startBtn = document.getElementById("heroStartBtn");
+      if (s.answered === 0) startBtn.textContent = "Start Session →";
+      else if (s.remaining > 0) startBtn.textContent = "Resume Session →";
+      else startBtn.textContent = "View Results →";
+
+      // 6x6 Interactive Grid
+      const grid = document.getElementById("matrixGrid");
+      grid.innerHTML = QUESTIONS.map(q => {
+        const ans = state.answers[q.id];
+        let cls = "tile";
+        let stateLabel = q.chapter.replace("ch", "C");
+        if (ans !== undefined) {
+          if (ans === q.answer) { cls += " is-correct"; stateLabel = "OK"; }
+          else { cls += " is-incorrect"; stateLabel = "ERR"; }
+        }
+        if (q.id === state.currentId) cls += " is-current";
         return `
-          <div class="cb-box">
-            <div class="cb-title">${ch.title}</div>
-            <div class="cb-score">${chCor} / ${list.length}</div>
-            <div class="cb-sub">${chAns} dari ${list.length} dikerjakan</div>
-          </div>
+          <button class="${cls}" data-qid="${q.id}" role="gridcell" aria-label="Question ${q.id}">
+            <span>${pad2(q.id)}</span>
+            <span class="tile-sub">${stateLabel}</span>
+          </button>
         `;
       }).join("");
 
-      const motEl = document.getElementById("motivationBox");
-      if (answered === 0) {
-        motEl.className = "motivation";
-        motEl.textContent = "Mulai kerjakan soal di atas untuk melihat evaluasi belajarmu. Semua jawaban tersimpan otomatis.";
-      } else if (answered < total) {
-        motEl.className = "motivation";
-        motEl.textContent = `Sudah ${answered} dari ${total} soal selesai (${pct}% tepat). Sisa ${total - answered} soal lagi.`;
-      } else if (pct >= 85) {
-        motEl.className = "motivation great";
-        motEl.textContent = `Mantap! Semua 36 soal tuntas dengan akurasi ${pct}%. Siap hadapi ujian Semester 2.`;
-      } else if (pct >= 65) {
-        motEl.className = "motivation";
-        motEl.textContent = `Bagus! Semua soal selesai (${pct}%). Coba ulangi soal yang masih salah sambil cek Catatan Materi.`;
+      // Module Breakdown Cards
+      document.getElementById("moduleCards").innerHTML = MODULES.map(m => {
+        const qs = QUESTIONS.filter(q => q.chapter === m.id);
+        let ansCount = 0;
+        let corCount = 0;
+        qs.forEach(q => {
+          if (state.answers[q.id] !== undefined) {
+            ansCount++;
+            if (state.answers[q.id] === q.answer) corCount++;
+          }
+        });
+        const pct = Math.round((ansCount / qs.length) * 100);
+        return `
+          <div class="module-card">
+            <div class="module-top">
+              <span class="module-code">${m.code}</span>
+              <span class="module-score">${corCount}/${qs.length} correct</span>
+            </div>
+            <div class="module-name">${m.name}</div>
+            <div class="module-desc">${m.desc}</div>
+            <div class="module-bar"><i style="width:${pct}%"></i></div>
+            <div class="module-actions">
+              <button class="btn-ghost-sm" data-start-mod="${m.startId}">Launch</button>
+              <button class="btn-ghost-sm" data-open-mat="${m.matId}">Notes</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS.find(item => item.id === state.currentId) || QUESTIONS[0];
+      state.currentId = q.id;
+      const userAns = state.answers[q.id];
+      const done = userAns !== undefined;
+      const ok = done && userAns === q.answer;
+      const s = computeStats();
+
+      document.getElementById("qCounter").innerHTML = `${pad2(q.id)} <span>/ ${QUESTIONS.length}</span>`;
+      document.getElementById("quizProgressFill").style.width = `${Math.round((q.id / QUESTIONS.length) * 100)}%`;
+      document.getElementById("qUnitTag").textContent = q.unit;
+      document.getElementById("qPrompt").textContent = q.question;
+
+      const listenBtn = document.getElementById("listenBtn");
+      listenBtn.style.display = TTS_OK ? "inline-flex" : "none";
+      listenBtn.classList.toggle("speaking", isSpeaking);
+      listenBtn.textContent = isSpeaking ? "■ Stop" : "🔊 Listen";
+
+      document.getElementById("optionsGrid").innerHTML = q.options.map((opt, idx) => {
+        let cls = "opt-card";
+        let badge = "";
+        if (done) {
+          if (idx === q.answer) { cls += " is-correct"; badge = "CORRECT"; }
+          else if (idx === userAns && idx !== q.answer) { cls += " is-wrong"; badge = "YOUR PICK"; }
+          else cls += " is-dimmed";
+        }
+        return `
+          <button class="${cls}" data-idx="${idx}" ${done ? "disabled" : ""}>
+            <span class="opt-left">
+              <span class="opt-key">${LETTERS[idx]}</span>
+              <span class="opt-text">${escapeHtml(opt)}</span>
+            </span>
+            <span class="opt-badge">${badge}</span>
+          </button>
+        `;
+      }).join("");
+
+      const fb = document.getElementById("feedbackMount");
+      if (done) {
+        const allDone = s.remaining === 0;
+        const nextBtnLabel = allDone ? "View Results →" : "Next Question →";
+        fb.innerHTML = `
+          <div class="feedback-panel ${ok ? "ok" : "err"}">
+            <div class="fb-status">
+              <span>${ok ? "✓ CORRECT ANSWER" : "✗ INCORRECT — KEY: " + LETTERS[q.answer]}</span>
+              <span>${ok ? "+10 XP" : "REVIEW CAREFULLY"}</span>
+            </div>
+            <div class="fb-title">WHY IS THIS CORRECT?</div>
+            <p class="fb-body">${escapeHtml(q.explanation)}</p>
+            <div class="fb-actions">
+              <button class="btn-secondary" id="retryQBtn" style="padding:10px 18px;font-size:0.78rem;">↺ Retry Question</button>
+              <button class="btn-primary" id="fbNextBtn" style="padding:10px 22px;font-size:0.84rem;">${nextBtnLabel}</button>
+            </div>
+          </div>
+        `;
       } else {
-        motEl.className = "motivation";
-        motEl.textContent = `Semua soal selesai (${pct}%). Buka tombol "+ Materi Lengkap" di atas lalu tekan ULANG pada nomor yang belum tepat.`;
+        fb.innerHTML = "";
+      }
+
+      document.getElementById("prevQBtn").disabled = q.id <= 1;
+      document.getElementById("skipNextBtn").textContent = q.id >= QUESTIONS.length ? "Results →" : "Next →";
+    }
+
+    function selectAnswer(idx) {
+      const q = QUESTIONS.find(item => item.id === state.currentId);
+      if (!q || state.answers[q.id] !== undefined) return;
+      state.answers[q.id] = idx;
+
+      if (idx === q.answer) {
+        state.streak += 1;
+        if (!state.rewardedIds[q.id]) {
+          state.xp += 10;
+          state.rewardedIds[q.id] = true;
+        }
+      } else {
+        state.streak = 0;
+      }
+
+      saveState();
+      renderQuestion();
+    }
+
+    function goNextQuestion() {
+      const s = computeStats();
+      if (s.remaining === 0) {
+        showView("complete");
+        return;
+      }
+      if (state.currentId < QUESTIONS.length) {
+        state.currentId += 1;
+        saveState();
+        renderQuestion();
+      } else {
+        const nextOpen = QUESTIONS.find(q => state.answers[q.id] === undefined);
+        if (nextOpen) {
+          state.currentId = nextOpen.id;
+          saveState();
+          renderQuestion();
+        } else {
+          showView("complete");
+        }
       }
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function goPrevQuestion() {
+      if (state.currentId > 1) {
+        state.currentId -= 1;
+        saveState();
+        renderQuestion();
+      }
     }
 
-    function renderQuestions() {
-      const container = document.getElementById("questionList");
-      const list = getFilteredQuestions();
+    function renderCompletion() {
+      const s = computeStats();
+      document.getElementById("completeAccuracy").textContent = `${s.accuracy}%`;
+      document.getElementById("compScore").textContent = state.xp;
+      document.getElementById("compCorrect").textContent = s.correct;
+      document.getElementById("compIncorrect").textContent = s.incorrect;
+      document.getElementById("compAccStat").textContent = `${s.accuracy}%`;
 
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      const head = document.getElementById("completeHeadline");
+      if (s.accuracy >= 85) head.textContent = "Outstanding Calibration.";
+      else if (s.accuracy >= 65) head.textContent = "Solid Performance.";
+      else head.textContent = "Baseline Recorded.";
+
+      const circumference = 2 * Math.PI * 90;
+      const offset = circumference - (s.accuracy / 100) * circumference;
+      const ring = document.getElementById("completeRing");
+      ring.style.strokeDasharray = String(circumference);
+      ring.style.strokeDashoffset = String(circumference);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ring.style.strokeDashoffset = String(offset);
+        });
+      });
+    }
+
+    function renderReview() {
+      document.querySelectorAll("[data-rev]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.rev === reviewFilter);
+      });
+
+      const list = QUESTIONS.filter(q => {
+        const ans = state.answers[q.id];
+        if (reviewFilter === "wrong") return ans !== undefined && ans !== q.answer;
+        if (reviewFilter === "correct") return ans === q.answer;
+        return true;
       });
 
       if (list.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <strong>Semua soal di filter ini sudah beres.</strong><br />
-            Pindah ke tab <em>SEMUA (36)</em> untuk meninjau ulang jawaban dan pembahasan.
-          </div>
-        `;
+        document.getElementById("reviewList").innerHTML = `<div class="stat-box" style="text-align:center;color:var(--muted);">No items match this filter.</div>`;
         return;
       }
 
-      container.innerHTML = list.map(q => {
-        const userAns = state.answers[q.id];
-        const isAnswered = userAns !== undefined;
-        const isRight = isAnswered && userAns === q.answer;
-        const cardClass = isAnswered ? (isRight ? "q-card correct" : "q-card wrong") : "q-card";
-        const numPad = String(q.id).padStart(2, "0");
-
-        const optionsHtml = q.options.map((opt, idx) => {
-          let cls = "opt-btn";
-          if (isAnswered) {
-            if (idx === q.answer) cls += " is-correct";
-            else if (idx === userAns && idx !== q.answer) cls += " is-wrong";
-            else cls += " dimmed";
-          }
-          return `
-            <button
-              class="${cls}"
-              data-qid="${q.id}"
-              data-idx="${idx}"
-              ${isAnswered ? "disabled" : ""}
-            >
-              <span class="opt-letter">${LETTERS[idx]}</span>
-              <span>${escapeHtml(opt)}</span>
-            </button>
-          `;
-        }).join("");
-
-        const expHtml = isAnswered ? `
-          <div class="explanation ${isRight ? "ok" : "err"}">
-            <div class="exp-head">
-              <span class="result-stamp">${isRight ? "TEPAT!" : "BELUM TEPAT"}</span>
-              ${isRight ? "" : `<span class="exp-ans">KUNCI: ${LETTERS[q.answer]}</span>`}
-            </div>
-            <div>${escapeHtml(q.explanation)}</div>
-          </div>
-        ` : "";
-
+      document.getElementById("reviewList").innerHTML = list.map(q => {
+        const ans = state.answers[q.id];
+        const done = ans !== undefined;
+        const ok = done && ans === q.answer;
+        const statusText = !done ? "UNANSWERED" : ok ? "CORRECT" : "INCORRECT";
+        const yourAns = done ? `<span class="${ok ? "ok" : "err"}">${LETTERS[ans]}. ${escapeHtml(q.options[ans])}</span>` : "—";
+        const keyAns = `<span class="ok">${LETTERS[q.answer]}. ${escapeHtml(q.options[q.answer])}</span>`;
         return `
-          <article class="${cardClass}" id="q-${q.id}">
-            <div class="q-head">
-              <div class="q-tags">
-                <span class="q-num">NO.${numPad}</span>
-                <span class="ch-chip ${q.chapter}">${escapeHtml(q.chapterLabel)}</span>
-                <span class="unit-tag">${escapeHtml(q.unit)}</span>
-              </div>
-              ${isAnswered ? `<button class="btn-retry" data-retry="${q.id}">Ulang</button>` : ""}
+          <div class="review-item ${done ? (ok ? "ok" : "err") : ""}">
+            <div class="review-meta">
+              <span>${pad2(q.id)} · ${escapeHtml(q.unit)}</span>
+              <span style="color:${ok ? "var(--lime)" : done ? "var(--red)" : "var(--muted)"};">${statusText}</span>
             </div>
-            <div class="q-body">
-              <div class="q-text">${escapeHtml(q.question)}</div>
-              <div class="options">${optionsHtml}</div>
-              ${expHtml}
-            </div>
-          </article>
+            <div class="review-q">${escapeHtml(q.question)}</div>
+            <div class="review-ans">Your answer: ${yourAns} &nbsp;·&nbsp; Correct key: ${keyAns}</div>
+            <div class="review-exp">${escapeHtml(q.explanation)}</div>
+          </div>
         `;
       }).join("");
     }
 
-    document.getElementById("questionList").addEventListener("click", (e) => {
-      const optBtn = e.target.closest(".opt-btn");
-      if (optBtn && !optBtn.disabled) {
-        const qid = Number(optBtn.dataset.qid);
-        const idx = Number(optBtn.dataset.idx);
-        state.answers[qid] = idx;
-        saveState();
-        updateStats();
-        renderQuestions();
+    function openMateri(tabId) {
+      const drawer = document.getElementById("materiDrawer");
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      if (tabId) switchMatTab(tabId);
+    }
+
+    function closeMateri() {
+      const drawer = document.getElementById("materiDrawer");
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    function switchMatTab(tabId) {
+      document.querySelectorAll("[data-mat]").forEach(btn => {
+        const active = btn.dataset.mat === tabId;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      document.querySelectorAll(".mat-panel").forEach(p => {
+        p.classList.toggle("active", p.id === tabId);
+      });
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById("resetModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById("resetModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function resetSession() {
+      state = {
+        answers: {},
+        currentId: 1,
+        xp: 0,
+        streak: 0,
+        rewardedIds: {},
+        lastSaved: null
+      };
+      saveState();
+      closeResetModal();
+      showView("dashboard");
+    }
+
+    function stopSpeech() {
+      if (TTS_OK) window.speechSynthesis.cancel();
+      isSpeaking = false;
+    }
+
+    function toggleSpeak() {
+      if (!TTS_OK) return;
+      if (isSpeaking) {
+        stopSpeech();
+        renderQuestion();
         return;
       }
+      const q = QUESTIONS.find(item => item.id === state.currentId);
+      if (!q) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(q.question.replace(/___/g, "blank"));
+      utter.lang = "en-US";
+      utter.rate = 0.96;
+      const voices = window.speechSynthesis.getVoices();
+      const pick = voices.find(v => v.lang.startsWith("en") && v.localService) || voices.find(v => v.lang.startsWith("en"));
+      if (pick) utter.voice = pick;
+      isSpeaking = true;
+      renderQuestion();
+      utter.onend = () => { isSpeaking = false; if (activeView === "quiz") renderQuestion(); };
+      utter.onerror = () => { isSpeaking = false; if (activeView === "quiz") renderQuestion(); };
+      window.speechSynthesis.speak(utter);
+    }
 
-      const retryBtn = e.target.closest(".btn-retry");
-      if (retryBtn) {
-        const qid = Number(retryBtn.dataset.retry);
-        delete state.answers[qid];
+    // Event Bindings
+    document.getElementById("brandHomeBtn").addEventListener("click", () => showView("dashboard"));
+    document.getElementById("navDashboardBtn").addEventListener("click", () => showView("dashboard"));
+    document.getElementById("backToGridBtn").addEventListener("click", () => showView("dashboard"));
+    document.getElementById("reviewBackBtn").addEventListener("click", () => showView("dashboard"));
+
+    document.getElementById("openMateriBtn").addEventListener("click", () => openMateri());
+    document.getElementById("heroMateriBtn").addEventListener("click", () => openMateri());
+    document.getElementById("quizMateriBtn").addEventListener("click", () => openMateri());
+    document.getElementById("closeMateriBtn").addEventListener("click", closeMateri);
+    document.getElementById("materiDrawer").addEventListener("click", (e) => {
+      if (e.target.id === "materiDrawer") closeMateri();
+    });
+
+    document.querySelectorAll("[data-mat]").forEach(btn => {
+      btn.addEventListener("click", () => switchMatTab(btn.dataset.mat));
+    });
+
+    document.getElementById("heroStartBtn").addEventListener("click", () => {
+      const s = computeStats();
+      if (s.remaining === 0) {
+        showView("complete");
+        return;
+      }
+      const nextOpen = QUESTIONS.find(q => state.answers[q.id] === undefined) || QUESTIONS[0];
+      state.currentId = nextOpen.id;
+      saveState();
+      showView("quiz");
+    });
+
+    document.getElementById("matrixGrid").addEventListener("click", (e) => {
+      const tile = e.target.closest(".tile");
+      if (!tile) return;
+      state.currentId = Number(tile.dataset.qid);
+      saveState();
+      showView("quiz");
+    });
+
+    document.getElementById("moduleCards").addEventListener("click", (e) => {
+      const startBtn = e.target.closest("[data-start-mod]");
+      if (startBtn) {
+        state.currentId = Number(startBtn.dataset.startMod);
         saveState();
-        updateStats();
-        renderQuestions();
+        showView("quiz");
+        return;
+      }
+      const matBtn = e.target.closest("[data-open-mat]");
+      if (matBtn) openMateri(matBtn.dataset.openMat);
+    });
+
+    document.getElementById("optionsGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".opt-card");
+      if (!card || card.disabled) return;
+      selectAnswer(Number(card.dataset.idx));
+    });
+
+    document.getElementById("feedbackMount").addEventListener("click", (e) => {
+      if (e.target.closest("#fbNextBtn")) {
+        goNextQuestion();
+        return;
+      }
+      if (e.target.closest("#retryQBtn")) {
+        delete state.answers[state.currentId];
+        saveState();
+        renderQuestion();
       }
     });
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
+    document.getElementById("prevQBtn").addEventListener("click", goPrevQuestion);
+    document.getElementById("skipNextBtn").addEventListener("click", goNextQuestion);
+    document.getElementById("listenBtn").addEventListener("click", toggleSpeak);
+
+    document.getElementById("reviewAnswersBtn").addEventListener("click", () => {
+      reviewFilter = "all";
+      showView("review");
+    });
+
+    document.querySelectorAll("[data-rev]").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.filter = btn.dataset.filter;
-        saveState();
-        renderQuestions();
+        reviewFilter = btn.dataset.rev;
+        renderReview();
       });
     });
 
-    document.querySelectorAll(".mat-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.mat;
-        document.querySelectorAll(".mat-tab").forEach(t => t.classList.toggle("active", t === btn));
-        document.querySelectorAll(".mat-panel").forEach(p => p.classList.toggle("active", p.id === target));
-      });
+    document.getElementById("openResetBtn").addEventListener("click", openResetModal);
+    document.getElementById("tryAgainBtn").addEventListener("click", openResetModal);
+    document.getElementById("reviewRetryAllBtn").addEventListener("click", openResetModal);
+    document.getElementById("cancelResetBtn").addEventListener("click", closeResetModal);
+    document.getElementById("confirmResetBtn").addEventListener("click", resetSession);
+    document.getElementById("resetModal").addEventListener("click", (e) => {
+      if (e.target.id === "resetModal") closeResetModal();
     });
 
-    document.getElementById("themeToggleBtn").addEventListener("click", () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      applyTheme();
-      saveState();
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      const key = e.key.toLowerCase();
+      if (key === "escape") {
+        closeMateri();
+        closeResetModal();
+        return;
+      }
+      if (key === "m") {
+        const open = document.getElementById("materiDrawer").classList.contains("open");
+        if (open) closeMateri();
+        else openMateri();
+        return;
+      }
+      if (activeView !== "quiz" || document.getElementById("materiDrawer").classList.contains("open")) return;
+
+      const optMap = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+      if (optMap[key] !== undefined && state.answers[state.currentId] === undefined) {
+        selectAnswer(optMap[key]);
+      } else if (key === "arrowright" || (key === "enter" && state.answers[state.currentId] !== undefined)) {
+        goNextQuestion();
+      } else if (key === "arrowleft") {
+        goPrevQuestion();
+      } else if (key === "l") {
+        toggleSpeak();
+      }
     });
 
-    document.getElementById("toggleCheatBtn").addEventListener("click", () => {
-      document.getElementById("cheatSheet").classList.toggle("open");
-    });
-    document.getElementById("closeCheatBtn").addEventListener("click", () => {
-      document.getElementById("cheatSheet").classList.remove("open");
-    });
-
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      const ok = confirm("Yakin ingin mereset semua jawaban dan mengulang dari awal?");
-      if (!ok) return;
-      state.answers = {};
-      state.filter = "all";
-      saveState();
-      updateStats();
-      renderQuestions();
-    });
-
+    // Boot
     loadState();
-    applyTheme();
-    updateSaveIndicator();
-    updateStats();
-    renderQuestions();
+    updateSaveMeta();
+    renderDashboard();
   </script>
 </body>
 </html>
