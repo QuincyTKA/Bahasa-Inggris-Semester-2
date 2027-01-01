@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEURO LAB — English Quest IX</title>
+  <title>SAKRAVA LEARN — Think Deeper. Learn Further.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #101114;
-      --bg-elevated: #16181d;
-      --bg-tile: #1a1c22;
-      --bg-tile-hover: #22252d;
-      --ink: #f0f1f4;
-      --ink-soft: #b2b6c2;
-      --muted: #767b89;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --lime: #c6f56a;
-      --lime-dim: rgba(198, 245, 106, 0.12);
-      --lime-glow: rgba(198, 245, 106, 0.28);
-      --red: #e56b6b;
-      --red-dim: rgba(229, 107, 107, 0.12);
-      --red-border: rgba(229, 107, 107, 0.38);
-      --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-      --font-body: "Inter", system-ui, -apple-system, sans-serif;
+      --forest: #20251b;
+      --forest-elev: #282f22;
+      --forest-tile: #2e3627;
+      --forest-hover: #384230;
+      --moss: #626746;
+      --ochre: #c58b43;
+      --ochre-soft: rgba(197, 139, 67, 0.16);
+      --ochre-glow: rgba(197, 139, 67, 0.28);
+      --terracotta: #a94f32;
+      --terracotta-soft: rgba(169, 79, 50, 0.18);
+      --terracotta-border: rgba(169, 79, 50, 0.52);
+      --linen: #e8dcc4;
+      --linen-soft: rgba(232, 220, 196, 0.78);
+      --linen-muted: rgba(232, 220, 196, 0.54);
+      --rule: rgba(232, 220, 196, 0.14);
+      --rule-strong: rgba(232, 220, 196, 0.28);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -36,56 +37,46 @@
       padding: 0;
     }
 
-    html, body {
-      min-height: 100%;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 15.5px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* Subtle Lab Grid + Soft Ambient Lighting */
+    body {
+      min-height: 100vh;
+      background-color: var(--forest);
+      color: var(--linen);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle paper grain & print texture */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -2;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
+      z-index: 90;
       pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    body::after {
-      content: "";
-      position: fixed;
-      top: -220px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 900px;
-      height: 460px;
-      z-index: -1;
-      background: radial-gradient(ellipse at center, rgba(198, 245, 106, 0.065) 0%, rgba(16, 17, 20, 0) 70%);
-      pointer-events: none;
-    }
-
-    /* Header */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(16, 17, 20, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(32, 37, 27, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
@@ -95,35 +86,48 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       background: none;
       border: none;
-      color: var(--ink);
+      color: var(--linen);
       cursor: pointer;
-      font-family: var(--font-display);
-      font-size: 0.98rem;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      color: var(--ochre);
+      transition: transform 0.28s var(--ease);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(12deg);
+    }
+
+    .brand-word {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      background: var(--lime);
-      box-shadow: 0 0 12px var(--lime-glow);
-    }
-
-    .brand span.sub {
-      color: var(--muted);
+    .brand-tag {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      margin-left: 4px;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--linen-muted);
+      text-transform: uppercase;
     }
 
     .nav-actions {
@@ -133,91 +137,97 @@
     }
 
     .btn-nav {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--ink-soft);
+      border: 1px solid var(--rule);
+      background: var(--forest-elev);
+      color: var(--linen-soft);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 8px 14px;
-      border-radius: 6px;
+      border-radius: 4px;
       cursor: pointer;
       transition: all 0.18s var(--ease);
     }
 
-    .btn-nav:hover {
-      color: var(--ink);
-      border-color: var(--border-strong);
-      background: var(--bg-tile);
+    .btn-nav:hover:not(:disabled) {
+      color: var(--linen);
+      background: var(--forest-hover);
+      border-color: var(--rule-strong);
     }
 
-    .btn-nav:active {
+    .btn-nav:active:not(:disabled) {
       transform: scale(0.97);
     }
 
-    .btn-nav.lime {
-      background: var(--lime-dim);
-      border-color: rgba(198, 245, 106, 0.3);
-      color: var(--lime);
+    .btn-nav:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
     }
 
-    .btn-nav.lime:hover {
-      background: var(--lime);
-      color: #101114;
-      border-color: var(--lime);
+    .btn-nav.ochre {
+      background: var(--ochre-soft);
+      border-color: rgba(197, 139, 67, 0.45);
+      color: var(--ochre);
     }
 
-    /* Container & Views */
+    .btn-nav.ochre:hover {
+      background: var(--ochre);
+      border-color: var(--ochre);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Main Shell & Views */
     .shell {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 40px 24px 80px;
+      padding: 44px 24px 92px;
     }
 
     .view {
       display: none;
-      animation: viewIn 0.32s var(--ease);
+      animation: viewEnter 0.38s var(--ease);
     }
 
     .view.active {
       display: block;
     }
 
-    @keyframes viewIn {
-      from { opacity: 0; transform: translateY(10px); }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes panelIn {
+    @keyframes feedbackEnter {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Buttons */
+    /* Action Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: var(--lime);
-      color: #101114;
-      border: 1px solid var(--lime);
-      border-radius: 8px;
+      background: var(--ochre);
+      color: var(--forest);
+      border: 1px solid var(--ochre);
+      border-radius: 4px;
       padding: 13px 26px;
-      font-family: var(--font-display);
-      font-size: 0.92rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.14s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease);
+      transition: transform 0.15s var(--ease), box-shadow 0.22s var(--ease), background-color 0.18s var(--ease);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 0 24px var(--lime-glow);
+      background: #d29951;
       transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 
     .btn-primary:active {
@@ -230,22 +240,21 @@
       justify-content: center;
       gap: 8px;
       background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
+      color: var(--linen);
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
       padding: 13px 22px;
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.18s var(--ease);
     }
 
     .btn-secondary:hover {
-      background: var(--bg-tile);
-      border-color: rgba(255, 255, 255, 0.28);
+      background: var(--forest-tile);
+      border-color: var(--linen);
     }
 
     .btn-secondary:active {
@@ -253,153 +262,201 @@
     }
 
     /* =========================
-       VIEW 1: DASHBOARD (6x6)
+       HOMEPAGE / EDITORIAL HERO
        ========================= */
-    .hero-head {
+    .editorial-hero {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 40px;
-      align-items: end;
-      padding-bottom: 36px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: 36px;
+      align-items: stretch;
+      padding-bottom: 38px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 34px;
     }
 
-    .eyebrow {
+    .kicker {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--lime);
+      color: var(--ochre);
       margin-bottom: 14px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .eyebrow::before {
+    .kicker::before {
       content: "";
-      width: 18px;
+      width: 24px;
       height: 1px;
-      background: var(--lime);
+      background: var(--ochre);
     }
 
     .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.8rem, 6.2vw, 4.9rem);
-      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 6.2vw, 5.15rem);
+      font-weight: 600;
       line-height: 0.94;
-      letter-spacing: -0.04em;
-      color: var(--ink);
-      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+      color: var(--linen);
+      margin-bottom: 14px;
     }
 
-    .hero-title span.accent {
-      color: var(--lime);
+    .hero-title em {
+      font-style: italic;
+      color: var(--ochre);
+      font-weight: 500;
     }
 
-    .hero-sub {
-      color: var(--ink-soft);
-      font-size: 1rem;
-      max-width: 52ch;
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--linen-soft);
+      margin-bottom: 12px;
     }
 
-    .hero-cta-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 12px;
+    .hero-copy {
+      color: var(--linen-soft);
+      max-width: 54ch;
+      font-size: 0.96rem;
+      margin-bottom: 24px;
     }
 
     .hero-cta-row {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      justify-content: flex-end;
     }
 
-    .save-tag {
+    .save-status {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
+      font-size: 0.7rem;
+      color: var(--linen-muted);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      margin-left: 6px;
     }
 
-    .save-tag i {
+    .save-status i {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--lime);
+      background: var(--ochre);
       display: inline-block;
     }
 
-    /* Telemetry Stats Strip */
+    /* Asymmetrical Landscape Plate */
+    .landscape-plate {
+      position: relative;
+      min-height: 290px;
+      border-radius: 140px 140px 12px 12px;
+      border: 1px solid var(--rule-strong);
+      background: linear-gradient(180deg, rgba(98, 103, 70, 0.22) 0%, rgba(32, 37, 27, 0.92) 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+    }
+
+    .landscape-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .plate-caption {
+      position: relative;
+      z-index: 2;
+      background: rgba(32, 37, 27, 0.84);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--linen-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plate-caption strong {
+      color: var(--ochre);
+      font-weight: 700;
+    }
+
+    /* Telemetry Strip */
     .telemetry {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
+      gap: 14px;
+      margin-bottom: 26px;
     }
 
-    .stat-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
+    .metric-card {
+      background: var(--forest-elev);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 18px 20px;
     }
 
-    .stat-label {
+    .metric-label {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--linen-muted);
       margin-bottom: 8px;
     }
 
-    .stat-value {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 700;
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-weight: 600;
       line-height: 1;
-      letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
-      color: var(--ink);
+      color: var(--linen);
     }
 
-    .stat-value.lime { color: var(--lime); }
-    .stat-value.red { color: var(--red); }
+    .metric-value.ochre { color: var(--ochre); }
+    .metric-value.terra { color: #e28263; }
 
-    .stat-foot {
+    .metric-note {
       margin-top: 8px;
       font-size: 0.78rem;
-      color: var(--muted);
+      color: var(--linen-muted);
     }
 
     /* Progress Bar */
-    .progress-wrap {
-      margin-bottom: 36px;
+    .progress-section {
+      margin-bottom: 38px;
     }
 
-    .progress-head {
+    .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-soft);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      color: var(--linen-soft);
     }
 
     .progress-track {
-      height: 6px;
+      height: 5px;
       width: 100%;
-      background: var(--bg-tile);
-      border: 1px solid var(--border);
+      background: var(--forest-tile);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -407,20 +464,265 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--lime);
+      background: linear-gradient(90deg, var(--moss), var(--ochre));
       border-radius: 999px;
-      transition: width 0.45s var(--ease);
+      transition: width 0.5s var(--ease);
     }
 
-    /* Grid Section */
-    .grid-layout {
+    /* Exploration Grid + Chapters */
+    .dashboard-body {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+      gap: 36px;
       align-items: start;
     }
 
-    .section-bar {
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--linen);
+    }
+
+    .panel-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--linen-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      border: 1px solid var(--rule-strong);
+      background: var(--forest-tile);
+    }
+
+    .legend-swatch.ok {
+      background: var(--ochre);
+      border-color: var(--ochre);
+    }
+
+    .legend-swatch.err {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+    }
+
+    .legend-swatch.cur {
+      border-color: var(--linen);
+      box-shadow: 0 0 0 1px var(--ochre);
+    }
+
+    .exploration-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tile {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      background: var(--forest-tile);
+      color: var(--linen-soft);
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .tile:hover {
+      transform: translateY(-2px);
+      background: var(--forest-hover);
+      border-color: var(--ochre);
+      color: var(--linen);
+    }
+
+    .tile:active {
+      transform: scale(0.95);
+    }
+
+    .tile-tag {
+      font-size: 0.54rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.62;
+    }
+
+    .tile.is-correct {
+      background: var(--ochre);
+      border-color: var(--ochre);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .tile.is-correct:hover {
+      background: #d29951;
+    }
+
+    .tile.is-incorrect {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta-border);
+      color: #f09e84;
+      font-weight: 700;
+    }
+
+    .tile.is-current {
+      border-color: var(--linen);
+      box-shadow: 0 0 0 1px var(--ochre), 0 0 16px var(--ochre-glow);
+    }
+
+    /* Chapter Cards */
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .module-card {
+      background: var(--forest-elev);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 18px 20px;
+      transition: border-color 0.18s var(--ease);
+    }
+
+    .module-card:hover {
+      border-color: rgba(197, 139, 67, 0.45);
+    }
+
+    .module-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .module-code {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--ochre);
+    }
+
+    .module-score {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--linen);
+    }
+
+    .module-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .module-desc {
+      font-size: 0.82rem;
+      color: var(--linen-muted);
+      margin-bottom: 12px;
+    }
+
+    .module-track {
+      height: 3px;
+      background: var(--forest-tile);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .module-track i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--ochre);
+      transition: width 0.4s var(--ease);
+    }
+
+    .module-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-xs {
+      background: none;
+      border: 1px solid var(--rule);
+      color: var(--linen-soft);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .btn-xs:hover {
+      border-color: var(--ochre);
+      color: var(--ochre);
+    }
+
+    .reset-trigger {
+      margin-top: 8px;
+      background: none;
+      border: none;
+      color: var(--linen-muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .reset-trigger:hover {
+      color: #f09e84;
+    }
+
+    /* =========================
+       QUESTION SCREEN
+       ========================= */
+    .quiz-container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -429,295 +731,59 @@
       flex-wrap: wrap;
     }
 
-    .section-title {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .legend {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .lg-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-tile);
-      display: inline-block;
-    }
-
-    .lg-dot.ok { background: var(--lime); border-color: var(--lime); }
-    .lg-dot.err { background: var(--red-dim); border-color: var(--red); }
-    .lg-dot.cur { background: var(--bg-tile); border-color: var(--lime); box-shadow: 0 0 8px var(--lime-glow); }
-
-    /* Interactive 6x6 Grid */
-    .matrix-6x6 {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .tile {
-      aspect-ratio: 1;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-tile);
-      color: var(--ink-soft);
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 500;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.16s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), box-shadow 0.18s var(--ease), color 0.18s var(--ease);
-    }
-
-    .tile:hover {
-      transform: translateY(-2px);
-      background: var(--bg-tile-hover);
-      border-color: var(--border-strong);
-      color: var(--ink);
-    }
-
-    .tile:active {
-      transform: scale(0.95);
-    }
-
-    .tile-sub {
-      font-size: 0.56rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.55;
-    }
-
-    .tile.is-correct {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: #101114;
-      font-weight: 700;
-    }
-
-    .tile.is-correct .tile-sub {
-      opacity: 0.72;
-    }
-
-    .tile.is-correct:hover {
-      background: #d2f885;
-      color: #101114;
-    }
-
-    .tile.is-incorrect {
-      background: var(--red-dim);
-      border-color: var(--red-border);
-      color: var(--red);
-      font-weight: 700;
-    }
-
-    .tile.is-current {
-      border-color: var(--lime);
-      box-shadow: 0 0 0 1px var(--lime), 0 0 18px var(--lime-glow);
-    }
-
-    /* Chapter Breakdown Side Panel */
-    .modules-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .module-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-      transition: border-color 0.18s var(--ease);
-    }
-
-    .module-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    .module-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .module-code {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: var(--lime);
-      text-transform: uppercase;
-    }
-
-    .module-score {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--ink);
-    }
-
-    .module-name {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .module-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .module-bar {
-      height: 3px;
-      background: var(--bg-tile);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .module-bar i {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: var(--lime);
-      transition: width 0.35s var(--ease);
-    }
-
-    .module-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-ghost-sm {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--ink-soft);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 6px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: all 0.15s var(--ease);
-    }
-
-    .btn-ghost-sm:hover {
-      border-color: var(--lime);
-      color: var(--lime);
-    }
-
-    .reset-link {
-      margin-top: 8px;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      align-self: flex-start;
-      padding: 4px 0;
-      transition: color 0.15s ease;
-    }
-
-    .reset-link:hover {
-      color: var(--red);
-    }
-
-    /* =========================
-       VIEW 2: QUESTION SCREEN
-       ========================= */
-    .quiz-shell {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .quiz-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
     .q-counter {
       font-family: var(--font-mono);
       font-size: 0.9rem;
       font-weight: 700;
-      color: var(--ink);
-      letter-spacing: 0.04em;
+      color: var(--linen);
     }
 
     .q-counter span {
-      color: var(--muted);
+      color: var(--linen-muted);
       font-weight: 400;
     }
 
-    .q-progress-mini {
+    .quiz-progress {
       height: 3px;
       width: 100%;
-      background: var(--bg-tile);
+      background: var(--forest-tile);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 36px;
     }
 
-    .q-progress-mini i {
+    .quiz-progress i {
       display: block;
       height: 100%;
       width: 0%;
-      background: var(--lime);
+      background: var(--ochre);
       transition: width 0.35s var(--ease);
     }
 
-    .q-unit-tag {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-bottom: 14px;
+    .q-meta-line {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
+    .q-unit {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
     .btn-listen {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--ink-soft);
+      border: 1px solid var(--rule);
+      background: var(--forest-elev);
+      color: var(--linen-soft);
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 6px 12px;
       border-radius: 999px;
@@ -726,197 +792,194 @@
     }
 
     .btn-listen:hover {
-      border-color: var(--lime);
-      color: var(--lime);
+      border-color: var(--ochre);
+      color: var(--ochre);
     }
 
-    .btn-listen.speaking {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: #101114;
+    .btn-listen.active {
+      background: var(--ochre);
+      border-color: var(--ochre);
+      color: var(--forest);
       font-weight: 700;
     }
 
     .q-prompt {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 3.1vw, 2.15rem);
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 30px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.68rem, 3.4vw, 2.38rem);
+      font-weight: 500;
+      line-height: 1.24;
+      color: var(--linen);
+      margin-bottom: 28px;
     }
 
-    .options-grid {
+    .options-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
-    .opt-card {
+    .option-card {
       width: 100%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
+      background: var(--forest-elev);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 17px 20px;
       text-align: left;
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 1rem;
+      color: var(--linen);
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
       line-height: 1.48;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       cursor: pointer;
-      transition: transform 0.14s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), opacity 0.2s var(--ease);
+      transition: transform 0.15s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), opacity 0.2s var(--ease);
     }
 
-    .opt-left {
+    .option-main {
       display: flex;
       align-items: baseline;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .opt-key {
+    .option-key {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--linen-muted);
       width: 26px;
       height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg-tile);
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      background: var(--forest-tile);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: all 0.16s var(--ease);
     }
 
-    .opt-card:hover:not(:disabled) {
-      background: var(--bg-tile);
-      border-color: rgba(198, 245, 106, 0.45);
+    .option-card:hover:not(:disabled) {
+      background: var(--forest-tile);
+      border-color: rgba(197, 139, 67, 0.55);
       transform: translateX(4px);
     }
 
-    .opt-card:hover:not(:disabled) .opt-key {
-      color: var(--lime);
-      border-color: rgba(198, 245, 106, 0.45);
+    .option-card:hover:not(:disabled) .option-key {
+      color: var(--ochre);
+      border-color: var(--ochre);
     }
 
-    .opt-card:active:not(:disabled) {
+    .option-card:active:not(:disabled) {
       transform: scale(0.99);
     }
 
-    .opt-card:disabled {
+    .option-card:disabled {
       cursor: default;
     }
 
-    .opt-badge {
+    .option-flag {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       flex-shrink: 0;
     }
 
-    .opt-card.is-correct {
-      background: var(--lime-dim);
-      border-color: var(--lime);
-      color: var(--ink);
+    .option-card.is-correct {
+      background: var(--ochre-soft);
+      border-color: var(--ochre);
+      color: var(--linen);
     }
 
-    .opt-card.is-correct .opt-key {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: #101114;
+    .option-card.is-correct .option-key {
+      background: var(--ochre);
+      border-color: var(--ochre);
+      color: var(--forest);
     }
 
-    .opt-card.is-correct .opt-badge {
-      color: var(--lime);
+    .option-card.is-correct .option-flag {
+      color: var(--ochre);
     }
 
-    .opt-card.is-wrong {
-      background: var(--red-dim);
-      border-color: var(--red);
-      color: var(--red);
+    .option-card.is-wrong {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta-border);
+      color: #f3a68c;
     }
 
-    .opt-card.is-wrong .opt-key {
-      background: var(--red);
-      border-color: var(--red);
-      color: #101114;
+    .option-card.is-wrong .option-key {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--linen);
     }
 
-    .opt-card.is-wrong .opt-text {
+    .option-card.is-wrong .option-text {
       text-decoration: line-through;
     }
 
-    .opt-card.is-wrong .opt-badge {
-      color: var(--red);
+    .option-card.is-wrong .option-flag {
+      color: #f3a68c;
     }
 
-    .opt-card.is-dimmed {
+    .option-card.is-dimmed {
       opacity: 0.42;
     }
 
-    /* Explanation Panel (always visible after answering) */
-    .feedback-panel {
+    /* Feedback Panel */
+    .feedback-box {
       margin-top: 24px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--forest-elev);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
       padding: 24px 26px;
-      animation: panelIn 0.28s var(--ease);
+      animation: feedbackEnter 0.28s var(--ease);
     }
 
-    .feedback-panel.ok {
-      border-color: rgba(198, 245, 106, 0.35);
-      box-shadow: inset 3px 0 0 var(--lime);
+    .feedback-box.ok {
+      border-color: rgba(197, 139, 67, 0.45);
+      box-shadow: inset 3px 0 0 var(--ochre);
     }
 
-    .feedback-panel.err {
-      border-color: var(--red-border);
-      box-shadow: inset 3px 0 0 var(--red);
+    .feedback-box.err {
+      border-color: var(--terracotta-border);
+      box-shadow: inset 3px 0 0 var(--terracotta);
     }
 
-    .fb-status {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+    .feedback-status {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-    }
-
-    .feedback-panel.ok .fb-status { color: var(--lime); }
-    .feedback-panel.err .fb-status { color: var(--red); }
-
-    .fb-title {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--ink);
-      margin-bottom: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
 
-    .fb-body {
+    .feedback-box.ok .feedback-status { color: var(--ochre); }
+    .feedback-box.err .feedback-status { color: #f3a68c; }
+
+    .feedback-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--linen);
+      margin-bottom: 6px;
+    }
+
+    .feedback-text {
       font-size: 0.96rem;
       line-height: 1.68;
-      color: var(--ink-soft);
+      color: var(--linen-soft);
       margin-bottom: 20px;
     }
 
-    .fb-actions {
+    .feedback-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -927,7 +990,7 @@
     .quiz-footer {
       margin-top: 28px;
       padding-top: 20px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--rule);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -938,32 +1001,31 @@
     .kbd-hint {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
+      color: var(--linen-muted);
     }
 
     .kbd-hint kbd {
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
       padding: 1px 5px;
-      color: var(--ink-soft);
-      background: var(--bg-tile);
+      background: var(--forest-tile);
+      color: var(--linen-soft);
     }
 
     /* =========================
-       VIEW 3: COMPLETION SCREEN
+       COMPLETION SCREEN
        ========================= */
-    .complete-wrap {
+    .complete-container {
       max-width: 780px;
-      margin: 12px auto 0;
+      margin: 10px auto 0;
       text-align: center;
     }
 
-    .ring-stage {
+    .ring-box {
       position: relative;
-      width: 220px;
-      height: 220px;
-      margin: 0 auto 28px;
+      width: 224px;
+      height: 224px;
+      margin: 0 auto 26px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -975,23 +1037,23 @@
       transform: rotate(-90deg);
     }
 
-    .ring-bg {
+    .ring-track {
       fill: none;
-      stroke: var(--bg-tile);
+      stroke: var(--forest-tile);
       stroke-width: 10;
     }
 
-    .ring-fg {
+    .ring-progress {
       fill: none;
-      stroke: var(--lime);
+      stroke: var(--ochre);
       stroke-width: 10;
       stroke-linecap: round;
       stroke-dasharray: 565.48;
       stroke-dashoffset: 565.48;
-      transition: stroke-dashoffset 0.9s var(--ease);
+      transition: stroke-dashoffset 0.95s var(--ease);
     }
 
-    .ring-center {
+    .ring-readout {
       position: absolute;
       display: flex;
       flex-direction: column;
@@ -999,41 +1061,39 @@
     }
 
     .ring-pct {
-      font-family: var(--font-display);
-      font-size: 3.1rem;
-      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: 3.35rem;
+      font-weight: 600;
       line-height: 1;
-      color: var(--lime);
-      letter-spacing: -0.04em;
+      color: var(--ochre);
     }
 
-    .ring-label {
+    .ring-sub {
       font-family: var(--font-mono);
       font-size: 0.68rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--linen-muted);
       margin-top: 6px;
     }
 
     .complete-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.6vw, 3.2rem);
+      font-weight: 600;
       margin-bottom: 10px;
     }
 
-    .complete-sub {
-      color: var(--ink-soft);
-      max-width: 50ch;
-      margin: 0 auto 32px;
+    .complete-desc {
+      color: var(--linen-soft);
+      max-width: 52ch;
+      margin: 0 auto 30px;
     }
 
-    .complete-stats {
+    .complete-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 32px;
       text-align: left;
     }
@@ -1046,9 +1106,9 @@
     }
 
     /* =========================
-       VIEW 4: REVIEW ANSWERS
+       REVIEW LOG
        ========================= */
-    .review-wrap {
+    .review-container {
       max-width: 820px;
       margin: 0 auto;
     }
@@ -1057,64 +1117,85 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .review-item {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .filter-pill {
+      border: 1px solid var(--rule);
+      background: var(--forest-elev);
+      color: var(--linen-soft);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+
+    .filter-pill.active {
+      background: var(--ochre);
+      border-color: var(--ochre);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .review-card {
+      background: var(--forest-elev);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
       padding: 20px 22px;
       margin-bottom: 14px;
     }
 
-    .review-item.ok { box-shadow: inset 3px 0 0 var(--lime); }
-    .review-item.err { box-shadow: inset 3px 0 0 var(--red); }
+    .review-card.ok { box-shadow: inset 3px 0 0 var(--ochre); }
+    .review-card.err { box-shadow: inset 3px 0 0 var(--terracotta); }
 
     .review-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      color: var(--linen-muted);
+      margin-bottom: 8px;
     }
 
     .review-q {
-      font-family: var(--font-display);
-      font-size: 1.08rem;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
       font-weight: 600;
-      margin-bottom: 10px;
-      color: var(--ink);
+      margin-bottom: 8px;
+      color: var(--linen);
     }
 
     .review-ans {
       font-size: 0.88rem;
+      color: var(--linen-soft);
       margin-bottom: 8px;
-      color: var(--ink-soft);
     }
 
-    .review-ans .ok { color: var(--lime); font-weight: 600; }
-    .review-ans .err { color: var(--red); font-weight: 600; }
+    .review-ans .ok { color: var(--ochre); font-weight: 600; }
+    .review-ans .err { color: #f3a68c; font-weight: 600; }
 
     .review-exp {
       font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.6;
+      color: var(--linen-muted);
+      line-height: 1.62;
     }
 
     /* =========================
-       DRAWER: LAB ARCHIVE / MATERI
+       EDITORIAL ARCHIVE DRAWER
        ========================= */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(8, 9, 12, 0.76);
+      background: rgba(16, 19, 13, 0.82);
       backdrop-filter: blur(4px);
       display: none;
       justify-content: flex-end;
@@ -1127,21 +1208,21 @@
     .drawer {
       width: min(720px, 100%);
       height: 100%;
-      background: var(--bg);
-      border-left: 1px solid var(--border-strong);
+      background: var(--forest);
+      border-left: 1px solid var(--rule-strong);
       display: flex;
       flex-direction: column;
-      animation: slideLeft 0.28s var(--ease);
+      animation: drawerSlide 0.28s var(--ease);
     }
 
-    @keyframes slideLeft {
-      from { transform: translateX(30px); opacity: 0; }
+    @keyframes drawerSlide {
+      from { transform: translateX(28px); opacity: 0; }
       to { transform: translateX(0); opacity: 1; }
     }
 
     .drawer-head {
       padding: 20px 26px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1149,66 +1230,42 @@
     }
 
     .drawer-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
     }
 
     .drawer-tabs {
       padding: 14px 26px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .mat-tab {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--ink-soft);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 7px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.16s var(--ease);
-    }
-
-    .mat-tab.active {
-      background: var(--lime);
-      border-color: var(--lime);
-      color: #101114;
-      font-weight: 700;
-    }
-
     .drawer-body {
-      padding: 26px;
+      padding: 28px 30px 44px;
       overflow-y: auto;
       flex: 1;
     }
 
-    .mat-panel {
-      display: none;
-    }
-
-    .mat-panel.active {
-      display: block;
-    }
+    .mat-panel { display: none; }
+    .mat-panel.active { display: block; }
 
     .mat-intro {
-      font-size: 0.94rem;
-      color: var(--ink-soft);
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.62;
+      color: var(--linen-soft);
       padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
     }
 
     .unit-sec {
       padding-bottom: 24px;
       margin-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
     }
 
     .unit-sec:last-child {
@@ -1218,23 +1275,23 @@
 
     .unit-kicker {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--lime);
+      color: var(--ochre);
       margin-bottom: 6px;
     }
 
     .unit-sec h3 {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .unit-sec p, .unit-sec li {
       font-size: 0.92rem;
-      color: var(--ink-soft);
+      color: var(--linen-soft);
       margin-bottom: 8px;
     }
 
@@ -1247,54 +1304,54 @@
       display: inline-block;
       margin: 6px 0 12px;
       padding: 6px 12px;
-      border-radius: 6px;
-      background: var(--lime-dim);
-      border: 1px solid rgba(198, 245, 106, 0.25);
-      color: var(--lime);
+      border-radius: 4px;
+      background: var(--ochre-soft);
+      border: 1px solid rgba(197, 139, 67, 0.35);
+      color: var(--ochre);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
-    .code-table {
+    .lab-table {
       width: 100%;
       border-collapse: collapse;
       margin: 12px 0;
       font-size: 0.86rem;
     }
 
-    .code-table th, .code-table td {
+    .lab-table th, .lab-table td {
       padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
       text-align: left;
       vertical-align: top;
     }
 
-    .code-table th {
+    .lab-table th {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--linen-muted);
     }
 
     .example-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: var(--forest-elev);
+      border: 1px solid var(--rule);
+      border-left: 2px solid var(--moss);
+      border-radius: 6px;
       padding: 14px 16px;
       margin-top: 10px;
       font-size: 0.88rem;
-      color: var(--ink);
-      line-height: 1.7;
+      color: var(--linen);
+      line-height: 1.72;
     }
 
-    /* Reset Confirmation Modal */
+    /* Reset Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(8, 9, 12, 0.78);
-      backdrop-filter: blur(4px);
+      background: rgba(16, 19, 13, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1307,22 +1364,22 @@
 
     .modal-card {
       width: min(420px, 100%);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
+      background: var(--forest-elev);
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
       padding: 26px;
-      animation: panelIn 0.2s var(--ease);
+      animation: feedbackEnter 0.2s var(--ease);
     }
 
     .modal-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
       margin-bottom: 8px;
     }
 
     .modal-card p {
       font-size: 0.9rem;
-      color: var(--ink-soft);
+      color: var(--linen-soft);
       margin-bottom: 22px;
     }
 
@@ -1332,23 +1389,42 @@
       gap: 10px;
     }
 
+    /* Footer */
+    .studio-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 24px 36px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--linen-muted);
+    }
+
+    .studio-footer strong {
+      color: var(--linen);
+    }
+
     /* Responsive */
-    @media (max-width: 900px) {
-      .hero-head {
+    @media (max-width: 940px) {
+      .editorial-hero {
         grid-template-columns: 1fr;
-        align-items: start;
         gap: 24px;
       }
-      .hero-cta-col {
-        align-items: flex-start;
+      .landscape-plate {
+        min-height: 210px;
+        border-radius: 90px 90px 10px 10px;
       }
-      .hero-cta-row {
-        justify-content: flex-start;
-      }
-      .grid-layout {
+      .dashboard-body {
         grid-template-columns: 1fr;
       }
-      .telemetry, .complete-stats {
+      .telemetry, .complete-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -1360,23 +1436,23 @@
       .topbar-inner {
         padding: 12px 16px;
       }
-      .brand span.sub {
+      .brand-tag {
         display: none;
       }
-      .matrix-6x6 {
+      .exploration-grid {
         gap: 6px;
       }
       .tile {
         font-size: 0.82rem;
-        border-radius: 8px;
+        border-radius: 5px;
       }
-      .tile-sub {
+      .tile-tag {
         display: none;
       }
       .q-prompt {
-        font-size: 1.32rem;
+        font-size: 1.48rem;
       }
-      .opt-card {
+      .option-card {
         padding: 14px 16px;
       }
       .kbd-hint {
@@ -1385,6 +1461,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
@@ -1395,66 +1472,84 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <button class="brand" id="brandHomeBtn" aria-label="Kembali ke Dashboard">
-        <span class="brand-dot"></span>
-        <span>NEURO LAB</span>
-        <span class="sub">/ ENG-IX · SEM 2</span>
+      <button class="brand" id="brandHomeBtn" aria-label="SAKRAVA LEARN Home">
+        <!-- SAKRAVA Symbol: Compass + Horizon Arch -->
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.4" />
+          <path d="M6 22.5C11.5 14 24.5 14 30 22.5" stroke="#E8DCC4" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M18 5.5L21.2 18L18 30.5L14.8 18L18 5.5Z" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="18" cy="18" r="2.2" fill="#E8DCC4" />
+        </svg>
+        <span class="brand-word">
+          <span class="brand-name">SAKRAVA LEARN</span>
+          <span class="brand-tag">Think Deeper. Learn Further.</span>
+        </span>
       </button>
       <div class="nav-actions">
-        <button class="btn-nav" id="navDashboardBtn">Grid 6×6</button>
-        <button class="btn-nav lime" id="openMateriBtn">Materi</button>
+        <button class="btn-nav" id="navDashboardBtn">Exploration Grid</button>
+        <button class="btn-nav ochre" id="openMateriBtn">Archive</button>
       </div>
     </div>
   </header>
 
   <main class="shell">
-    <!-- =========================
-         VIEW 1: DASHBOARD (6×6)
-         ========================= -->
-    <section class="view active" id="viewDashboard" aria-label="Dashboard Pembelajaran">
-      <div class="hero-head">
+    <!-- VIEW 1: EDITORIAL HOMEPAGE -->
+    <section class="view active" id="viewDashboard" aria-label="SAKRAVA LEARN Dashboard">
+      <div class="editorial-hero">
         <div>
-          <div class="eyebrow">English for Nusantara · Phase D Lab</div>
-          <h1 class="hero-title">TRAIN<br />YOUR <span class="accent">MIND.</span></h1>
-          <p class="hero-sub">
-            Laboratorium latihan interaktif Bahasa Inggris Kelas IX Semester 2. Selesaikan 36 tantangan dari Chapter 3 hingga Chapter 5 dengan analisis langsung dan arsip materi lengkap.
+          <div class="kicker">SAKRAVA · Creative Learning Studio</div>
+          <h1 class="hero-title">English IX,<br /><em>Unfolded.</em></h1>
+          <p class="hero-tagline">Think Deeper. Learn Further.</p>
+          <p class="hero-copy">
+            Eksplorasi 36 soal latihan Bahasa Inggris Kelas IX Semester 2 (Chapter 3–5) dalam ruang baca editorial. Telusuri setiap petak pada Exploration Grid, periksa alasan di balik jawaban, dan buka arsip materi kapan saja.
           </p>
-        </div>
-        <div class="hero-cta-col">
           <div class="hero-cta-row">
-            <button class="btn-secondary" id="heroMateriBtn">Arsip Materi</button>
-            <button class="btn-primary" id="heroStartBtn">Start Session →</button>
+            <button class="btn-primary" id="heroStartBtn">Begin Exploration →</button>
+            <button class="btn-secondary" id="heroMateriBtn">Read Archive</button>
+            <span class="save-status"><i></i><span id="saveMeta">AUTO-SAVE READY</span></span>
           </div>
-          <span class="save-tag"><i></i><span id="saveMeta">AUTO-SAVE READY</span></span>
+        </div>
+
+        <div class="landscape-plate" aria-hidden="true">
+          <svg class="landscape-svg" viewBox="0 0 360 320" preserveAspectRatio="xMidYMid slice">
+            <circle cx="242" cy="96" r="46" fill="#C58B43" opacity="0.26" />
+            <path d="M-20 220 Q95 145 215 205 T390 185 L390 340 L-20 340 Z" fill="#626746" opacity="0.48" />
+            <path d="M-30 255 Q125 190 250 245 T400 228 L400 340 L-30 340 Z" fill="#282F22" opacity="0.88" />
+            <path d="M40 315 C110 265, 175 268, 255 315" stroke="#C58B43" stroke-width="1.2" fill="none" opacity="0.55" />
+          </svg>
+          <div class="plate-caption">
+            <span><strong>SAKRAVA</strong> · NUSANTARA</span>
+            <span>36 QUERIES</span>
+          </div>
         </div>
       </div>
 
       <div class="telemetry">
-        <div class="stat-box">
-          <div class="stat-label">Completed</div>
-          <div class="stat-value" id="dashCompleted">0 / 36</div>
-          <div class="stat-foot" id="dashRemaining">36 remaining</div>
+        <div class="metric-card">
+          <div class="metric-label">Explored</div>
+          <div class="metric-value" id="dashCompleted">0 / 36</div>
+          <div class="metric-note" id="dashRemaining">36 remaining</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Accuracy</div>
-          <div class="stat-value lime" id="dashAccuracy">0%</div>
-          <div class="stat-foot" id="dashStreak">Streak: 0</div>
+        <div class="metric-card">
+          <div class="metric-label">Accuracy</div>
+          <div class="metric-value ochre" id="dashAccuracy">0%</div>
+          <div class="metric-note" id="dashStreak">Streak: 0</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Correct</div>
-          <div class="stat-value lime" id="dashCorrect">0</div>
-          <div class="stat-foot">Validated responses</div>
+        <div class="metric-card">
+          <div class="metric-label">Correct</div>
+          <div class="metric-value ochre" id="dashCorrect">0</div>
+          <div class="metric-note">Validated responses</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Score</div>
-          <div class="stat-value" id="dashScore">0</div>
-          <div class="stat-foot">XP earned (+10 / Q)</div>
+        <div class="metric-card">
+          <div class="metric-label">Score</div>
+          <div class="metric-value" id="dashScore">0</div>
+          <div class="metric-note">XP (+10 per correct)</div>
         </div>
       </div>
 
-      <div class="progress-wrap">
-        <div class="progress-head">
-          <span>Session Progress</span>
+      <div class="progress-section">
+        <div class="progress-meta">
+          <span>Journey Progress</span>
           <span id="dashProgressPct">0%</span>
         </div>
         <div class="progress-track">
@@ -1462,103 +1557,101 @@
         </div>
       </div>
 
-      <div class="grid-layout">
+      <div class="dashboard-body">
         <div>
-          <div class="section-bar">
-            <div class="section-title">Question Matrix · 6×6</div>
-            <div class="legend">
-              <span><i class="lg-dot"></i>Unanswered</span>
-              <span><i class="lg-dot ok"></i>Correct</span>
-              <span><i class="lg-dot err"></i>Incorrect</span>
-              <span><i class="lg-dot cur"></i>Current</span>
-            </div>
+          <div class="panel-head">
+            <h2 class="panel-title">Exploration Grid</h2>
+            <span class="panel-sub">36 Question Nodes</span>
           </div>
-          <div class="matrix-6x6" id="matrixGrid" role="grid" aria-label="Grid 36 soal"></div>
+          <div class="legend">
+            <span class="legend-item"><i class="legend-swatch"></i>Unexplored</span>
+            <span class="legend-item"><i class="legend-swatch ok"></i>Correct</span>
+            <span class="legend-item"><i class="legend-swatch err"></i>Incorrect</span>
+            <span class="legend-item"><i class="legend-swatch cur"></i>Active</span>
+          </div>
+          <div class="exploration-grid" id="matrixGrid" role="grid" aria-label="Exploration Grid 36 soal"></div>
         </div>
 
-        <div class="modules-panel">
-          <div class="section-bar">
-            <div class="section-title">Modules · Ch. 3–5</div>
+        <div class="module-list">
+          <div class="panel-head">
+            <h2 class="panel-title">Chapters</h2>
+            <span class="panel-sub">Semester 2</span>
           </div>
           <div id="moduleCards"></div>
-          <button class="reset-link" id="openResetBtn">↺ Reset Session Data</button>
+          <button class="reset-trigger" id="openResetBtn">↺ Reset Session Data</button>
         </div>
       </div>
     </section>
 
-    <!-- =========================
-         VIEW 2: QUESTION SCREEN
-         ========================= -->
-    <section class="view" id="viewQuiz" aria-label="Layar Soal Interaktif">
-      <div class="quiz-shell">
-        <div class="quiz-topbar">
-          <button class="btn-nav" id="backToGridBtn">← Grid 6×6</button>
+    <!-- VIEW 2: QUESTION INTERFACE -->
+    <section class="view" id="viewQuiz" aria-label="Question Interface">
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <button class="btn-nav" id="backToGridBtn">← Exploration Grid</button>
           <div class="q-counter" id="qCounter">01 <span>/ 36</span></div>
-          <button class="btn-nav" id="quizMateriBtn">Materi</button>
+          <button class="btn-nav ochre" id="quizMateriBtn">Archive</button>
         </div>
 
-        <div class="q-progress-mini">
+        <div class="quiz-progress">
           <i id="quizProgressFill"></i>
         </div>
 
-        <div class="q-unit-tag">
-          <span id="qUnitTag">CH. 3 · UNIT 1</span>
+        <div class="q-meta-line">
+          <span class="q-unit" id="qUnitTag">CH. 3 · UNIT 1</span>
           <button class="btn-listen" id="listenBtn" type="button">🔊 Listen</button>
         </div>
 
         <h2 class="q-prompt" id="qPrompt">Loading question...</h2>
 
-        <div class="options-grid" id="optionsGrid"></div>
+        <div class="options-list" id="optionsGrid"></div>
 
         <div id="feedbackMount"></div>
 
         <div class="quiz-footer">
           <button class="btn-nav" id="prevQBtn">← Prev</button>
-          <div class="kbd-hint">Keys: <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>→</kbd> next · <kbd>←</kbd> prev · <kbd>M</kbd> materi</div>
+          <div class="kbd-hint">Keys: <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>→</kbd> next · <kbd>←</kbd> prev · <kbd>M</kbd> archive</div>
           <button class="btn-nav" id="skipNextBtn">Next →</button>
         </div>
       </div>
     </section>
 
-    <!-- =========================
-         VIEW 3: COMPLETION SCREEN
-         ========================= -->
-    <section class="view" id="viewComplete" aria-label="Hasil Akhir">
-      <div class="complete-wrap">
-        <div class="eyebrow" style="justify-content:center;">Session Complete</div>
+    <!-- VIEW 3: COMPLETION SCREEN -->
+    <section class="view" id="viewComplete" aria-label="Completion Screen">
+      <div class="complete-container">
+        <div class="kicker" style="justify-content:center;">SAKRAVA LEARN · Completed</div>
 
-        <div class="ring-stage">
+        <div class="ring-box">
           <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
-            <circle class="ring-bg" cx="100" cy="100" r="90" />
-            <circle class="ring-fg" id="completeRing" cx="100" cy="100" r="90" />
+            <circle class="ring-track" cx="100" cy="100" r="90" />
+            <circle class="ring-progress" id="completeRing" cx="100" cy="100" r="90" />
           </svg>
-          <div class="ring-center">
+          <div class="ring-readout">
             <div class="ring-pct" id="completeAccuracy">0%</div>
-            <div class="ring-label">Accuracy</div>
+            <div class="ring-sub">Accuracy</div>
           </div>
         </div>
 
-        <h2 class="complete-title" id="completeHeadline">Neural Run Complete.</h2>
-        <p class="complete-sub" id="completeSub">
-          Seluruh 36 tantangan Bahasa Inggris Kelas IX Semester 2 telah diselesaikan. Tinjau kembali pembahasan atau mulai sesi baru untuk meningkatkan akurasimu.
+        <h2 class="complete-title" id="completeHeadline">Exploration Complete.</h2>
+        <p class="complete-desc">
+          Seluruh 36 soal Bahasa Inggris Kelas IX Semester 2 telah diselesaikan. Tinjau kembali setiap jawaban dan pembahasannya atau mulai ulang untuk menguji pemahamanmu lagi.
         </p>
 
-        <div class="complete-stats">
-          <div class="stat-box">
-            <div class="stat-label">Total Score</div>
-            <div class="stat-value lime" id="compScore">0</div>
+        <div class="complete-grid">
+          <div class="metric-card">
+            <div class="metric-label">Total Score</div>
+            <div class="metric-value ochre" id="compScore">0</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Correct</div>
-            <div class="stat-value lime" id="compCorrect">0</div>
+          <div class="metric-card">
+            <div class="metric-label">Correct</div>
+            <div class="metric-value ochre" id="compCorrect">0</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Incorrect</div>
-            <div class="stat-value red" id="compIncorrect">0</div>
+          <div class="metric-card">
+            <div class="metric-label">Incorrect</div>
+            <div class="metric-value terra" id="compIncorrect">0</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Accuracy</div>
-            <div class="stat-value" id="compAccStat">0%</div>
+          <div class="metric-card">
+            <div class="metric-label">Accuracy</div>
+            <div class="metric-value" id="compAccStat">0%</div>
           </div>
         </div>
 
@@ -1569,21 +1662,19 @@
       </div>
     </section>
 
-    <!-- =========================
-         VIEW 4: REVIEW ANSWERS
-         ========================= -->
-    <section class="view" id="viewReview" aria-label="Tinjau Jawaban">
-      <div class="review-wrap">
-        <div class="quiz-topbar">
-          <button class="btn-nav" id="reviewBackBtn">← Grid 6×6</button>
+    <!-- VIEW 4: REVIEW ANSWERS -->
+    <section class="view" id="viewReview" aria-label="Review Answers">
+      <div class="review-container">
+        <div class="quiz-header">
+          <button class="btn-nav" id="reviewBackBtn">← Exploration Grid</button>
           <div class="q-counter">REVIEW LOG <span>/ 36</span></div>
-          <button class="btn-nav lime" id="reviewRetryAllBtn">Try Again</button>
+          <button class="btn-nav ochre" id="reviewRetryAllBtn">Try Again</button>
         </div>
 
         <div class="review-filters">
-          <button class="mat-tab active" data-rev="all">All (36)</button>
-          <button class="mat-tab" data-rev="wrong">Incorrect Only</button>
-          <button class="mat-tab" data-rev="correct">Correct Only</button>
+          <button class="filter-pill active" data-rev="all">All (36)</button>
+          <button class="filter-pill" data-rev="wrong">Incorrect Only</button>
+          <button class="filter-pill" data-rev="correct">Correct Only</button>
         </div>
 
         <div id="reviewList"></div>
@@ -1591,36 +1682,37 @@
     </section>
   </main>
 
-  <!-- =========================
-       DRAWER: COMPLETE MATERI
-       ========================= -->
+  <footer class="studio-footer">
+    <span><strong>SAKRAVA</strong> — Think Deeper. Learn Further.</span>
+    <span>English for Nusantara · Kelas IX Semester 2</span>
+  </footer>
+
+  <!-- EDITORIAL ARCHIVE DRAWER -->
   <div class="drawer-backdrop" id="materiDrawer" aria-hidden="true">
     <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
       <div class="drawer-head">
         <div>
-          <div class="eyebrow" style="margin-bottom:4px;">Lab Archive · Kurikulum Merdeka</div>
-          <div class="drawer-title" id="drawerHeading">Materi English for Nusantara IX · Sem. 2</div>
+          <div class="kicker" style="margin-bottom:4px;">SAKRAVA Archive · Kurikulum Merdeka</div>
+          <div class="drawer-title" id="drawerHeading">English for Nusantara IX · Sem. 2</div>
         </div>
         <button class="btn-nav" id="closeMateriBtn">Close ✕</button>
       </div>
       <div class="drawer-tabs" role="tablist">
-        <button class="mat-tab active" role="tab" aria-selected="true" data-mat="m3">Ch. 3 · Fantasy Worlds</button>
-        <button class="mat-tab" role="tab" aria-selected="false" data-mat="m4">Ch. 4 · Upcycling</button>
-        <button class="mat-tab" role="tab" aria-selected="false" data-mat="m5">Ch. 5 · Digital Life</button>
+        <button class="filter-pill active" role="tab" aria-selected="true" data-mat="m3">Ch. 3 · Fantasy</button>
+        <button class="filter-pill" role="tab" aria-selected="false" data-mat="m4">Ch. 4 · Upcycling</button>
+        <button class="filter-pill" role="tab" aria-selected="false" data-mat="m5">Ch. 5 · Digital Life</button>
       </div>
       <div class="drawer-body">
-        <!-- Chapter 3 -->
         <div class="mat-panel active" id="m3" role="tabpanel">
           <p class="mat-intro">
-            <strong>Chapter 3: Journey to Fantasy Worlds</strong> membahas <em>narrative text</em> bertema dunia fantasi melalui tiga unit: <em>Andre and Princess Suripit</em>, <em>Back to the 90s</em>, dan <em>The Multiverse Story of Timun Mas</em>. Fokus tata bahasanya adalah <strong>was / were</strong>, <strong>indirect speech untuk pertanyaan</strong>, serta struktur teks naratif.
+            <strong>Chapter 3: Journey to Fantasy Worlds</strong> membahas <em>narrative text</em> melalui tiga unit: <em>Andre and Princess Suripit</em>, <em>Back to the 90s</em>, dan <em>The Multiverse Story of Timun Mas</em>.
           </p>
-
           <div class="unit-sec">
             <div class="unit-kicker">Unit 1 · Andre and Princess Suripit</div>
             <h3>Penggunaan <em>was</em> dan <em>were</em></h3>
-            <p>Untuk menceritakan <strong>situasi, kondisi, perasaan, atau keberadaan</strong> di masa lampau yang tidak melibatkan kata kerja aksi, gunakan <strong>was</strong> atau <strong>were</strong>.</p>
+            <p>Untuk menyatakan kondisi, situasi, perasaan, atau keberadaan di masa lalu tanpa kata kerja aksi, gunakan <strong>was</strong> atau <strong>were</strong>.</p>
             <div class="formula-chip">Tunggal (I, He, She, It) → was &nbsp;|&nbsp; Jamak (You, We, They) → were</div>
-            <table class="code-table">
+            <table class="lab-table">
               <thead>
                 <tr><th>Subjek</th><th>To Be</th><th>Contoh dari Buku</th></tr>
               </thead>
@@ -1632,166 +1724,119 @@
               </tbody>
             </table>
           </div>
-
           <div class="unit-sec">
             <div class="unit-kicker">Unit 2 · Back to the 90s</div>
-            <h3>Indirect Speech for Questions (Reported Questions)</h3>
+            <h3>Indirect Speech for Questions</h3>
             <p><em>Direct speech</em> mengutip ucapan langsung dengan tanda petik (<code>"..."</code>), sedangkan <em>indirect speech</em> melaporkan kembali perkataan orang lain tanpa tanda petik.</p>
             <ol>
-              <li>Ubah urutan tanya menjadi <strong>kalimat berita (Subjek + Verb)</strong> dan hapus tanda tanya.</li>
+              <li>Ubah urutan tanya menjadi kalimat berita (Subjek + Verb) dan hapus tanda tanya.</li>
               <li>Hapus kata bantu <code>do / does / did</code> pada kalimat tanya.</li>
-              <li>Untuk <strong>Yes/No Question</strong>, gunakan penghubung <strong>if</strong> atau <strong>whether</strong>.</li>
-              <li>Untuk <strong>Wh-Question</strong>, pertahankan kata tanya (<code>what, where, why, who, when, how</code>).</li>
-              <li>Mundurkan <em>tense</em> jika kalimat pengantar lampau (<em>asked / said</em>):</li>
+              <li>Gunakan <strong>if</strong> atau <strong>whether</strong> untuk <em>Yes/No Question</em>.</li>
+              <li>Pertahankan kata tanya (<code>what, where, why, who, when, how</code>) untuk <em>Wh-Question</em>.</li>
+              <li>Mundurkan <em>tense</em> jika kalimat pengantar lampau (<em>asked / said</em>).</li>
             </ol>
-            <table class="code-table">
-              <thead>
-                <tr><th>Direct Speech</th><th>Indirect Speech</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><code>V1 / am, is, are</code></td><td><code>V2 / was, were</code></td></tr>
-                <tr><td><code>V2 / was, were</code></td><td><code>had + V3 / had been</code></td></tr>
-                <tr><td><code>has / have + V3</code></td><td><code>had + V3</code></td></tr>
-                <tr><td><code>will / can / may / must</code></td><td><code>would / could / might / had to</code></td></tr>
-                <tr><td><code>now / today / tomorrow</code></td><td><code>then / that day / the next day</code></td></tr>
-              </tbody>
-            </table>
             <div class="example-box">
-              • Monita asked, “Do you know SMP Merdeka?” → <strong>Monita asked if the man knew SMP Merdeka.</strong><br />
-              • Security officer: “Do you want some water?” → <strong>He asked Monita whether she wanted some water or not.</strong><br />
-              • Security officer: “Where do you live?” → <strong>He asked Monita where she lived.</strong><br />
-              • Monita asked, “Where am I?” → <strong>Monita asked where she was.</strong><br />
-              • Monita asked, “Where can I buy this newspaper?” → <strong>Monita asked where she could buy the newspaper.</strong><br />
-              • Officer: “How can you get to 1992?” → <strong>He asked Monita how she could get to 1992.</strong>
+              • “Do you know SMP Merdeka?” → <strong>Monita asked if the man knew SMP Merdeka.</strong><br />
+              • “Do you want some water?” → <strong>He asked Monita whether she wanted some water or not.</strong><br />
+              • “Where do you live?” → <strong>The security officer asked Monita where she lived.</strong><br />
+              • “Where am I?” → <strong>Monita asked where she was.</strong><br />
+              • “Where can I buy this newspaper?” → <strong>Monita asked where she could buy the newspaper.</strong>
             </div>
           </div>
-
           <div class="unit-sec">
             <div class="unit-kicker">Unit 3 · The Multiverse Story of Timun Mas</div>
             <h3>Struktur Narrative Text</h3>
             <ul>
-              <li><strong>Orientation:</strong> Pembuka cerita yang mengenalkan tokoh (Timun Mas, orang tua, Raksasa), waktu, dan latar tempat.</li>
-              <li><strong>Complication:</strong> Munculnya konflik/masalah (Raksasa mengejar Timun Mas karena janji orang tuanya).</li>
-              <li><strong>Resolution:</strong> Penyelesaian konflik. Di versi <em>Multiverse</em>, Timun Mas memakai 3 benda ajaib: <strong>pencil</strong> (jadi <em>digital board</em>), <strong>pen</strong> (jadi panggung pidato bahasa Inggris), dan <strong>eraser</strong> (jadi labirin tempat mereka akhirnya bekerja sama dengan ponsel pintar dan berdamai).</li>
-              <li><strong>Coda:</strong> Bagian akhir / pesan penutup cerita (Timun Mas kembali hidup bahagia bersama orang tuanya dan berteman dengan Raksasa).</li>
+              <li><strong>Orientation:</strong> Pengenalan tokoh, waktu, dan latar tempat.</li>
+              <li><strong>Complication:</strong> Munculnya konflik atau kejadian tak terduga.</li>
+              <li><strong>Resolution:</strong> Penyelesaian konflik. Dalam versi <em>Multiverse</em>, Timun Mas memakai <em>pencil</em>, <em>pen</em>, dan <em>eraser</em> ajaib.</li>
+              <li><strong>Coda:</strong> Tahap akhir penyelesaian / pesan moral opsional.</li>
             </ul>
           </div>
         </div>
 
-        <!-- Chapter 4 -->
         <div class="mat-panel" id="m4" role="tabpanel">
           <p class="mat-intro">
-            <strong>Chapter 4: Upcycling Used Materials</strong> mengajak siswa peduli lingkungan melalui <em>upcycling</em>: proses mengubah barang bekas menjadi produk baru yang lebih berguna dan bernilai tinggi sambil mempertahankan bentuk aslinya (berbeda dari <em>recycling</em> yang menguraikan material).
+            <strong>Chapter 4: Upcycling Used Materials</strong> membahas pemanfaatan barang bekas menjadi produk baru bernilai tinggi dengan mempertahankan bentuk aslinya (berbeda dari <em>recycling</em> yang menguraikan material).
           </p>
-
           <div class="unit-sec">
             <div class="unit-kicker">Unit 1 · Look at My New Creation</div>
-            <h3>Adjective Order &amp; Material Expressions</h3>
+            <h3>Adjective Order</h3>
             <div class="formula-chip">Opinion → Size → Shape → Material → Purpose + Noun</div>
-            <table class="code-table">
-              <thead>
-                <tr><th>Kategori</th><th>Contoh Kata</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Opinion</strong></td><td><em>beautiful, ugly, nice, colorful, creative</em></td></tr>
-                <tr><td><strong>Size</strong></td><td><em>big, small, tiny</em></td></tr>
-                <tr><td><strong>Shape</strong></td><td><em>round, square, circular, rectangular</em></td></tr>
-                <tr><td><strong>Material</strong></td><td><em>plastic, wooden, metal, cardboard</em></td></tr>
-                <tr><td><strong>Purpose</strong></td><td><em>storage, decorative</em></td></tr>
-              </tbody>
-            </table>
             <div class="example-box">
               • <em>A beautiful small circular plastic cap</em><br />
               • <em>A colorful big rectangular wooden storage box</em><br />
               • <em>A creative tiny round metal decorative item</em><br />
-              • <em>A small blue cardboard pencil holder</em> (pola dasar: ukuran → warna → bahan → benda)
+              • <em>A small blue cardboard pencil holder</em>
             </div>
-            <p style="margin-top:12px;"><strong>Perbedaan <em>made of</em>, <em>made from</em>, dan <em>made by</em>:</strong></p>
+            <p style="margin-top:12px;"><strong>Made of vs Made from vs Made by:</strong></p>
             <ul>
-              <li><strong>made of:</strong> bahan masih terlihat/dikenali (<em>The box is made of cardboard</em>).</li>
-              <li><strong>made from:</strong> bahan diubah fungsi/bentuknya (<em>The holder is made from a used box</em>).</li>
-              <li><strong>made by:</strong> menyebut pembuat/pelaku (<em>The holder is made by students</em>).</li>
+              <li><strong>made of:</strong> bahan masih dikenali (<em>The box is made of cardboard</em>).</li>
+              <li><strong>made from:</strong> asal bahan diubah fungsinya (<em>The holder is made from a used box</em>).</li>
+              <li><strong>made by:</strong> pelaku/pembuat (<em>The holder is made by students</em>).</li>
             </ul>
           </div>
-
           <div class="unit-sec">
             <div class="unit-kicker">Unit 2 · They're on Sale!</div>
-            <h3>Preloved Goods &amp; Menanyakan Harga</h3>
-            <p><strong>Preloved goods</strong> adalah barang bekas pakai berkualitas baik yang masih sangat layak digunakan kembali.</p>
+            <h3>Preloved Goods &amp; Harga</h3>
             <div class="example-box">
               • Tunggal: <em>“How much is this holder?” → “It is eight thousand rupiah.”</em><br />
               • Jamak: <em>“How much are these two holders?” → “They are sixteen thousand rupiah altogether.”</em><br />
-              • Catatan: Gunakan <strong>How much</strong> untuk harga, bukan <strong>How many</strong> (jumlah).<br />
-              • Transaksi sopan: <em>“I would like two holders, please.”</em> / <em>“Here is your change.”</em>
+              • Catatan: gunakan <strong>How much</strong> untuk harga, bukan <strong>How many</strong> (jumlah).
             </div>
           </div>
-
           <div class="unit-sec">
             <div class="unit-kicker">Unit 3 · Let's Donate</div>
-            <h3>Passive Voice (Kalimat Pasif)</h3>
-            <p>Pada konteks toko amal (<em>Garuda Village Charity Shop</em>), kalimat pasif dipakai untuk menekankan objek atau proses.</p>
+            <h3>Passive Voice</h3>
             <div class="formula-chip">Present: S + is / are + V3 &nbsp;|&nbsp; Past: S + was / were + V3</div>
             <div class="example-box">
-              • <em>The paper <strong>is folded</strong>.</em> / <em>The holders <strong>are displayed</strong>.</em><br />
-              • <em>The stall <strong>is run</strong> by student volunteers.</em> (V3 dari <em>run</em> tetap <strong>run</strong>, bukan <em>ran</em>)<br />
+              • <em>The stall <strong>is run</strong> by student volunteers.</em> (V3 dari <em>run</em> tetap <strong>run</strong>)<br />
               • <em>Binoculars <strong>are brought</strong> by Galang to the forest.</em><br />
-              • <em>The bag <strong>was made</strong> from used fabric.</em> (Past Passive)<br />
-              • <em>The old boxes <strong>were turned</strong> into decorations.</em> (Past Passive)
+              • <em>The bag <strong>was made</strong> from used fabric.</em><br />
+              • <em>The old boxes <strong>were turned</strong> into decorations.</em>
             </div>
           </div>
         </div>
 
-        <!-- Chapter 5 -->
         <div class="mat-panel" id="m5" role="tabpanel">
           <p class="mat-intro">
-            <strong>Chapter 5: Digital Life</strong> melatih literasi digital, keamanan akun siber, mengenali dan menangkal hoaks di media sosial, serta menulis <em>procedure text</em>.
+            <strong>Chapter 5: Digital Life</strong> melatih literasi digital, keamanan siber, cara menangkal hoaks, serta penyusunan <em>procedure text</em>.
           </p>
-
           <div class="unit-sec">
             <div class="unit-kicker">Unit 1 · Let's Check the Facts!</div>
-            <h3>Imperative Sentences (Kalimat Perintah)</h3>
-            <p>Kalimat imperatif digunakan untuk memberi instruksi/perintah dalam teks prosedur (contohnya mencari fakta lewat mesin pencari atau membuat buku saku / <em>pocket book</em>). Selalu dimulai langsung dengan <strong>Verb 1</strong> tanpa subjek.</p>
+            <h3>Imperative Sentences</h3>
+            <p>Digunakan untuk instruksi/perintah pada teks prosedur, diawali langsung dengan <strong>Verb 1</strong> tanpa subjek.</p>
             <div class="example-box">
               • <strong>Open</strong> a web browser on your laptop.<br />
               • <strong>Type</strong> the key words in the search box.<br />
               • <strong>Click</strong> the search tab beside the search box.<br />
-              • <strong>Rephrase</strong> your search to get different results.<br />
               • <strong>Fold</strong> the paper into eighths.
             </div>
           </div>
-
           <div class="unit-sec">
             <div class="unit-kicker">Unit 2 · Stay Safe in the Digital World</div>
-            <h3>Imperative dengan <em>Always</em> &amp; <em>Never</em> + 10 Tips Keamanan Siber</h3>
+            <h3>Always &amp; Never + Keamanan Siber</h3>
             <div class="formula-chip">Always + V1 ... &nbsp;|&nbsp; Never + V1 ...</div>
-            <p><em>Always</em> dan <em>never</em> ditempatkan di awal tepat sebelum kata kerja utama (contoh: <em>Always keep your personal information private</em>, <em>Never click it!</em>).</p>
             <ol>
               <li>Simpan informasi pribadi untuk diri sendiri.</li>
-              <li>Gunakan nama panggilan (<em>nickname</em>) dan <em>avatar</em> di profil.</li>
+              <li>Gunakan <em>nickname</em> dan <em>avatar</em> pada profil.</li>
               <li>Kunjungi situs aman yang sudah diperiksa orang dewasa tepercaya.</li>
-              <li>Jangan pernah berbicara atau mengirim foto diri kepada orang asing.</li>
-              <li>Jangan pernah menemui orang yang baru dikenal di internet.</li>
-              <li>Jangan berikan kata sandi selain kepada orang tua; ganti secara berkala.</li>
-              <li>Jangan isi formulir daring tanpa bertanya kepada orang dewasa.</li>
-              <li>Blokir/hapus email tak dikenal dan jangan buka lampiran berbahaya.</li>
-              <li>Hanya unduh berkas setelah meminta izin orang dewasa.</li>
-              <li>Gunakan tombol <em>Report / Block</em> dan selalu lapor ke orang dewasa tepercaya jika mengalami <em>cyberbullying</em>.</li>
+              <li>Jangan berbicara atau mengirim foto diri kepada orang asing.</li>
+              <li>Jangan menemui orang yang baru dikenal di internet.</li>
+              <li>Jangan berikan kata sandi selain kepada orang tua.</li>
+              <li>Jangan isi formulir daring tanpa izin orang dewasa.</li>
+              <li>Blokir/hapus email tak dikenal dan jangan buka lampiran asing.</li>
+              <li>Unduh berkas hanya setelah meminta izin orang dewasa.</li>
+              <li>Gunakan tombol <em>Report / Block</em> saat menghadapi <em>cyberbullying</em>.</li>
             </ol>
           </div>
-
           <div class="unit-sec">
             <div class="unit-kicker">Unit 3 · Turn Back Hoax!</div>
-            <h3>Struktur Procedure Text &amp; Cek Fakta</h3>
+            <h3>Procedure Text &amp; Cek Fakta</h3>
             <ul>
-              <li><strong>Goal / Purpose:</strong> Tujuan kegiatan.</li>
-              <li><strong>Materials needed:</strong> Alat/bahan yang diperlukan.</li>
-              <li><strong>Steps:</strong> Urutan langkah-langkah kerja.</li>
-            </ul>
-            <p><strong>Cara mengenali berita palsu (hoaks):</strong></p>
-            <ul>
-              <li><strong>Check the source (URL):</strong> domain <code>.com</code> umumnya situs komersial (menjual barang/jasa), sedangkan <code>.edu</code> milik institusi pendidikan.</li>
-              <li><strong>Check if it is current:</strong> pastikan tanggal terbit masih relevan/terbaru.</li>
-              <li><strong>Be critical &amp; ask the experts:</strong> tanyakan kepada orang tua, guru, pustakawan, peneliti, ilmuwan, atau jurnalis.</li>
+              <li>Struktur: <strong>Goal</strong>, <strong>Materials</strong>, dan <strong>Steps</strong>.</li>
+              <li>Cek sumber URL: <code>.com</code> biasanya situs komersial, sedangkan <code>.edu</code> milik institusi pendidikan.</li>
+              <li>Cek kebaruan tanggal berita, bersikap kritis, dan tanyakan kepada ahli (orang tua, guru, pustakawan, peneliti, ilmuwan, atau jurnalis).</li>
             </ul>
           </div>
         </div>
@@ -1799,11 +1844,11 @@
     </div>
   </div>
 
-  <!-- Reset Modal -->
+  <!-- RESET MODAL -->
   <div class="modal-backdrop" id="resetModal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
       <h3 id="resetTitle">Reset Session Data?</h3>
-      <p>Seluruh jawaban, skor XP, streak, dan progres pada 36 soal akan dihapus. Anda akan memulai ulang dari awal.</p>
+      <p>Seluruh jawaban, skor XP, streak, dan progres pada 36 soal akan dihapus untuk memulai sesi baru dari awal.</p>
       <div class="modal-actions">
         <button class="btn-secondary" id="cancelResetBtn" style="padding:9px 18px;">Cancel</button>
         <button class="btn-primary" id="confirmResetBtn" style="padding:9px 18px;">Reset All</button>
@@ -1897,7 +1942,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
           state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
-          state.currentId = Number(parsed.currentId || parsed.activeId) || 1;
+          state.currentId = Math.min(36, Math.max(1, Number(parsed.currentId || parsed.activeId) || 1));
           state.xp = typeof parsed.xp === "number" ? parsed.xp : 0;
           state.streak = typeof parsed.streak === "number" ? parsed.streak : 0;
           state.rewardedIds = parsed.rewardedIds && typeof parsed.rewardedIds === "object" ? parsed.rewardedIds : {};
@@ -1952,29 +1997,29 @@
       return { total, answered, correct, incorrect, remaining: total - answered, accuracy, progressPct };
     }
 
-    function showView(name) {
+    function showView(viewName) {
       stopSpeech();
-      activeView = name;
+      activeView = viewName;
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      const map = {
+      const viewMap = {
         dashboard: "viewDashboard",
         quiz: "viewQuiz",
         complete: "viewComplete",
         review: "viewReview"
       };
-      document.getElementById(map[name]).classList.add("active");
+      document.getElementById(viewMap[viewName]).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
 
-      if (name === "dashboard") renderDashboard();
-      if (name === "quiz") renderQuestion();
-      if (name === "complete") renderCompletion();
-      if (name === "review") renderReview();
+      if (viewName === "dashboard") renderDashboard();
+      if (viewName === "quiz") renderQuestion();
+      if (viewName === "complete") renderCompletion();
+      if (viewName === "review") renderReview();
     }
 
     function renderDashboard() {
       const s = computeStats();
       document.getElementById("dashCompleted").textContent = `${s.answered} / ${s.total}`;
-      document.getElementById("dashRemaining").textContent = s.remaining === 0 ? "All completed" : `${s.remaining} remaining`;
+      document.getElementById("dashRemaining").textContent = s.remaining === 0 ? "All explored" : `${s.remaining} remaining`;
       document.getElementById("dashAccuracy").textContent = `${s.accuracy}%`;
       document.getElementById("dashStreak").textContent = `Streak: ${state.streak}`;
       document.getElementById("dashCorrect").textContent = s.correct;
@@ -1983,30 +2028,27 @@
       document.getElementById("dashProgressBar").style.width = `${s.progressPct}%`;
 
       const startBtn = document.getElementById("heroStartBtn");
-      if (s.answered === 0) startBtn.textContent = "Start Session →";
-      else if (s.remaining > 0) startBtn.textContent = "Resume Session →";
+      if (s.answered === 0) startBtn.textContent = "Begin Exploration →";
+      else if (s.remaining > 0) startBtn.textContent = "Continue Exploration →";
       else startBtn.textContent = "View Results →";
 
-      // 6x6 Interactive Grid
-      const grid = document.getElementById("matrixGrid");
-      grid.innerHTML = QUESTIONS.map(q => {
+      document.getElementById("matrixGrid").innerHTML = QUESTIONS.map(q => {
         const ans = state.answers[q.id];
         let cls = "tile";
-        let stateLabel = q.chapter.replace("ch", "C");
+        let tag = q.chapter.replace("ch", "C");
         if (ans !== undefined) {
-          if (ans === q.answer) { cls += " is-correct"; stateLabel = "OK"; }
-          else { cls += " is-incorrect"; stateLabel = "ERR"; }
+          if (ans === q.answer) { cls += " is-correct"; tag = "OK"; }
+          else { cls += " is-incorrect"; tag = "ERR"; }
         }
         if (q.id === state.currentId) cls += " is-current";
         return `
           <button class="${cls}" data-qid="${q.id}" role="gridcell" aria-label="Question ${q.id}">
             <span>${pad2(q.id)}</span>
-            <span class="tile-sub">${stateLabel}</span>
+            <span class="tile-tag">${tag}</span>
           </button>
         `;
       }).join("");
 
-      // Module Breakdown Cards
       document.getElementById("moduleCards").innerHTML = MODULES.map(m => {
         const qs = QUESTIONS.filter(q => q.chapter === m.id);
         let ansCount = 0;
@@ -2020,16 +2062,16 @@
         const pct = Math.round((ansCount / qs.length) * 100);
         return `
           <div class="module-card">
-            <div class="module-top">
+            <div class="module-head">
               <span class="module-code">${m.code}</span>
               <span class="module-score">${corCount}/${qs.length} correct</span>
             </div>
-            <div class="module-name">${m.name}</div>
+            <div class="module-title">${m.name}</div>
             <div class="module-desc">${m.desc}</div>
-            <div class="module-bar"><i style="width:${pct}%"></i></div>
+            <div class="module-track"><i style="width:${pct}%"></i></div>
             <div class="module-actions">
-              <button class="btn-ghost-sm" data-start-mod="${m.startId}">Launch</button>
-              <button class="btn-ghost-sm" data-open-mat="${m.matId}">Notes</button>
+              <button class="btn-xs" data-start-mod="${m.startId}">Explore</button>
+              <button class="btn-xs" data-open-mat="${m.matId}">Archive</button>
             </div>
           </div>
         `;
@@ -2051,43 +2093,42 @@
 
       const listenBtn = document.getElementById("listenBtn");
       listenBtn.style.display = TTS_OK ? "inline-flex" : "none";
-      listenBtn.classList.toggle("speaking", isSpeaking);
+      listenBtn.classList.toggle("active", isSpeaking);
       listenBtn.textContent = isSpeaking ? "■ Stop" : "🔊 Listen";
 
       document.getElementById("optionsGrid").innerHTML = q.options.map((opt, idx) => {
-        let cls = "opt-card";
-        let badge = "";
+        let cls = "option-card";
+        let flag = "";
         if (done) {
-          if (idx === q.answer) { cls += " is-correct"; badge = "CORRECT"; }
-          else if (idx === userAns && idx !== q.answer) { cls += " is-wrong"; badge = "YOUR PICK"; }
+          if (idx === q.answer) { cls += " is-correct"; flag = "CORRECT"; }
+          else if (idx === userAns && idx !== q.answer) { cls += " is-wrong"; flag = "YOUR PICK"; }
           else cls += " is-dimmed";
         }
         return `
           <button class="${cls}" data-idx="${idx}" ${done ? "disabled" : ""}>
-            <span class="opt-left">
-              <span class="opt-key">${LETTERS[idx]}</span>
-              <span class="opt-text">${escapeHtml(opt)}</span>
+            <span class="option-main">
+              <span class="option-key">${LETTERS[idx]}</span>
+              <span class="option-text">${escapeHtml(opt)}</span>
             </span>
-            <span class="opt-badge">${badge}</span>
+            <span class="option-flag">${flag}</span>
           </button>
         `;
       }).join("");
 
       const fb = document.getElementById("feedbackMount");
       if (done) {
-        const allDone = s.remaining === 0;
-        const nextBtnLabel = allDone ? "View Results →" : "Next Question →";
+        const nextLabel = s.remaining === 0 ? "View Results →" : "Next Question →";
         fb.innerHTML = `
-          <div class="feedback-panel ${ok ? "ok" : "err"}">
-            <div class="fb-status">
+          <div class="feedback-box ${ok ? "ok" : "err"}">
+            <div class="feedback-status">
               <span>${ok ? "✓ CORRECT ANSWER" : "✗ INCORRECT — KEY: " + LETTERS[q.answer]}</span>
-              <span>${ok ? "+10 XP" : "REVIEW CAREFULLY"}</span>
+              <span>${ok ? "+10 XP" : "CHECK EXPLANATION"}</span>
             </div>
-            <div class="fb-title">WHY IS THIS CORRECT?</div>
-            <p class="fb-body">${escapeHtml(q.explanation)}</p>
-            <div class="fb-actions">
-              <button class="btn-secondary" id="retryQBtn" style="padding:10px 18px;font-size:0.78rem;">↺ Retry Question</button>
-              <button class="btn-primary" id="fbNextBtn" style="padding:10px 22px;font-size:0.84rem;">${nextBtnLabel}</button>
+            <div class="feedback-title">WHY IS THIS CORRECT?</div>
+            <p class="feedback-text">${escapeHtml(q.explanation)}</p>
+            <div class="feedback-actions">
+              <button class="btn-secondary" id="retryQBtn" style="padding:10px 18px;font-size:0.74rem;">↺ Retry Question</button>
+              <button class="btn-primary" id="fbNextBtn" style="padding:10px 22px;font-size:0.78rem;">${nextLabel}</button>
             </div>
           </div>
         `;
@@ -2157,9 +2198,9 @@
       document.getElementById("compAccStat").textContent = `${s.accuracy}%`;
 
       const head = document.getElementById("completeHeadline");
-      if (s.accuracy >= 85) head.textContent = "Outstanding Calibration.";
-      else if (s.accuracy >= 65) head.textContent = "Solid Performance.";
-      else head.textContent = "Baseline Recorded.";
+      if (s.accuracy >= 85) head.textContent = "Deeply Grounded.";
+      else if (s.accuracy >= 65) head.textContent = "Steady Progress.";
+      else head.textContent = "First Field Notes Recorded.";
 
       const circumference = 2 * Math.PI * 90;
       const offset = circumference - (s.accuracy / 100) * circumference;
@@ -2186,7 +2227,7 @@
       });
 
       if (list.length === 0) {
-        document.getElementById("reviewList").innerHTML = `<div class="stat-box" style="text-align:center;color:var(--muted);">No items match this filter.</div>`;
+        document.getElementById("reviewList").innerHTML = `<div class="metric-card" style="text-align:center;color:var(--linen-muted);">No items match this filter.</div>`;
         return;
       }
 
@@ -2194,14 +2235,14 @@
         const ans = state.answers[q.id];
         const done = ans !== undefined;
         const ok = done && ans === q.answer;
-        const statusText = !done ? "UNANSWERED" : ok ? "CORRECT" : "INCORRECT";
+        const statusText = !done ? "UNEXPLORED" : ok ? "CORRECT" : "INCORRECT";
         const yourAns = done ? `<span class="${ok ? "ok" : "err"}">${LETTERS[ans]}. ${escapeHtml(q.options[ans])}</span>` : "—";
         const keyAns = `<span class="ok">${LETTERS[q.answer]}. ${escapeHtml(q.options[q.answer])}</span>`;
         return `
-          <div class="review-item ${done ? (ok ? "ok" : "err") : ""}">
+          <div class="review-card ${done ? (ok ? "ok" : "err") : ""}">
             <div class="review-meta">
               <span>${pad2(q.id)} · ${escapeHtml(q.unit)}</span>
-              <span style="color:${ok ? "var(--lime)" : done ? "var(--red)" : "var(--muted)"};">${statusText}</span>
+              <span style="color:${ok ? "var(--ochre)" : done ? "#f3a68c" : "var(--linen-muted)"};">${statusText}</span>
             </div>
             <div class="review-q">${escapeHtml(q.question)}</div>
             <div class="review-ans">Your answer: ${yourAns} &nbsp;·&nbsp; Correct key: ${keyAns}</div>
@@ -2289,7 +2330,7 @@
       window.speechSynthesis.speak(utter);
     }
 
-    // Event Bindings
+    // Events
     document.getElementById("brandHomeBtn").addEventListener("click", () => showView("dashboard"));
     document.getElementById("navDashboardBtn").addEventListener("click", () => showView("dashboard"));
     document.getElementById("backToGridBtn").addEventListener("click", () => showView("dashboard"));
@@ -2340,7 +2381,7 @@
     });
 
     document.getElementById("optionsGrid").addEventListener("click", (e) => {
-      const card = e.target.closest(".opt-card");
+      const card = e.target.closest(".option-card");
       if (!card || card.disabled) return;
       selectAnswer(Number(card.dataset.idx));
     });
@@ -2382,7 +2423,6 @@
       if (e.target.id === "resetModal") closeResetModal();
     });
 
-    // Keyboard Shortcuts
     document.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       const key = e.key.toLowerCase();
@@ -2392,8 +2432,8 @@
         return;
       }
       if (key === "m") {
-        const open = document.getElementById("materiDrawer").classList.contains("open");
-        if (open) closeMateri();
+        const isOpen = document.getElementById("materiDrawer").classList.contains("open");
+        if (isOpen) closeMateri();
         else openMateri();
         return;
       }
@@ -2411,7 +2451,6 @@
       }
     });
 
-    // Boot
     loadState();
     updateSaveMeta();
     renderDashboard();
