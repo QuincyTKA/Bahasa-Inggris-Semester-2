@@ -3,219 +3,287 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Latihan Bahasa Inggris Kelas 9 Semester 2 — English for Nusantara</title>
+  <title>ENG-9 • Workbook Semester 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-soft: #f0f4fa;
-      --text: #1b2430;
-      --text-secondary: #334155;
-      --muted: #5a6778;
-      --border: #dce3ee;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #e8f0fe;
-      --primary-soft-text: #1e3a8a;
-      --success: #15803d;
-      --success-bg: #ecfdf3;
-      --success-border: #86efac;
-      --success-text: #14532d;
-      --danger: #b91c1c;
-      --danger-bg: #fef2f2;
-      --danger-border: #fca5a5;
-      --danger-text: #7f1d1d;
-      --warning: #b45309;
-      --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
-      --ch3: #7c3aed;
-      --ch4: #0f766e;
-      --ch5: #0369a1;
-      --example-bg: #ffffff;
-      --table-head: #e2e8f0;
-      --radius: 14px;
-      --shadow: 0 6px 20px rgba(27, 36, 48, 0.06);
-      --hero-bg: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0ea5e9 100%);
+      --bg: #f5efe3;
+      --dot: rgba(26, 25, 23, 0.12);
+      --surface: #fffdf8;
+      --surface-alt: #ece4d3;
+      --ink: #1a1917;
+      --ink-soft: #43403a;
+      --muted: #6e685d;
+      --line: #1a1917;
+      --line-soft: #cfc6b4;
+      --shadow: 4px 4px 0 #1a1917;
+      --shadow-sm: 2px 2px 0 #1a1917;
+
+      /* Distinct editorial ink accents */
+      --accent: #e05336;       /* vermilion */
+      --accent-soft: #fde7e1;
+      --highlight: #f5c342;    /* marker yellow */
+      --ok: #1b6b52;           /* forest ink */
+      --ok-bg: #dff2eb;
+      --err: #b82924;          /* red pen */
+      --err-bg: #fce3e1;
+      --ch3: #5b3fa6;          /* plum ink */
+      --ch4: #1b6b52;          /* forest ink */
+      --ch5: #1d4e89;          /* blueprint blue */
+
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     html[data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-soft: #273549;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --muted: #94a3b8;
-      --border: #334155;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --primary-soft-text: #93c5fd;
-      --success: #4ade80;
-      --success-bg: rgba(22, 163, 74, 0.16);
-      --success-border: rgba(74, 222, 128, 0.45);
-      --success-text: #bbf7d0;
-      --danger: #f87171;
-      --danger-bg: rgba(220, 38, 38, 0.16);
-      --danger-border: rgba(248, 113, 113, 0.45);
-      --danger-text: #fecaca;
-      --warning: #fcd34d;
-      --warning-bg: rgba(217, 119, 6, 0.16);
-      --warning-border: rgba(251, 191, 36, 0.4);
-      --ch3: #8b5cf6;
-      --ch4: #14b8a6;
-      --ch5: #0ea5e9;
-      --example-bg: #172133;
-      --table-head: #1e293b;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-      --hero-bg: linear-gradient(135deg, #0b1120 0%, #1e3a8a 65%, #0369a1 100%);
+      --bg: #171715;
+      --dot: rgba(242, 236, 225, 0.1);
+      --surface: #22211e;
+      --surface-alt: #2d2b26;
+      --ink: #f2ece1;
+      --ink-soft: #d5cec0;
+      --muted: #a39b8c;
+      --line: #575247;
+      --line-soft: #3d3a33;
+      --shadow: 4px 4px 0 #0a0a09;
+      --shadow-sm: 2px 2px 0 #0a0a09;
+
+      --accent: #ef6e53;
+      --accent-soft: #3a231e;
+      --highlight: #e3b436;
+      --ok: #5bc7a2;
+      --ok-bg: #1a2f28;
+      --err: #f0756e;
+      --err-bg: #361e1d;
+      --ch3: #a78bfa;
+      --ch4: #5bc7a2;
+      --ch5: #6aa7ea;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      color: var(--ink);
       line-height: 1.6;
-      padding-bottom: 64px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 72px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 18px;
     }
 
-    .hero {
-      background: var(--hero-bg);
-      color: #fff;
-      padding: 28px 0 36px;
-      margin-bottom: -18px;
+    /* Editorial Top Ribbon */
+    .topbar {
+      border-bottom: 2px solid var(--line);
+      background: var(--surface);
+      padding: 10px 0;
     }
-    .hero-top {
+    .topbar-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
     }
-    .hero-actions {
+    .issue-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .issue-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      border: 1.5px solid var(--line);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .badge-curriculum {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-    .autosave-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.22);
-      border: 1px solid rgba(167, 243, 208, 0.55);
-      color: #ecfdf5;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .autosave-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ade80;
-      display: inline-block;
-    }
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+    .stamp-save {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 700;
+      padding: 3px 9px;
+      border: 1.5px solid var(--ok);
+      color: var(--ok);
+      background: var(--ok-bg);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stamp-save::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    .theme-switch {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      padding: 4px 10px;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .theme-btn:hover { background: rgba(255, 255, 255, 0.3); }
-    .theme-btn:active { transform: scale(0.97); }
-    .hero h1 {
-      font-size: clamp(1.35rem, 3vw, 1.9rem);
-      font-weight: 800;
-      margin-bottom: 6px;
-      line-height: 1.25;
-    }
-    .hero p {
-      font-size: 0.94rem;
-      opacity: 0.92;
-      max-width: 760px;
+    .theme-switch:hover { background: var(--highlight); color: #1a1917; }
+    .theme-switch:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
     }
 
-    .dashboard {
+    /* Workbook Masthead */
+    .masthead {
+      padding: 30px 0 22px;
+      border-bottom: 2px solid var(--line);
+      margin-bottom: 22px;
+    }
+    .masthead-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .masthead h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .marker {
+      background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 94%, transparent 94%);
+      padding: 0 3px;
+    }
+    html[data-theme="dark"] .marker {
+      background: linear-gradient(transparent 62%, rgba(227, 180, 54, 0.45) 62%, rgba(227, 180, 54, 0.45) 95%, transparent 95%);
+    }
+    .masthead-desc {
+      max-width: 560px;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+    .edition-stamp {
+      flex-shrink: 0;
+      border: 2px dashed var(--accent);
+      color: var(--accent);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      transform: rotate(-3deg);
+      background: var(--accent-soft);
+    }
+
+    /* Desk Control Strip */
+    .desk {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 2px solid var(--line);
       box-shadow: var(--shadow);
       padding: 16px;
-      margin-bottom: 18px;
-      position: sticky;
-      top: 10px;
-      z-index: 50;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      margin-bottom: 22px;
     }
-    .stats-row {
+    .score-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: 1.3fr repeat(3, 1fr);
+      border: 2px solid var(--line);
       margin-bottom: 12px;
+      background: var(--surface-alt);
     }
-    .stat-box {
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 8px 12px;
-      text-align: center;
+    .score-cell {
+      padding: 10px 12px;
+      border-right: 2px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    .stat-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
+    .score-cell:last-child { border-right: none; }
+    .score-cell.primary-cell {
+      background: var(--highlight);
+      color: #1a1917;
+    }
+    .score-cell.primary-cell .s-label { color: #3a3216; }
+    .s-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
-    .stat-value {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
+    .s-val {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 2px;
     }
-    .stat-value.green { color: var(--success); }
-    .stat-value.blue { color: var(--primary); }
-    .stat-value.red { color: var(--danger); }
+    .s-val.ok { color: var(--ok); }
+    .s-val.err { color: var(--err); }
 
-    .progress-wrap {
-      height: 9px;
-      background: var(--surface-soft);
-      border-radius: 999px;
+    .meter-wrap {
+      height: 12px;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      margin-bottom: 14px;
+      position: relative;
       overflow: hidden;
-      margin-bottom: 12px;
     }
-    .progress-fill {
+    .meter-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #2563eb, #10b981);
+      background-color: var(--accent);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(255, 255, 255, 0.25) 6px,
+        rgba(255, 255, 255, 0.25) 12px
+      );
       transition: width 0.3s ease;
-      border-radius: 999px;
+      border-right: 2px solid var(--line);
     }
 
     .controls-row {
@@ -223,7 +291,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
     .filter-tabs {
       display: flex;
@@ -231,485 +299,597 @@
       gap: 6px;
     }
     .tab-btn {
-      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 2px solid var(--line);
       background: var(--surface);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      color: var(--ink);
+      padding: 6px 11px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
     }
-    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn:hover { background: var(--surface-alt); }
+    .tab-btn:active { transform: translate(2px, 2px); box-shadow: none; }
     .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+      background: var(--ink);
+      color: var(--surface);
     }
     .action-btns {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
-    .btn-ghost {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
+    .tool-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 2px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
       padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .btn-ghost:hover { filter: brightness(0.95); }
-    .btn-danger {
-      border: 1px solid var(--danger-border);
-      background: var(--danger-bg);
-      color: var(--danger);
+    .tool-btn.open-guide {
+      background: var(--ch5);
+      color: #fff;
     }
+    html[data-theme="dark"] .tool-btn.open-guide { color: #0e1726; }
+    .tool-btn.danger {
+      background: var(--err-bg);
+      color: var(--err);
+      border-color: var(--err);
+    }
+    .tool-btn:active { transform: translate(2px, 2px); box-shadow: none; }
 
-    .cheat-sheet {
+    /* Ring-Bound Material Guide */
+    .guide-drawer {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-      overflow: hidden;
+      border: 2px solid var(--line);
       box-shadow: var(--shadow);
+      margin-bottom: 24px;
       display: none;
     }
-    .cheat-sheet.open { display: block; }
-    .cheat-head {
-      background: var(--primary-soft);
+    .guide-drawer.open { display: block; }
+    .guide-head {
+      background: var(--surface-alt);
+      border-bottom: 2px solid var(--line);
       padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
-      color: var(--primary-soft-text);
-      font-size: 0.94rem;
-      border-bottom: 1px solid var(--border);
+      gap: 10px;
     }
-    .material-tabs {
+    .guide-head-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+    .folder-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      padding: 12px 16px 0;
-      background: var(--surface);
+      border-bottom: 2px solid var(--line);
+      background: var(--bg);
     }
     .mat-tab {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text-secondary);
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 0.8rem;
+      flex: 1 1 180px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 12px;
+      border: none;
+      border-right: 2px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink-soft);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
+    .mat-tab:last-child { border-right: none; }
     .mat-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: inset 0 -4px 0 var(--accent);
     }
     .material-body {
-      padding: 14px 16px 18px;
-      font-size: 0.89rem;
-      color: var(--text-secondary);
+      padding: 18px 16px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
     }
     .mat-panel { display: none; }
     .mat-panel.active { display: grid; gap: 14px; }
     .mat-intro {
-      background: var(--primary-soft);
-      color: var(--primary-soft-text);
+      border: 2px solid var(--line);
+      background: var(--highlight);
+      color: #1a1917;
       padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       font-weight: 500;
     }
     .mat-card {
-      background: var(--surface-soft);
-      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: var(--surface);
       padding: 14px 16px;
-      border-left: 4px solid var(--primary);
+      position: relative;
     }
-    .mat-card.c3 { border-left-color: var(--ch3); }
-    .mat-card.c4 { border-left-color: var(--ch4); }
-    .mat-card.c5 { border-left-color: var(--ch5); }
+    .mat-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--accent);
+    }
+    .mat-card.c3::before { background: var(--ch3); }
+    .mat-card.c4::before { background: var(--ch4); }
+    .mat-card.c5::before { background: var(--ch5); }
     .mat-card h3 {
-      font-size: 0.98rem;
-      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      color: var(--ink);
       margin-bottom: 6px;
+      padding-left: 6px;
     }
     .mat-card h4 {
-      font-size: 0.84rem;
-      color: var(--text);
-      margin: 8px 0 4px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 10px 0 4px;
+      padding-left: 6px;
     }
+    .mat-card p, .mat-card ul, .mat-card ol { padding-left: 6px; }
+    .mat-card ul, .mat-card ol { padding-left: 24px; margin-bottom: 8px; }
     .mat-card p { margin-bottom: 6px; }
-    .mat-card ul, .mat-card ol { padding-left: 18px; margin-bottom: 8px; }
     .mat-card li { margin-bottom: 4px; }
+    .formula-pill {
+      display: inline-block;
+      margin: 4px 0 8px 6px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+    }
     .example-box {
-      background: var(--example-bg);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
+      margin: 8px 0 0 6px;
       padding: 10px 12px;
-      font-size: 0.84rem;
-      color: var(--text);
-      margin-top: 8px;
+      border: 1.5px dashed var(--line);
+      background: var(--bg);
+      font-size: 0.85rem;
+      color: var(--ink);
       line-height: 1.55;
     }
     .example-title {
-      font-size: 0.73rem;
-      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
+      letter-spacing: 0.06em;
+      color: var(--accent);
       margin-bottom: 4px;
     }
-    .formula-pill {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary-soft-text);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin: 3px 0 8px;
-    }
-    .mini-table-wrap { overflow-x: auto; margin-top: 6px; }
+    .mini-table-wrap { overflow-x: auto; margin: 8px 0 0 6px; }
     .mini-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.82rem;
-      background: var(--example-bg);
-      border-radius: 8px;
-      overflow: hidden;
+      background: var(--bg);
     }
     .mini-table th, .mini-table td {
-      border: 1px solid var(--border);
-      padding: 7px 10px;
+      border: 1.5px solid var(--line);
+      padding: 7px 9px;
       text-align: left;
       vertical-align: top;
     }
     .mini-table th {
-      background: var(--table-head);
-      color: var(--text);
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      background: var(--surface-alt);
+      color: var(--ink);
     }
     .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 6px;
-      margin-top: 6px;
+      margin: 6px 0 0 6px;
     }
     .vocab-chip {
-      background: var(--example-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
       padding: 6px 10px;
       font-size: 0.82rem;
     }
 
+    /* Exam Index Cards */
     .question-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
     }
     .q-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
+      border: 2px solid var(--line);
       box-shadow: var(--shadow);
-      transition: border-color 0.2s ease, background-color 0.25s ease;
+      padding: 0;
+      overflow: hidden;
+      transition: background-color 0.2s ease;
     }
-    .q-card.correct { border-left: 5px solid var(--success); }
-    .q-card.wrong { border-left: 5px solid var(--danger); }
+    .q-card.correct .q-head { background: var(--ok-bg); }
+    .q-card.wrong .q-head { background: var(--err-bg); }
 
-    .q-meta {
+    .q-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      padding: 9px 16px;
+      border-bottom: 2px solid var(--line);
+      background: var(--surface-alt);
     }
     .q-tags {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
     .q-num {
-      font-weight: 800;
-      font-size: 0.82rem;
-      background: var(--surface-soft);
-      color: var(--text);
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-    .ch-pill {
-      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #fff;
-      padding: 3px 9px;
-      border-radius: 999px;
+      color: var(--ink);
     }
-    .ch-pill.ch3 { background: var(--ch3); }
-    .ch-pill.ch4 { background: var(--ch4); }
-    .ch-pill.ch5 { background: var(--ch5); }
+    .ch-chip {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border: 1.5px solid var(--line);
+      color: #fff;
+    }
+    .ch-chip.ch3 { background: var(--ch3); }
+    .ch-chip.ch4 { background: var(--ch4); }
+    .ch-chip.ch5 { background: var(--ch5); }
+    html[data-theme="dark"] .ch-chip { color: #111110; }
     .unit-tag {
       font-size: 0.76rem;
-      color: var(--muted);
       font-weight: 600;
+      color: var(--ink-soft);
     }
     .btn-retry {
-      border: none;
-      background: transparent;
-      color: var(--primary);
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 2px 8px;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 6px;
     }
-    .btn-retry:hover { background: var(--primary-soft); }
+    .btn-retry:hover { background: var(--highlight); color: #1a1917; }
 
+    .q-body { padding: 18px 18px 16px; }
     .q-text {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.48;
       margin-bottom: 14px;
     }
 
     .options {
       display: grid;
-      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
     .opt-btn {
       width: 100%;
       text-align: left;
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.93rem;
-      color: var(--text);
+      border: 2px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      padding: 11px 12px;
+      font-family: var(--font-body);
+      font-size: 0.91rem;
+      font-weight: 500;
+      color: var(--ink);
       cursor: pointer;
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      transition: all 0.15s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
     }
     .opt-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+      background: var(--highlight);
+      color: #1a1917;
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none;
     }
     .opt-letter {
       flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
       width: 24px;
       height: 24px;
-      border-radius: 6px;
-      background: var(--surface-soft);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.82rem;
+      border: 1.5px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
       margin-top: 1px;
     }
-    .opt-btn:disabled { cursor: default; opacity: 0.95; }
+    .opt-btn:disabled { cursor: default; box-shadow: none; }
 
     .opt-btn.is-correct {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-text);
-      font-weight: 600;
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 700;
     }
     .opt-btn.is-correct .opt-letter {
-      background: var(--success);
-      color: #052e16;
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
     }
-    html[data-theme="light"] .opt-btn.is-correct .opt-letter { color: #fff; }
+    html[data-theme="dark"] .opt-btn.is-correct .opt-letter { color: #0f1c18; }
+
     .opt-btn.is-wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+      text-decoration: line-through;
     }
     .opt-btn.is-wrong .opt-letter {
-      background: var(--danger);
-      color: #450a0a;
+      background: var(--err);
+      border-color: var(--err);
+      color: #fff;
+      text-decoration: none;
     }
-    html[data-theme="light"] .opt-btn.is-wrong .opt-letter { color: #fff; }
+    html[data-theme="dark"] .opt-btn.is-wrong .opt-letter { color: #260d0c; }
 
+    .opt-btn.dimmed { opacity: 0.55; }
+
+    /* Stamp-styled Explanation */
     .explanation {
       margin-top: 14px;
       padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      border: 2px solid var(--line);
+      font-size: 0.89rem;
       line-height: 1.55;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .explanation.ok {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-text);
-    }
-    .explanation.err {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-    .exp-title {
-      font-weight: 800;
-      margin-bottom: 4px;
+    .explanation.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ink); }
+    .explanation.err { border-color: var(--err); background: var(--err-bg); color: var(--ink); }
+    .exp-head {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .result-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border: 2px solid currentColor;
+      display: inline-block;
+      transform: rotate(-1.5deg);
+    }
+    .explanation.ok .result-stamp { color: var(--ok); }
+    .explanation.err .result-stamp { color: var(--err); }
+    .exp-ans {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-soft);
     }
 
+    /* Report Card Summary */
     .summary-card {
-      margin-top: 24px;
+      margin-top: 28px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+      border: 2px solid var(--line);
       box-shadow: var(--shadow);
+      padding: 20px;
     }
-    .summary-card h2 {
-      font-size: 1.12rem;
-      margin-bottom: 12px;
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .summary-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+    .summary-head span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
     }
     .chapter-breakdown {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
     }
     .cb-box {
-      background: var(--surface-soft);
-      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: var(--bg);
       padding: 12px;
-      font-size: 0.85rem;
     }
-    .cb-title { font-weight: 700; margin-bottom: 4px; }
-    .cb-score { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
-    .cb-sub { color: var(--muted); font-size: 0.78rem; }
+    .cb-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .cb-score {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .cb-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
     .motivation {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      color: var(--warning);
-      padding: 10px 14px;
-      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: var(--surface-alt);
+      padding: 11px 14px;
       font-size: 0.9rem;
       font-weight: 600;
     }
     .motivation.great {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-text);
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
     }
 
     .empty-state {
       background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
+      border: 2px dashed var(--line);
       padding: 36px 20px;
       text-align: center;
-      color: var(--muted);
+      color: var(--ink-soft);
     }
 
     footer {
       text-align: center;
-      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 24px;
+      margin-top: 28px;
+      padding: 0 12px;
     }
 
     @media (max-width: 720px) {
-      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .score-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .score-cell { border-bottom: 2px solid var(--line); }
+      .score-cell:nth-child(2n) { border-right: none; }
+      .score-cell:nth-last-child(-n+2) { border-bottom: none; }
+      .options { grid-template-columns: 1fr; }
       .chapter-breakdown { grid-template-columns: 1fr; }
-      .dashboard { position: static; }
-      .q-card { padding: 14px 14px; }
+      .edition-stamp { transform: none; }
+      .mat-tab { border-right: none; border-bottom: 2px solid var(--line); flex: 1 1 100%; }
+      .mat-tab:last-child { border-bottom: none; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <div class="hero-top">
-        <span class="badge-curriculum">Kurikulum Merdeka • English for Nusantara Kelas IX (Sem 2)</span>
-        <div class="hero-actions">
-          <span class="autosave-badge" id="saveStatus">
-            <span class="autosave-dot"></span>
-            <span id="saveText">Auto-save aktif</span>
-          </span>
-          <button class="theme-btn" id="themeToggleBtn" aria-label="Ganti tema gelap atau terang">
-            <span id="themeIcon">🌙</span>
-            <span id="themeLabel">Dark Mode</span>
-          </button>
-        </div>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="issue-label">
+        <span class="issue-dot"></span>
+        <span>English for Nusantara • Kelas IX / Sem 2</span>
       </div>
-      <h1>Latihan Soal Bahasa Inggris Kelas 9 Semester 2</h1>
-      <p>36 soal lengkap mencakup Chapter 3 (Journeys to the Fantasy Worlds), Chapter 4 (Upcycling Used Materials), dan Chapter 5 (Digital Life). Dilengkapi pembahasan materi lengkap per chapter berbahasa Indonesia beserta contoh, fitur Dark Mode, dan penyimpanan otomatis.</p>
+      <div class="topbar-right">
+        <span class="stamp-save" id="saveText">Auto-save aktif</span>
+        <button class="theme-switch" id="themeToggleBtn" aria-label="Ganti tema">
+          <span id="themeLabel">Mode Gelap</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead-grid">
+      <div>
+        <div class="kicker">Workbook &amp; Latihan Interaktif</div>
+        <h1>Bahasa Inggris<br /><span class="marker">Kelas 9</span> Semester 2</h1>
+        <p class="masthead-desc">
+          Kumpulan 36 soal latihan terstruktur dari Chapter 3 sampai Chapter 5. Lengkap dengan pembahasan materi per bab dalam bahasa Indonesia, koreksi instan, dan penyimpanan otomatis di browser.
+        </p>
+      </div>
+      <div class="edition-stamp">
+        EDISI 02/2027<br />
+        36 SOAL • 3 BAB<br />
+        OFFLINE READY
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="dashboard" aria-label="Statistik dan filter">
-      <div class="stats-row">
-        <div class="stat-box">
-          <div class="stat-label">Dijawab</div>
-          <div class="stat-value blue" id="statAnswered">0 / 36</div>
+    <section class="desk" aria-label="Statistik dan filter">
+      <div class="score-strip">
+        <div class="score-cell primary-cell">
+          <span class="s-label">Akurasi</span>
+          <span class="s-val" id="statScore">0%</span>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Benar</div>
-          <div class="stat-value green" id="statCorrect">0</div>
+        <div class="score-cell">
+          <span class="s-label">Dijawab</span>
+          <span class="s-val" id="statAnswered">0/36</span>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Salah</div>
-          <div class="stat-value red" id="statWrong">0</div>
+        <div class="score-cell">
+          <span class="s-label">Benar</span>
+          <span class="s-val ok" id="statCorrect">0</span>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Nilai Akurasi</div>
-          <div class="stat-value" id="statScore">0%</div>
+        <div class="score-cell">
+          <span class="s-label">Salah</span>
+          <span class="s-val err" id="statWrong">0</span>
         </div>
       </div>
 
-      <div class="progress-wrap" aria-label="Progres pengerjaan">
-        <div class="progress-fill" id="progressBar"></div>
+      <div class="meter-wrap" aria-label="Progres pengerjaan">
+        <div class="meter-fill" id="progressBar"></div>
       </div>
 
       <div class="controls-row">
         <div class="filter-tabs" role="tablist">
-          <button class="tab-btn active" data-filter="all">Semua (36)</button>
-          <button class="tab-btn" data-filter="ch3">Ch. 3 Fantasy (12)</button>
-          <button class="tab-btn" data-filter="ch4">Ch. 4 Upcycling (12)</button>
-          <button class="tab-btn" data-filter="ch5">Ch. 5 Digital Life (12)</button>
-          <button class="tab-btn" data-filter="unanswered" id="tabUnanswered">Belum Dijawab</button>
+          <button class="tab-btn active" data-filter="all">SEMUA (36)</button>
+          <button class="tab-btn" data-filter="ch3">CH.3</button>
+          <button class="tab-btn" data-filter="ch4">CH.4</button>
+          <button class="tab-btn" data-filter="ch5">CH.5</button>
+          <button class="tab-btn" data-filter="unanswered" id="tabUnanswered">SISA (36)</button>
         </div>
         <div class="action-btns">
-          <button class="btn-ghost" id="toggleCheatBtn">📖 Pembahasan Materi</button>
-          <button class="btn-ghost btn-danger" id="resetAllBtn">↺ Reset Progres</button>
+          <button class="tool-btn open-guide" id="toggleCheatBtn">+ Materi Lengkap</button>
+          <button class="tool-btn danger" id="resetAllBtn">Reset</button>
         </div>
       </div>
     </section>
 
-    <section class="cheat-sheet" id="cheatSheet" aria-label="Pembahasan materi lengkap per chapter">
-      <div class="cheat-head">
-        <span>Pembahasan Materi Lengkap per Chapter (Bahasa Indonesia + Contoh)</span>
-        <button class="btn-ghost" id="closeCheatBtn">Tutup</button>
+    <section class="guide-drawer" id="cheatSheet" aria-label="Pembahasan materi lengkap per chapter">
+      <div class="guide-head">
+        <span class="guide-head-title">Catatan Materi per Chapter</span>
+        <button class="tool-btn" id="closeCheatBtn">Tutup ×</button>
       </div>
 
-      <div class="material-tabs" role="tablist">
-        <button class="mat-tab active" data-mat="m3">Chapter 3: Fantasy Worlds</button>
-        <button class="mat-tab" data-mat="m4">Chapter 4: Upcycling Materials</button>
-        <button class="mat-tab" data-mat="m5">Chapter 5: Digital Life</button>
+      <div class="folder-tabs" role="tablist">
+        <button class="mat-tab active" data-mat="m3">Ch. 3 • Fantasy Worlds</button>
+        <button class="mat-tab" data-mat="m4">Ch. 4 • Upcycling Materials</button>
+        <button class="mat-tab" data-mat="m5">Ch. 5 • Digital Life</button>
       </div>
 
       <div class="material-body">
@@ -913,13 +1093,16 @@
     <section class="question-list" id="questionList"></section>
 
     <section class="summary-card" id="summaryCard">
-      <h2>Rekap Nilai per Bab</h2>
+      <div class="summary-head">
+        <h2>Rekap Nilai per Bab</h2>
+        <span>Ringkasan Lokal</span>
+      </div>
       <div class="chapter-breakdown" id="chapterBreakdown"></div>
-      <div class="motivation" id="motivationBox">Mulai kerjakan soal di atas untuk melihat evaluasi belajarmu. Semua jawaban tersimpan otomatis!</div>
+      <div class="motivation" id="motivationBox">Mulai kerjakan soal di atas untuk melihat evaluasi belajarmu. Semua jawaban tersimpan otomatis.</div>
     </section>
 
     <footer>
-      Progres &amp; tema disimpan lokal di browser ini (<code>localStorage</code>) • Mengacu pada buku <i>English for Nusantara</i> Kelas IX (Kemendikbudristek, 2022)
+      Progres &amp; tema tersimpan di browser ini (localStorage) • Mengacu pada buku English for Nusantara Kelas IX (Kemendikbudristek, 2022)
     </footer>
   </main>
 
@@ -930,7 +1113,7 @@
       {
         id: 1,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 1: Andre and Princess Suripit",
         question: "Complete the sentence describing a past condition: \"He ___ no longer at home; he was in Mangrovian.\"",
         options: ["was", "were", "is", "are"],
@@ -940,7 +1123,7 @@
       {
         id: 2,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 1: Andre and Princess Suripit",
         question: "Choose the correct word to complete the sentence: \"There ___ also gauntlets on Andre's hands.\"",
         options: ["was", "is", "were", "be"],
@@ -950,7 +1133,7 @@
       {
         id: 3,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 1: Andre and Princess Suripit",
         question: "\"Andre and Princess Suripit ___ worried about the dragon guarding the rare orchid on Dragon Hill.\"",
         options: ["was", "were", "had", "did"],
@@ -960,7 +1143,7 @@
       {
         id: 4,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 1: Andre and Princess Suripit",
         question: "Which sentence uses \"was\" and \"were\" CORRECTLY to describe situations in the past?",
         options: [
@@ -975,7 +1158,7 @@
       {
         id: 5,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 2: Back to the 90s",
         question: "Change into indirect speech — Galang asked, \"Where is the toilet?\"",
         options: [
@@ -990,7 +1173,7 @@
       {
         id: 6,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 2: Back to the 90s",
         question: "Change into indirect speech — The security officer asked Monita, \"Where do you live?\"",
         options: [
@@ -1005,7 +1188,7 @@
       {
         id: 7,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 2: Back to the 90s",
         question: "Change into indirect speech — Pipit asked, \"Can I see your notes?\"",
         options: [
@@ -1020,7 +1203,7 @@
       {
         id: 8,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 2: Back to the 90s",
         question: "Change into indirect speech — The officer asked Monita, \"Do you want some water?\"",
         options: [
@@ -1035,7 +1218,7 @@
       {
         id: 9,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 3: The Multiverse Story of Timun Mas",
         question: "In a narrative text, the opening part that introduces the characters, time, and place of the story is called ...",
         options: ["Orientation", "Complication", "Resolution", "Coda"],
@@ -1045,7 +1228,7 @@
       {
         id: 10,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 3: The Multiverse Story of Timun Mas",
         question: "In a narrative story, the part where the characters face a problem or conflict and try to deal with it is called ...",
         options: ["Orientation", "Complication", "Resolution", "Reorientation"],
@@ -1055,7 +1238,7 @@
       {
         id: 11,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 3: The Multiverse Story of Timun Mas",
         question: "What is the main function of the \"Resolution\" stage in The Multiverse Story of Timun Mas?",
         options: [
@@ -1070,7 +1253,7 @@
       {
         id: 12,
         chapter: "ch3",
-        chapterLabel: "Ch. 3 • Fantasy Worlds",
+        chapterLabel: "CH.3 • Fantasy",
         unit: "Unit 3: The Multiverse Story of Timun Mas",
         question: "Which part of a narrative text is optional and usually provides a moral lesson or final closing reflection?",
         options: ["Title", "Complication", "Setting", "Coda"],
@@ -1080,7 +1263,7 @@
       {
         id: 13,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 1: Look at My New Creation",
         question: "What is the correct adjective order in English when describing an upcycled object?",
         options: [
@@ -1095,7 +1278,7 @@
       {
         id: 14,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 1: Look at My New Creation",
         question: "Choose the noun phrase that follows the CORRECT adjective order:",
         options: [
@@ -1110,7 +1293,7 @@
       {
         id: 15,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 1: Look at My New Creation",
         question: "Arrange the words into a proper phrase: [wooden / big / storage / colorful / rectangular] box.",
         options: [
@@ -1125,7 +1308,7 @@
       {
         id: 16,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 1: Look at My New Creation",
         question: "How is \"upcycling\" different from \"recycling\"?",
         options: [
@@ -1140,7 +1323,7 @@
       {
         id: 17,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 2: They're on Sale!",
         question: "Buyer: \"___ is the preloved backpack?\" — Seller: \"It is 50.000 rupiahs.\"",
         options: ["How much", "How many", "How old", "How long"],
@@ -1150,7 +1333,7 @@
       {
         id: 18,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 2: They're on Sale!",
         question: "What does the phrase \"preloved goods\" mean?",
         options: [
@@ -1165,7 +1348,7 @@
       {
         id: 19,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 2: They're on Sale!",
         question: "Which sentence is the most polite expression to negotiate a lower price at a preloved bazaar?",
         options: [
@@ -1180,7 +1363,7 @@
       {
         id: 20,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 2: They're on Sale!",
         question: "Seller: \"The original price of this preloved jacket is 80.000 rupiahs. Today there is a 25% discount.\" How much do you pay?",
         options: ["55.000 rupiahs", "60.000 rupiahs", "65.000 rupiahs", "70.000 rupiahs"],
@@ -1190,7 +1373,7 @@
       {
         id: 21,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 3: Let's Donate",
         question: "Change into passive voice (Simple Present) — \"Student volunteers run the Garuda Village Charity Shop.\"",
         options: [
@@ -1205,7 +1388,7 @@
       {
         id: 22,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 3: Let's Donate",
         question: "Complete the passive sentence (Simple Present): \"This endemic bird ___ by the government.\"",
         options: ["is protected", "are protected", "protect", "protecting"],
@@ -1215,7 +1398,7 @@
       {
         id: 23,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 3: Let's Donate",
         question: "Change into passive voice (Simple Past) — \"Galang brought old books to the charity shop yesterday.\"",
         options: [
@@ -1230,7 +1413,7 @@
       {
         id: 24,
         chapter: "ch4",
-        chapterLabel: "Ch. 4 • Upcycling Used Materials",
+        chapterLabel: "CH.4 • Upcycling",
         unit: "Unit 3: Let's Donate",
         question: "Which of the following sentences is written in the PASSIVE voice?",
         options: [
@@ -1245,7 +1428,7 @@
       {
         id: 25,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 1: Let's Check the Facts!",
         question: "\"After you open the browser, fold the paper in half to make your pocketbook.\" The word \"fold\" in the instruction is an example of ...",
         options: ["Adjective", "Noun", "Imperative verb", "Adverb"],
@@ -1255,7 +1438,7 @@
       {
         id: 26,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 1: Let's Check the Facts!",
         question: "Which sentence is a correct imperative sentence for searching information on the internet?",
         options: [
@@ -1270,7 +1453,7 @@
       {
         id: 27,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 1: Let's Check the Facts!",
         question: "What is the main grammar rule of a positive imperative sentence in English?",
         options: [
@@ -1285,7 +1468,7 @@
       {
         id: 28,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 1: Let's Check the Facts!",
         question: "Which instruction best fits the procedure step for checking facts online?",
         options: [
@@ -1300,7 +1483,7 @@
       {
         id: 29,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 2: Stay Safe in the Digital World",
         question: "Complete the online safety rule: \"___ keep your personal information private when using the internet.\"",
         options: ["Always", "Never", "Seldom", "Hardly"],
@@ -1310,7 +1493,7 @@
       {
         id: 30,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 2: Stay Safe in the Digital World",
         question: "Complete the online safety rule: \"___ give out your full name, home address, or phone number to strangers online.\"",
         options: ["Always", "Please", "Often", "Never"],
@@ -1320,7 +1503,7 @@
       {
         id: 31,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 2: Stay Safe in the Digital World",
         question: "Where do \"always\" and \"never\" usually appear in an imperative sentence for digital safety?",
         options: [
@@ -1335,7 +1518,7 @@
       {
         id: 32,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 2: Stay Safe in the Digital World",
         question: "If you receive a threatening or cyberbullying message online, what is the safest step to take?",
         options: [
@@ -1350,7 +1533,7 @@
       {
         id: 33,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 3: Turn Back Hoax!",
         question: "What are the three core elements (structure) of a procedure text?",
         options: [
@@ -1365,7 +1548,7 @@
       {
         id: 34,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 3: Turn Back Hoax!",
         question: "When checking the source of online news, what does a website URL ending in \".edu\" usually indicate?",
         options: [
@@ -1380,7 +1563,7 @@
       {
         id: 35,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 3: Turn Back Hoax!",
         question: "What does a website URL ending in \".com\" usually tell us about its main purpose?",
         options: [
@@ -1395,7 +1578,7 @@
       {
         id: 36,
         chapter: "ch5",
-        chapterLabel: "Ch. 5 • Digital Life",
+        chapterLabel: "CH.5 • Digital",
         unit: "Unit 3: Turn Back Hoax!",
         question: "Which of the following is NOT a recommended step to become a good fact-checker against hoaxes?",
         options: [
@@ -1421,15 +1604,8 @@
     function applyTheme() {
       const theme = state.theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", theme);
-      const icon = document.getElementById("themeIcon");
       const label = document.getElementById("themeLabel");
-      if (theme === "dark") {
-        icon.textContent = "☀️";
-        label.textContent = "Light Mode";
-      } else {
-        icon.textContent = "🌙";
-        label.textContent = "Dark Mode";
-      }
+      label.textContent = theme === "dark" ? "Mode Terang" : "Mode Gelap";
     }
 
     function loadState() {
@@ -1469,7 +1645,7 @@
       const hh = String(d.getHours()).padStart(2, "0");
       const mm = String(d.getMinutes()).padStart(2, "0");
       const ss = String(d.getSeconds()).padStart(2, "0");
-      el.textContent = `Tersimpan ${hh}:${mm}:${ss}`;
+      el.textContent = `Disimpan ${hh}:${mm}:${ss}`;
     }
 
     function getFilteredQuestions() {
@@ -1494,22 +1670,23 @@
       const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
       const progressPct = Math.round((answered / total) * 100);
 
-      document.getElementById("statAnswered").textContent = `${answered} / ${total}`;
+      document.getElementById("statAnswered").textContent = `${answered}/${total}`;
       document.getElementById("statCorrect").textContent = correct;
       document.getElementById("statWrong").textContent = wrong;
       document.getElementById("statScore").textContent = `${pct}%`;
       document.getElementById("progressBar").style.width = `${progressPct}%`;
-      document.getElementById("tabUnanswered").textContent = `Belum Dijawab (${total - answered})`;
+      document.getElementById("tabUnanswered").textContent = `SISA (${total - answered})`;
 
       const chapters = [
-        { id: "ch3", title: "Ch. 3: Fantasy Worlds" },
-        { id: "ch4", title: "Ch. 4: Upcycling" },
-        { id: "ch5", title: "Ch. 5: Digital Life" }
+        { id: "ch3", title: "Ch. 3 • Fantasy Worlds" },
+        { id: "ch4", title: "Ch. 4 • Upcycling" },
+        { id: "ch5", title: "Ch. 5 • Digital Life" }
       ];
       const breakdownEl = document.getElementById("chapterBreakdown");
       breakdownEl.innerHTML = chapters.map(ch => {
         const list = QUESTIONS.filter(q => q.chapter === ch.id);
-        let chAns = 0, chCor = 0;
+        let chAns = 0;
+        let chCor = 0;
         list.forEach(q => {
           if (state.answers[q.id] !== undefined) {
             chAns++;
@@ -1519,8 +1696,8 @@
         return `
           <div class="cb-box">
             <div class="cb-title">${ch.title}</div>
-            <div class="cb-score">${chCor} / ${list.length} benar</div>
-            <div class="cb-sub">${chAns} dari ${list.length} dijawab</div>
+            <div class="cb-score">${chCor} / ${list.length}</div>
+            <div class="cb-sub">${chAns} dari ${list.length} dikerjakan</div>
           </div>
         `;
       }).join("");
@@ -1528,19 +1705,19 @@
       const motEl = document.getElementById("motivationBox");
       if (answered === 0) {
         motEl.className = "motivation";
-        motEl.textContent = "Mulai kerjakan soal di atas untuk melihat evaluasi belajarmu. Semua jawaban tersimpan otomatis!";
+        motEl.textContent = "Mulai kerjakan soal di atas untuk melihat evaluasi belajarmu. Semua jawaban tersimpan otomatis.";
       } else if (answered < total) {
         motEl.className = "motivation";
-        motEl.textContent = `Bagus! Kamu sudah mengerjakan ${answered} dari ${total} soal (${pct}% tepat). Sisa ${total - answered} soal lagi — lanjutkan!`;
+        motEl.textContent = `Sudah ${answered} dari ${total} soal selesai (${pct}% tepat). Sisa ${total - answered} soal lagi.`;
       } else if (pct >= 85) {
         motEl.className = "motivation great";
-        motEl.textContent = `Luar biasa! Semua 36 soal selesai dengan akurasi ${pct}%. Kamu siap menghadapi ujian Semester 2!`;
+        motEl.textContent = `Mantap! Semua 36 soal tuntas dengan akurasi ${pct}%. Siap hadapi ujian Semester 2.`;
       } else if (pct >= 65) {
         motEl.className = "motivation";
-        motEl.textContent = `Kerja bagus! Semua soal selesai dengan akurasi ${pct}%. Coba ulangi beberapa soal yang masih salah sambil membuka Pembahasan Materi.`;
+        motEl.textContent = `Bagus! Semua soal selesai (${pct}%). Coba ulangi soal yang masih salah sambil cek Catatan Materi.`;
       } else {
         motEl.className = "motivation";
-        motEl.textContent = `Semua soal selesai (${pct}%). Buka panel Pembahasan Materi di atas dan tekan "Coba Ulang" pada soal yang belum tepat untuk memperkuat pemahamanmu.`;
+        motEl.textContent = `Semua soal selesai (${pct}%). Buka tombol "+ Materi Lengkap" di atas lalu tekan ULANG pada nomor yang belum tepat.`;
       }
     }
 
@@ -1563,8 +1740,8 @@
       if (list.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
-            <strong>Semua soal pada filter ini sudah terjawab!</strong><br />
-            Pilih tab <em>Semua (36)</em> untuk meninjau ulang jawaban dan pembahasannya.
+            <strong>Semua soal di filter ini sudah beres.</strong><br />
+            Pindah ke tab <em>SEMUA (36)</em> untuk meninjau ulang jawaban dan pembahasan.
           </div>
         `;
         return;
@@ -1575,12 +1752,14 @@
         const isAnswered = userAns !== undefined;
         const isRight = isAnswered && userAns === q.answer;
         const cardClass = isAnswered ? (isRight ? "q-card correct" : "q-card wrong") : "q-card";
+        const numPad = String(q.id).padStart(2, "0");
 
         const optionsHtml = q.options.map((opt, idx) => {
           let cls = "opt-btn";
           if (isAnswered) {
             if (idx === q.answer) cls += " is-correct";
             else if (idx === userAns && idx !== q.answer) cls += " is-wrong";
+            else cls += " dimmed";
           }
           return `
             <button
@@ -1597,8 +1776,9 @@
 
         const expHtml = isAnswered ? `
           <div class="explanation ${isRight ? "ok" : "err"}">
-            <div class="exp-title">
-              ${isRight ? "✅ Benar!" : `❌ Kurang tepat — Jawaban yang benar: ${LETTERS[q.answer]}`}
+            <div class="exp-head">
+              <span class="result-stamp">${isRight ? "TEPAT!" : "BELUM TEPAT"}</span>
+              ${isRight ? "" : `<span class="exp-ans">KUNCI: ${LETTERS[q.answer]}</span>`}
             </div>
             <div>${escapeHtml(q.explanation)}</div>
           </div>
@@ -1606,17 +1786,19 @@
 
         return `
           <article class="${cardClass}" id="q-${q.id}">
-            <div class="q-meta">
+            <div class="q-head">
               <div class="q-tags">
-                <span class="q-num">Soal ${q.id}</span>
-                <span class="ch-pill ${q.chapter}">${escapeHtml(q.chapterLabel)}</span>
+                <span class="q-num">NO.${numPad}</span>
+                <span class="ch-chip ${q.chapter}">${escapeHtml(q.chapterLabel)}</span>
                 <span class="unit-tag">${escapeHtml(q.unit)}</span>
               </div>
-              ${isAnswered ? `<button class="btn-retry" data-retry="${q.id}">↺ Coba Ulang</button>` : ""}
+              ${isAnswered ? `<button class="btn-retry" data-retry="${q.id}">Ulang</button>` : ""}
             </div>
-            <div class="q-text">${escapeHtml(q.question)}</div>
-            <div class="options">${optionsHtml}</div>
-            ${expHtml}
+            <div class="q-body">
+              <div class="q-text">${escapeHtml(q.question)}</div>
+              <div class="options">${optionsHtml}</div>
+              ${expHtml}
+            </div>
           </article>
         `;
       }).join("");
